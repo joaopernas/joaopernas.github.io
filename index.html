@@ -16,238 +16,510 @@
 <style>
 
 :root {
-    --primary: #1f3b5b;
-    --primary-dark: #142a42;
-    --primary-light: #e9f0f7;
-    --accent: #2e78b7;
-    --surface: #fff;
-    --background: #f4f7fa;
-    --text: #182433;
-    --muted: #5d6b7a;
-    --border: #d8e1ea;
-    --shadow: 0 12px 30px rgba(31,59,91,.10);
-    --radius: 18px;
-    --max-width: 1320px;
+ --primary: #1f3b5b;
+ --primary-dark: #142a42;
+ --primary-light: #e9f0f7;
+ --accent: #2e78b7;
+ --surface: #fff;
+ --background: #f4f7fa;
+ --text: #182433;
+ --muted: #5d6b7a;
+ --border: #d8e1ea;
+ --shadow: 0 12px 30px rgba(31,59,91,.10);
+ --radius: 18px;
+ --max-width: 1320px;
+ --gold: #e7ad39;
 }
 
 * {
-    box-sizing: border-box;
+ box-sizing: border-box;
 }
 
 html {
-    scroll-behavior: smooth;
+ scroll-behavior: smooth;
 }
 
 body {
-    margin: 0;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    color: var(--text);
-background:
- linear-gradient(
-   rgba(244, 247, 250, 0.80),
-   rgba(244, 247, 250, 0.80)
- ),
- url("conny-schneider-xuTJZ7uD7PI-unsplash.jpg") center / cover fixed no-repeat;
-    font-family:
-        Inter,
-        ui-sans-serif,
-        system-ui,
-        -apple-system,
-        BlinkMacSystemFont,
-        "Segoe UI",
-        sans-serif;
-    line-height: 1.6;
+ margin: 0;
+ min-height: 100vh;
+ display: flex;
+ flex-direction: column;
+ color: var(--text);
+ background:
+  linear-gradient(
+   rgba(244,247,250,.80),
+   rgba(244,247,250,.80)
+  ),
+  url("conny-schneider-xuTJZ7uD7PI-unsplash.jpg")
+  center / cover fixed no-repeat;
+ font-family:
+  Inter,
+  ui-sans-serif,
+  system-ui,
+  -apple-system,
+  BlinkMacSystemFont,
+  "Segoe UI",
+  sans-serif;
+ line-height: 1.6;
 }
 
 a {
-    color: inherit;
+ color: inherit;
 }
 
 
 /* ACESSIBILIDADE */
 
 .skip-link {
-    position: fixed;
-    top: .75rem;
-    left: .75rem;
-    z-index: 100;
-    padding: .75rem 1rem;
-    color: #fff;
-    background: var(--primary-dark);
-    border-radius: 10px;
-    transform: translateY(-160%);
-    transition: .2s;
+ position: fixed;
+ top: .75rem;
+ left: .75rem;
+ z-index: 100;
+ padding: .75rem 1rem;
+ color: #fff;
+ background: var(--primary-dark);
+ border-radius: 10px;
+ transform: translateY(-160%);
+ transition: .2s;
 }
 
 .skip-link:focus {
-    transform: translateY(0);
+ transform: translateY(0);
 }
 
 
 /* CABEÇALHO */
 
 .site-header {
-    color: #fff;
-    background:
-        radial-gradient(
-            circle at 85% 15%,
-            rgba(255,255,255,.14),
-            transparent 25%
-        ),
-        linear-gradient(
-            135deg,
-            var(--primary-dark),
-            var(--primary) 58%,
-            #2b5a83
-        );
+ color: #fff;
+ background:
+  radial-gradient(
+   circle at 85% 15%,
+   rgba(255,255,255,.14),
+   transparent 25%
+  ),
+  linear-gradient(
+   135deg,
+   var(--primary-dark),
+   var(--primary) 58%,
+   #2b5a83
+  );
 }
 
 .header-inner,
 .main-inner,
 .footer-inner {
-    width: min(calc(100% - 3rem), var(--max-width));
-    margin-inline: auto;
+ width: min(calc(100% - 3rem), var(--max-width));
+ margin-inline: auto;
 }
 
 .header-inner {
-    min-height: 210px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 3rem;
-    padding-block: 2.4rem;
+ min-height: 210px;
+ display: flex;
+ align-items: center;
+ justify-content: space-between;
+ gap: 3rem;
+ padding-block: 2.4rem;
 }
 
 .header-brand {
-    display: flex;
-    align-items: center;
-    gap: 1.5rem;
-    flex: 0 0 auto;
+ display: flex;
+ align-items: center;
+ gap: 1.5rem;
+ flex: 0 0 auto;
 }
 
 .logo-img {
-    width: 120px;
-    height: 120px;
-    flex: 0 0 auto;
-    object-fit: contain;
-    padding: 0;
-    background: transparent;
-    border-radius: 50%;
-    box-shadow: 0 6px 20px rgba(0,0,0,.22);
+ width: 120px;
+ height: 120px;
+ flex: 0 0 auto;
+ object-fit: contain;
+ padding: 0;
+ background: transparent;
+ border-radius: 50%;
+ box-shadow: 0 6px 20px rgba(0,0,0,.22);
 }
 
 .header-title {
-    white-space: nowrap;
+ white-space: nowrap;
 }
 
 .eyebrow {
-    margin: 0 0 .2rem;
-    color: #cfe3f6;
-    font-size: .82rem;
-    font-weight: 700;
-    letter-spacing: .18em;
-    text-transform: uppercase;
+ margin: 0 0 .2rem;
+ color: #cfe3f6;
+ font-size: .82rem;
+ font-weight: 700;
+ letter-spacing: .18em;
+ text-transform: uppercase;
 }
 
 h1 {
-    margin: 0;
-    font-size: clamp(2rem,4vw,3.3rem);
-    line-height: 1.05;
-    letter-spacing: .045em;
+ margin: 0;
+ font-size: clamp(2rem,4vw,3.3rem);
+ line-height: 1.05;
+ letter-spacing: .045em;
 }
 
 .subtitle {
-    margin: .55rem 0 0;
-    color: #e4eef7;
-    font-size: clamp(1rem,2vw,1.25rem);
+ margin: .55rem 0 0;
+ color: #e4eef7;
+ font-size: clamp(1rem,2vw,1.25rem);
 }
 
 .header-areas {
-    max-width: 520px;
-    text-align: right;
+ max-width: 520px;
+ text-align: right;
 }
 
 .areas-label {
-    margin: 0 0 .8rem;
-    color: #cfe3f6;
-    font-size: .75rem;
-    font-weight: 700;
-    letter-spacing: .16em;
-    text-transform: uppercase;
+ margin: 0 0 .8rem;
+ color: #cfe3f6;
+ font-size: .75rem;
+ font-weight: 700;
+ letter-spacing: .16em;
+ text-transform: uppercase;
 }
 
 .areas-list {
-    display: flex;
-    justify-content: flex-end;
-    flex-wrap: wrap;
-    gap: .65rem;
+ display: flex;
+ justify-content: flex-end;
+ flex-wrap: wrap;
+ gap: .65rem;
 }
 
 .areas-list span {
-    display: inline-flex;
-    align-items: center;
-    padding: .46rem .82rem;
-    color: #fff;
-    background: rgba(255,255,255,.09);
-    border: 1px solid rgba(255,255,255,.23);
-    border-radius: 999px;
-    font-size: .84rem;
-    font-weight: 500;
+ display: inline-flex;
+ align-items: center;
+ padding: .46rem .82rem;
+ color: #fff;
+ background: rgba(255,255,255,.09);
+ border: 1px solid rgba(255,255,255,.23);
+ border-radius: 999px;
+ font-size: .84rem;
+ font-weight: 500;
 }
 
 
 /* CONTEÚDO */
 
 main {
-    flex: 1;
+ flex: 1;
 }
 
 .main-inner {
-    padding-block: clamp(2.5rem,6vw,4.5rem);
+ padding-block: clamp(2.5rem,6vw,4.5rem);
 }
 
 .intro {
-    max-width: 760px;
-    margin-bottom: 2rem;
+ max-width: 760px;
+ margin-bottom: 1.5rem;
 }
 
 .intro h2,
 .section-heading h2 {
-    margin: 0 0 .45rem;
-    color: var(--primary);
-    font-size: clamp(1.65rem,3vw,2.2rem);
-    line-height: 1.2;
+ margin: 0 0 .45rem;
+ color: var(--primary);
+ font-size: clamp(1.65rem,3vw,2.2rem);
+ line-height: 1.2;
 }
 
 .intro p,
 .section-heading p {
-    margin: 0;
-    color: var(--muted);
+ margin: 0;
+ color: var(--muted);
 }
 
 .section-heading {
-    margin: 3.2rem 0 1.4rem;
-    max-width: 850px;
+ margin: 3.2rem 0 1.4rem;
+ max-width: 850px;
+}
+
+
+/* EXPLORAR O PORTAL */
+
+.portal-explorer {
+ margin-bottom: 2.6rem;
+ padding: 1.4rem;
+ background: rgba(255,255,255,.94);
+ border: 1px solid var(--border);
+ border-radius: var(--radius);
+ box-shadow: var(--shadow);
+ backdrop-filter: blur(8px);
+}
+
+.explorer-heading {
+ display: flex;
+ justify-content: space-between;
+ gap: 1rem;
+ margin-bottom: 1rem;
+}
+
+.explorer-heading h2 {
+ margin: 0 0 .2rem;
+ color: var(--primary);
+ font-size: 1.25rem;
+}
+
+.explorer-heading p {
+ margin: 0;
+ color: var(--muted);
+ font-size: .88rem;
+}
+
+.search-wrapper {
+ position: relative;
+}
+
+.search-icon {
+ position: absolute;
+ left: 1rem;
+ top: 50%;
+ transform: translateY(-50%);
+ color: var(--muted);
+ pointer-events: none;
+}
+
+.portal-search {
+ width: 100%;
+ min-height: 52px;
+ padding: .8rem 3rem .8rem 2.8rem;
+ color: var(--text);
+ background: #fff;
+ border: 1px solid var(--border);
+ border-radius: 14px;
+ font: inherit;
+}
+
+.portal-search:focus {
+ outline: 3px solid rgba(46,120,183,.16);
+ border-color: var(--accent);
+}
+
+.clear-search {
+ position: absolute;
+ top: 50%;
+ right: .65rem;
+ transform: translateY(-50%);
+ width: 36px;
+ height: 36px;
+ display: none;
+ place-items: center;
+ padding: 0;
+ color: var(--muted);
+ background: transparent;
+ border: 0;
+ border-radius: 9px;
+ font-size: 1.15rem;
+ cursor: pointer;
+}
+
+.clear-search:hover {
+ color: var(--primary);
+ background: var(--primary-light);
+}
+
+.explorer-actions {
+ display: flex;
+ flex-wrap: wrap;
+ gap: .6rem;
+ margin-top: .9rem;
+}
+
+.explorer-button {
+ min-height: 42px;
+ display: inline-flex;
+ align-items: center;
+ justify-content: center;
+ gap: .45rem;
+ padding: .55rem .9rem;
+ color: var(--primary);
+ background: #fff;
+ border: 1px solid var(--border);
+ border-radius: 11px;
+ font: inherit;
+ font-size: .84rem;
+ font-weight: 700;
+ cursor: pointer;
+}
+
+.explorer-button:hover,
+.explorer-button.active {
+ color: #fff;
+ background: var(--primary);
+ border-color: var(--primary);
+}
+
+.explorer-count {
+ min-width: 24px;
+ display: inline-grid;
+ place-items: center;
+ padding: .06rem .4rem;
+ color: var(--primary);
+ background: var(--primary-light);
+ border-radius: 999px;
+ font-size: .72rem;
+}
+
+.explorer-button:hover .explorer-count,
+.explorer-button.active .explorer-count {
+ background: #fff;
+ color: var(--primary-dark);
+}
+
+.search-results,
+.favourites-panel {
+ margin-top: 1rem;
+}
+
+.search-results[hidden],
+.favourites-panel[hidden] {
+ display: none;
+}
+
+.results-heading {
+ display: flex;
+ align-items: center;
+ justify-content: space-between;
+ gap: 1rem;
+ margin-bottom: .65rem;
+}
+
+.results-heading h3 {
+ margin: 0;
+ color: var(--primary);
+ font-size: 1rem;
+}
+
+.results-status {
+ margin: 0;
+ color: var(--muted);
+ font-size: .8rem;
+}
+
+.results-list {
+ display: grid;
+ grid-template-columns: repeat(2,minmax(0,1fr));
+ gap: .65rem;
+}
+
+.result-item {
+ position: relative;
+ min-width: 0;
+ display: flex;
+ align-items: center;
+ gap: .75rem;
+ padding: .8rem 3.2rem .8rem .85rem;
+ color: var(--text);
+ background: var(--background);
+ border: 1px solid var(--border);
+ border-radius: 12px;
+ transition: .18s;
+}
+
+.result-item:hover {
+ transform: translateY(-2px);
+ background: #fff;
+ border-color: #a8c1d8;
+}
+
+.result-link {
+ display: flex;
+ align-items: center;
+ gap: .75rem;
+ min-width: 0;
+ flex: 1;
+ color: inherit;
+ text-decoration: none;
+}
+
+.result-icon {
+ width: 38px;
+ height: 38px;
+ display: grid;
+ place-items: center;
+ flex: 0 0 auto;
+ background: var(--primary-light);
+ border-radius: 10px;
+ font-size: 1.05rem;
+}
+
+.result-content {
+ min-width: 0;
+ flex: 1;
+}
+
+.result-name {
+ display: block;
+ overflow: hidden;
+ color: var(--primary);
+ font-size: .88rem;
+ font-weight: 700;
+ text-overflow: ellipsis;
+ white-space: nowrap;
+}
+
+.result-category {
+ display: block;
+ overflow: hidden;
+ color: var(--muted);
+ font-size: .74rem;
+ text-overflow: ellipsis;
+ white-space: nowrap;
+}
+
+.favourite-button {
+ position: absolute;
+ top: 50%;
+ right: .65rem;
+ transform: translateY(-50%);
+ width: 34px;
+ height: 34px;
+ display: grid;
+ place-items: center;
+ padding: 0;
+ color: var(--muted);
+ background: #fff;
+ border: 1px solid var(--border);
+ border-radius: 9px;
+ font-size: 1rem;
+ cursor: pointer;
+}
+
+.favourite-button:hover,
+.favourite-button.selected {
+ color: #8a5a00;
+ background: #fff4d8;
+ border-color: var(--gold);
+}
+
+.empty-message {
+ grid-column: 1 / -1;
+ margin: 0;
+ padding: 1rem;
+ color: var(--muted);
+ background: var(--background);
+ border: 1px dashed var(--border);
+ border-radius: 12px;
+ font-size: .87rem;
+ text-align: center;
 }
 
 
 /* GRELHA PRINCIPAL */
 
 .card-grid {
-    display: grid;
-    grid-template-columns: repeat(3,minmax(0,1fr));
-    gap: 1.25rem;
+ display: grid;
+ grid-template-columns: repeat(3,minmax(0,1fr));
+ gap: 1.25rem;
 }
 
 
 /* CAIXA DE FERRAMENTAS */
 
 .toolbox-grid {
-    display: grid;
-    grid-template-columns: repeat(4,minmax(0,1fr));
-    gap: 1rem;
+ display: grid;
+ grid-template-columns: repeat(4,minmax(0,1fr));
+ gap: 1rem;
 }
 
 
@@ -255,167 +527,164 @@ main {
 
 .portal-card,
 .tool-card {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    text-decoration: none;
-    color: var(--text);
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    box-shadow: var(--shadow);
-    transition:
-        transform .2s ease,
-        border-color .2s ease,
-        box-shadow .2s ease;
+ display: flex;
+ flex-direction: column;
+ justify-content: space-between;
+ text-decoration: none;
+ color: var(--text);
+ background: var(--surface);
+ border: 1px solid var(--border);
+ border-radius: var(--radius);
+ box-shadow: var(--shadow);
+ transition:
+  transform .2s ease,
+  border-color .2s ease,
+  box-shadow .2s ease;
 }
 
 .portal-card {
-    min-height: 220px;
-    gap: 1.25rem;
-    padding: 1.6rem;
+ min-height: 220px;
+ gap: 1.25rem;
+ padding: 1.6rem;
 }
 
 .tool-card {
-    min-height: 195px;
-    gap: .9rem;
-    padding: 1.2rem;
+ min-height: 195px;
+ gap: .9rem;
+ padding: 1.2rem;
 }
 
 .portal-card:hover,
 .tool-card:hover {
-    transform: translateY(-5px);
-    border-color: #a8c1d8;
-    box-shadow: 0 18px 36px rgba(31,59,91,.16);
+ transform: translateY(-5px);
+ border-color: #a8c1d8;
+ box-shadow: 0 18px 36px rgba(31,59,91,.16);
 }
 
 .card-icon {
-    width: 58px;
-    height: 58px;
-    display: grid;
-    place-items: center;
-    border-radius: 16px;
-    background: var(--primary-light);
-    font-size: 1.8rem;
+ width: 58px;
+ height: 58px;
+ display: grid;
+ place-items: center;
+ border-radius: 16px;
+ background: var(--primary-light);
+ font-size: 1.8rem;
 }
 
 .tool-card .card-icon {
-    width: 46px;
-    height: 46px;
-    border-radius: 13px;
-    font-size: 1.35rem;
+ width: 46px;
+ height: 46px;
+ border-radius: 13px;
+ font-size: 1.35rem;
 }
 
 .card-title {
-    display: block;
-    margin: 0 0 .45rem;
-    color: var(--primary);
-    font-size: 1.2rem;
-    font-weight: 650;
-    line-height: 1.3;
+ display: block;
+ margin: 0 0 .45rem;
+ color: var(--primary);
+ font-size: 1.2rem;
+ font-weight: 650;
+ line-height: 1.3;
 }
 
 .tool-card .card-title {
-    font-size: 1rem;
-    margin-top: .65rem;
+ font-size: 1rem;
+ margin-top: .65rem;
 }
 
 .card-description {
-    display: block;
-    margin: 0;
-    color: var(--muted);
-    font-size: .95rem;
+ display: block;
+ margin: 0;
+ color: var(--muted);
+ font-size: .95rem;
 }
 
 .tool-card .card-description {
-    font-size: .82rem;
-    line-height: 1.45;
+ font-size: .82rem;
+ line-height: 1.45;
 }
 
 .card-action {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    color: var(--accent);
-    font-size: .9rem;
-    font-weight: 700;
+ display: flex;
+ align-items: center;
+ justify-content: space-between;
+ color: var(--accent);
+ font-size: .9rem;
+ font-weight: 700;
 }
 
 .tool-card .card-action {
-    font-size: .76rem;
+ font-size: .76rem;
 }
 
 
 /* SOBRE */
 
 .about-section {
-    margin-top: 2.4rem;
-    padding-top: 1.5rem;
-    border-top: 1px solid var(--border);
+ margin-top: 2.4rem;
+ padding-top: 1.5rem;
+ border-top: 1px solid var(--border);
 }
 
 .about-card {
-    width: min(100%, 620px);
-    min-height: 92px;
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    padding: 1rem 1.2rem;
-    color: var(--text);
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    box-shadow: 0 8px 20px rgba(31,59,91,.07);
-    text-decoration: none;
-    transition:
-        transform .2s ease,
-        border-color .2s ease,
-        box-shadow .2s ease;
+ width: min(100%,620px);
+ min-height: 92px;
+ display: flex;
+ align-items: center;
+ gap: 1rem;
+ padding: 1rem 1.2rem;
+ color: var(--text);
+ background: var(--surface);
+ border: 1px solid var(--border);
+ border-radius: 14px;
+ box-shadow: 0 8px 20px rgba(31,59,91,.07);
+ text-decoration: none;
+ transition: .2s;
 }
 
 .about-card:hover {
-    transform: translateY(-3px);
-    border-color: #a8c1d8;
-    box-shadow: 0 12px 26px rgba(31,59,91,.12);
+ transform: translateY(-3px);
+ border-color: #a8c1d8;
+ box-shadow: 0 12px 26px rgba(31,59,91,.12);
 }
 
 .about-icon {
-    width: 44px;
-    height: 44px;
-    display: grid;
-    place-items: center;
-    flex: 0 0 auto;
-    color: var(--primary);
-    background: var(--primary-light);
-    border-radius: 12px;
-    font-size: 1.3rem;
+ width: 44px;
+ height: 44px;
+ display: grid;
+ place-items: center;
+ flex: 0 0 auto;
+ color: var(--primary);
+ background: var(--primary-light);
+ border-radius: 12px;
+ font-size: 1.3rem;
 }
 
 .about-content {
-    flex: 1;
-    min-width: 0;
+ flex: 1;
+ min-width: 0;
 }
 
 .about-title {
-    display: block;
-    margin-bottom: .18rem;
-    color: var(--primary);
-    font-size: 1rem;
-    font-weight: 700;
+ display: block;
+ margin-bottom: .18rem;
+ color: var(--primary);
+ font-size: 1rem;
+ font-weight: 700;
 }
 
 .about-description {
-    display: block;
-    color: var(--muted);
-    font-size: .84rem;
-    line-height: 1.4;
+ display: block;
+ color: var(--muted);
+ font-size: .84rem;
+ line-height: 1.4;
 }
 
 .about-action {
-    flex: 0 0 auto;
-    color: var(--accent);
-    font-size: 1.1rem;
-    font-weight: 700;
+ flex: 0 0 auto;
+ color: var(--accent);
+ font-size: 1.1rem;
+ font-weight: 700;
 }
 
 
@@ -424,223 +693,221 @@ main {
 .portal-card:focus-visible,
 .tool-card:focus-visible,
 .about-card:focus-visible,
-.footer-link:focus-visible {
-    outline: 3px solid #f5b942;
-    outline-offset: 4px;
+.footer-link:focus-visible,
+.explorer-button:focus-visible,
+.favourite-button:focus-visible,
+.result-link:focus-visible {
+ outline: 3px solid #f5b942;
+ outline-offset: 4px;
 }
 
 
 /* RODAPÉ */
 
 .site-footer {
-    color: #dce7f1;
-    background: var(--primary-dark);
+ color: #dce7f1;
+ background: var(--primary-dark);
 }
 
 .footer-inner {
-    min-height: 86px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    padding-block: 1.25rem;
+ min-height: 86px;
+ display: flex;
+ align-items: center;
+ justify-content: space-between;
+ gap: 1rem;
+ padding-block: 1.25rem;
 }
 
 .footer-inner p {
-    margin: 0;
+ margin: 0;
 }
 
 .footer-link {
-    color: #fff;
-    text-underline-offset: .2em;
+ color: #fff;
+ text-underline-offset: .2em;
 }
 
 
 /* RESPONSIVIDADE */
 
 @media(max-width:1100px) {
-
-    .toolbox-grid {
-        grid-template-columns: repeat(3,minmax(0,1fr));
-    }
-
+ .toolbox-grid {
+  grid-template-columns: repeat(3,minmax(0,1fr));
+ }
 }
 
 @media(max-width:980px) {
+ .header-inner {
+  align-items: flex-start;
+  flex-direction: column;
+  gap: 1.7rem;
+ }
 
-    .header-inner {
-        align-items: flex-start;
-        flex-direction: column;
-        gap: 1.7rem;
-    }
+ .header-areas {
+  max-width: 100%;
+  text-align: left;
+ }
 
-    .header-areas {
-        max-width: 100%;
-        text-align: left;
-    }
-
-    .areas-list {
-        justify-content: flex-start;
-    }
-
+ .areas-list {
+  justify-content: flex-start;
+ }
 }
 
 @media(max-width:860px) {
+ .card-grid,
+ .toolbox-grid {
+  grid-template-columns: repeat(2,minmax(0,1fr));
+ }
 
-    .card-grid,
-    .toolbox-grid {
-        grid-template-columns: repeat(2,minmax(0,1fr));
-    }
-
+ .results-list {
+  grid-template-columns: 1fr;
+ }
 }
 
 @media(max-width:560px) {
+ .header-inner,
+ .main-inner,
+ .footer-inner {
+  width: min(calc(100% - 2rem),var(--max-width));
+ }
 
-    .header-inner,
-    .main-inner,
-    .footer-inner {
-        width: min(calc(100% - 2rem),var(--max-width));
-    }
+ .header-inner {
+  min-height: auto;
+  padding-block: 2rem;
+ }
 
-    .header-inner {
-        min-height: auto;
-        padding-block: 2rem;
-    }
+ .header-brand {
+  align-items: center;
+  gap: 1rem;
+ }
 
-    .header-brand {
-        align-items: center;
-        gap: 1rem;
-    }
+ .logo-img {
+  width: 95px;
+  height: 95px;
+ }
 
-    .logo-img {
-        width: 95px;
-        height: 95px;
-    }
+ .header-title {
+  white-space: normal;
+ }
 
-    .header-title {
-        white-space: normal;
-    }
+ .eyebrow {
+  font-size: .68rem;
+ }
 
-    .eyebrow {
-        font-size: .68rem;
-    }
+ h1 {
+  font-size: 2rem;
+ }
 
-    h1 {
-        font-size: 2rem;
-    }
+ .subtitle {
+  margin-top: .35rem;
+  font-size: 1rem;
+ }
 
-    .subtitle {
-        margin-top: .35rem;
-        font-size: 1rem;
-    }
+ .areas-list {
+  gap: .45rem;
+ }
 
-    .areas-list {
-        gap: .45rem;
-    }
+ .areas-list span {
+  padding: .4rem .65rem;
+  font-size: .76rem;
+ }
 
-    .areas-list span {
-        padding: .4rem .65rem;
-        font-size: .76rem;
-    }
+ .card-grid,
+ .toolbox-grid {
+  grid-template-columns: 1fr;
+ }
 
-    .card-grid,
-    .toolbox-grid {
-        grid-template-columns: 1fr;
-    }
+ .portal-card,
+ .tool-card {
+  min-height: 180px;
+ }
 
-    .portal-card,
-    .tool-card {
-        min-height: 180px;
-    }
+ .portal-explorer {
+  padding: 1rem;
+ }
 
-    .about-card {
-        align-items: flex-start;
-    }
+ .about-card {
+  align-items: flex-start;
+ }
 
-    .footer-inner {
-        align-items: flex-start;
-        flex-direction: column;
-    }
-
+ .footer-inner {
+  align-items: flex-start;
+  flex-direction: column;
+ }
 }
 
 @media(prefers-reduced-motion:reduce) {
+ html {
+  scroll-behavior: auto;
+ }
 
-    html {
-        scroll-behavior: auto;
-    }
-
-    *,
-    *::before,
-    *::after {
-        transition: none !important;
-    }
-
+ *,
+ *::before,
+ *::after {
+  transition: none !important;
+ }
 }
 
 </style>
 
 </head>
 
-
 <body>
 
 <a class="skip-link" href="#conteudo">
-    Saltar para o conteúdo principal
+ Saltar para o conteúdo principal
 </a>
 
 
 <header class="site-header" aria-labelledby="site-title">
 
-    <div class="header-inner">
+ <div class="header-inner">
 
-        <div class="header-brand">
+  <div class="header-brand">
 
-            <img
-                src="avatar.png"
-                alt="Símbolo JP"
-                class="logo-img"
-            >
+   <img
+    src="avatar.png"
+    alt="Símbolo JP"
+    class="logo-img"
+   >
 
-            <div class="header-title">
+   <div class="header-title">
 
-                <p class="eyebrow">
-                    Portal educativo
-                </p>
+    <p class="eyebrow">
+     Portal educativo
+    </p>
 
-                <h1 id="site-title">
-                    Recursos Didáticos
-                </h1>
+    <h1 id="site-title">
+     Recursos Didáticos
+    </h1>
 
-                <p class="subtitle">
-                    Formação · Tecnologia · Inteligência Artificial
-                </p>
+    <p class="subtitle">
+     Formação · Tecnologia · Inteligência Artificial
+    </p>
 
-            </div>
+   </div>
 
-        </div>
+  </div>
 
 
-        <div class="header-areas" aria-label="Áreas principais">
+  <div class="header-areas" aria-label="Áreas principais">
 
-            <p class="areas-label">
-                Áreas principais
-            </p>
+   <p class="areas-label">
+    Áreas principais
+   </p>
 
-            <div class="areas-list">
+   <div class="areas-list">
+    <span>Administração Pública</span>
+    <span>Transformação Digital</span>
+    <span>Formação</span>
+    <span>Inovação</span>
+    <span>Inteligência Artificial</span>
+    <span>Tecnologia</span>
+   </div>
 
-                <span>Administração Pública</span>
-                <span>Transformação Digital</span>
-                <span>Formação</span>
-                <span>Inovação</span>
-                <span>Inteligência Artificial</span>
-                <span>Tecnologia</span>
+  </div>
 
-            </div>
-
-        </div>
-
-    </div>
+ </div>
 
 </header>
 
@@ -652,12 +919,102 @@ main {
 
 <section class="intro">
 
-    <h2>Recursos Didáticos</h2>
+ <h2>Recursos Didáticos</h2>
 
-    <p>
-        Explore ferramentas, atividades e conteúdos para apoiar a aprendizagem,
-        a produtividade e a colaboração digital.
-    </p>
+ <p>
+  Explore ferramentas, atividades e conteúdos para apoiar a aprendizagem,
+  a produtividade e a colaboração digital.
+ </p>
+
+</section>
+
+
+<!-- EXPLORAR O PORTAL -->
+
+<section class="portal-explorer" aria-labelledby="explorer-title">
+
+ <div class="explorer-heading">
+  <div>
+   <h2 id="explorer-title">Explore o portal</h2>
+   <p>Pesquise recursos ou consulte os conteúdos guardados nos favoritos.</p>
+  </div>
+ </div>
+
+ <div class="search-wrapper">
+
+  <span class="search-icon" aria-hidden="true">⌕</span>
+
+  <label for="portal-search" class="skip-link">
+   Pesquisar no portal
+  </label>
+
+  <input
+   type="search"
+   id="portal-search"
+   class="portal-search"
+   placeholder="Pesquisar recursos, ferramentas e conteúdos..."
+   autocomplete="off"
+   spellcheck="false"
+  >
+
+  <button
+   type="button"
+   id="clear-search"
+   class="clear-search"
+   aria-label="Limpar pesquisa"
+   title="Limpar pesquisa"
+  >
+   ×
+  </button>
+
+ </div>
+
+ <div class="explorer-actions">
+
+  <button
+   type="button"
+   id="show-favourites"
+   class="explorer-button"
+   aria-expanded="false"
+   aria-controls="favourites-panel"
+  >
+   <span aria-hidden="true">★</span>
+   Favoritos
+   <span id="favourites-count" class="explorer-count">0</span>
+  </button>
+
+ </div>
+
+ <div
+  id="search-results"
+  class="search-results"
+  aria-live="polite"
+  hidden
+ >
+
+  <div class="results-heading">
+   <h3>Resultados da pesquisa</h3>
+   <p id="results-status" class="results-status"></p>
+  </div>
+
+  <div id="results-list" class="results-list"></div>
+
+ </div>
+
+ <div
+  id="favourites-panel"
+  class="favourites-panel"
+  hidden
+ >
+
+  <div class="results-heading">
+   <h3>Os meus favoritos</h3>
+   <p class="results-status">Guardados neste navegador</p>
+  </div>
+
+  <div id="favourites-list" class="results-list"></div>
+
+ </div>
 
 </section>
 
@@ -665,218 +1022,187 @@ main {
 <!-- RECURSOS PRINCIPAIS -->
 
 <nav
-    class="card-grid"
-    aria-label="Recursos didáticos principais"
+ class="card-grid"
+ aria-label="Recursos didáticos principais"
 >
 
-
-<!-- QUADRO BRANCO -->
 
 <a class="portal-card" href="quadro-branco.html">
 
-    <span class="card-icon" aria-hidden="true">🖍️</span>
+ <span class="card-icon" aria-hidden="true">🖍️</span>
 
-    <span>
-        <span class="card-title">Quadro Branco</span>
-        <span class="card-description">
-            Espaço visual para desenhar, explicar e organizar ideias.
-        </span>
-    </span>
+ <span>
+  <span class="card-title">Quadro Branco</span>
+  <span class="card-description">
+   Espaço visual para desenhar, explicar e organizar ideias.
+  </span>
+ </span>
 
-    <span class="card-action">
-        Abrir recurso <span aria-hidden="true">→</span>
-    </span>
+ <span class="card-action">
+  Abrir recurso <span aria-hidden="true">→</span>
+ </span>
 
 </a>
 
-
-<!-- POMODORO -->
 
 <a class="portal-card" href="pomodoro.html">
 
-    <span class="card-icon" aria-hidden="true">🍅</span>
+ <span class="card-icon" aria-hidden="true">🍅</span>
 
-    <span>
-        <span class="card-title">Pomodoro</span>
-        <span class="card-description">
-            Sessões de foco com pausas para gerir melhor o tempo.
-        </span>
-    </span>
+ <span>
+  <span class="card-title">Pomodoro</span>
+  <span class="card-description">
+   Sessões de foco com pausas para gerir melhor o tempo.
+  </span>
+ </span>
 
-    <span class="card-action">
-        Abrir recurso <span aria-hidden="true">→</span>
-    </span>
+ <span class="card-action">
+  Abrir recurso <span aria-hidden="true">→</span>
+ </span>
 
 </a>
 
 
-<!-- INTELIGÊNCIA ARTIFICIAL -->
+<a class="portal-card" href="recursos/inteligencia-artificial.html">
+
+ <span class="card-icon" aria-hidden="true">🤖</span>
+
+ <span>
+  <span class="card-title">Inteligência Artificial</span>
+  <span class="card-description">
+   Tutoriais, prompts e recursos práticos para explorar ferramentas
+   de Inteligência Artificial.
+  </span>
+ </span>
+
+ <span class="card-action">
+  Explorar recurso <span aria-hidden="true">→</span>
+ </span>
+
+</a>
+
 
 <a
-    class="portal-card"
-    href="recursos/inteligencia-artificial.html"
+ class="portal-card"
+ href="quiz-m365/quiz-m365.html"
+ aria-label="Abrir Quiz Microsoft 365"
 >
 
-    <span class="card-icon" aria-hidden="true">🤖</span>
+ <span class="card-icon" aria-hidden="true">❓</span>
 
-    <span>
-        <span class="card-title">Inteligência Artificial</span>
-        <span class="card-description">
-            Tutoriais, prompts e recursos práticos para explorar
-            ferramentas de Inteligência Artificial.
-        </span>
-    </span>
+ <span>
+  <span class="card-title">Quiz M365</span>
+  <span class="card-description">
+   Teste os seus conhecimentos sobre aplicações e ferramentas Microsoft 365.
+  </span>
+ </span>
 
-    <span class="card-action">
-        Explorar recurso <span aria-hidden="true">→</span>
-    </span>
+ <span class="card-action">
+  Iniciar Quiz <span aria-hidden="true">→</span>
+ </span>
 
 </a>
 
-
-<!-- QUIZ M365 -->
 
 <a
-    class="portal-card"
-    href="quiz-m365/quiz-m365.html"
-    aria-label="Abrir Quiz Microsoft 365"
+ class="portal-card"
+ href="desafio/"
+ aria-label="Abrir Desafio do Dia"
 >
 
-    <span class="card-icon" aria-hidden="true">❓</span>
+ <span class="card-icon" aria-hidden="true">🏆</span>
 
-    <span>
-        <span class="card-title">Quiz M365</span>
-        <span class="card-description">
-            Teste os seus conhecimentos sobre aplicações
-            e ferramentas Microsoft 365.
-        </span>
-    </span>
+ <span>
+  <span class="card-title">Desafio do Dia</span>
+  <span class="card-description">
+   Jogo interativo de perguntas e desafios para dinamizar sessões de formação.
+  </span>
+ </span>
 
-    <span class="card-action">
-        Iniciar Quiz <span aria-hidden="true">→</span>
-    </span>
+ <span class="card-action">
+  Iniciar desafio <span aria-hidden="true">→</span>
+ </span>
 
 </a>
 
-
-<!-- DESAFIO DO DIA -->
-
-<a
-    class="portal-card"
-    href="desafio/"
-    aria-label="Abrir Desafio do Dia"
->
-
-    <span class="card-icon" aria-hidden="true">🏆</span>
-
-    <span>
-        <span class="card-title">Desafio do Dia</span>
-        <span class="card-description">
-            Jogo interativo de perguntas e desafios para dinamizar
-            sessões de formação.
-        </span>
-    </span>
-
-    <span class="card-action">
-        Iniciar desafio <span aria-hidden="true">→</span>
-    </span>
-
-</a>
-
-
-<!-- RECURSOS EXTERNOS -->
 
 <a class="portal-card" href="recursos.html">
 
-    <span class="card-icon" aria-hidden="true">🔗</span>
+ <span class="card-icon" aria-hidden="true">🔗</span>
 
-    <span>
-        <span class="card-title">Recursos Externos</span>
-        <span class="card-description">
-            Ferramentas digitais para criar, ensinar, colaborar
-            e experimentar.
-        </span>
-    </span>
+ <span>
+  <span class="card-title">Recursos Externos</span>
+  <span class="card-description">
+   Ferramentas digitais para criar, ensinar, colaborar e experimentar.
+  </span>
+ </span>
 
-    <span class="card-action">
-        Ver recursos <span aria-hidden="true">→</span>
-    </span>
+ <span class="card-action">
+  Ver recursos <span aria-hidden="true">→</span>
+ </span>
 
 </a>
 
 
-<!-- MICROSOFT LEARN -->
+<a class="portal-card" href="recursos/microsoft-learn.html">
+
+ <span class="card-icon" aria-hidden="true">🎓</span>
+
+ <span>
+  <span class="card-title">Microsoft Learn</span>
+  <span class="card-description">
+   Formação oficial sobre Microsoft 365, Copilot, agentes,
+   Power Platform e outras tecnologias Microsoft.
+  </span>
+ </span>
+
+ <span class="card-action">
+  Explorar formação <span aria-hidden="true">→</span>
+ </span>
+
+</a>
+
+
+<a class="portal-card" href="recursos/founderz.html">
+
+ <span class="card-icon" aria-hidden="true">🧠</span>
+
+ <span>
+  <span class="card-title">Founderz | AI Business School</span>
+  <span class="card-description">
+   Formação em Inteligência Artificial, Copilot, prompting,
+   agentes, automatização e utilização responsável da IA.
+  </span>
+ </span>
+
+ <span class="card-action">
+  Explorar formação <span aria-hidden="true">→</span>
+ </span>
+
+</a>
+
 
 <a
-    class="portal-card"
-    href="recursos/microsoft-learn.html"
+ class="portal-card"
+ href="recursos/sharepoint.html"
+ aria-label="Abrir Guia SharePoint"
 >
 
-    <span class="card-icon" aria-hidden="true">🎓</span>
+ <span class="card-icon" aria-hidden="true">🌐</span>
 
-    <span>
-        <span class="card-title">Microsoft Learn</span>
-        <span class="card-description">
-            Formação oficial sobre Microsoft 365, Copilot,
-            agentes, Power Platform e outras tecnologias Microsoft.
-        </span>
-    </span>
+ <span>
+  <span class="card-title">Guia SharePoint</span>
+  <span class="card-description">
+   Guia passo a passo para criar, estruturar e gerir sites,
+   páginas, bibliotecas e permissões no SharePoint.
+  </span>
+ </span>
 
-    <span class="card-action">
-        Explorar formação <span aria-hidden="true">→</span>
-    </span>
-
-</a>
-
-
-<!-- FOUNDERZ -->
-
-<a
-    class="portal-card"
-    href="recursos/founderz.html"
->
-
-    <span class="card-icon" aria-hidden="true">🧠</span>
-
-    <span>
-        <span class="card-title">Founderz | AI Business School</span>
-        <span class="card-description">
-            Formação em Inteligência Artificial, Copilot, prompting,
-            agentes, automatização e utilização responsável da IA.
-        </span>
-    </span>
-
-    <span class="card-action">
-        Explorar formação <span aria-hidden="true">→</span>
-    </span>
+ <span class="card-action">
+  Abrir guia <span aria-hidden="true">→</span>
+ </span>
 
 </a>
-
-
-<!-- GUIA SHAREPOINT -->
-
-<a
-    class="portal-card"
-    href="recursos/sharepoint.html"
-    aria-label="Abrir Guia SharePoint"
->
-
-    <span class="card-icon" aria-hidden="true">🌐</span>
-
-    <span>
-        <span class="card-title">Guia SharePoint</span>
-        <span class="card-description">
-            Guia passo a passo para criar, estruturar e gerir
-            sites, páginas, bibliotecas e permissões no SharePoint.
-        </span>
-    </span>
-
-    <span class="card-action">
-        Abrir guia <span aria-hidden="true">→</span>
-    </span>
-
-</a>
-
 
 </nav>
 
@@ -885,246 +1211,191 @@ main {
 
 <section class="section-heading">
 
-    <h2>Caixa de Ferramentas do Formador</h2>
+ <h2>Caixa de Ferramentas do Formador</h2>
 
-    <p>
-        Ferramentas para planear formação, produzir atividades,
-        avaliar aprendizagens e desenvolver conteúdos digitais.
-    </p>
+ <p>
+  Ferramentas para planear formação, produzir atividades,
+  avaliar aprendizagens e desenvolver conteúdos digitais.
+ </p>
 
 </section>
 
 
 <div
-    class="toolbox-grid"
-    role="list"
-    aria-label="Caixa de Ferramentas do Formador"
+ class="toolbox-grid"
+ role="list"
+ aria-label="Caixa de Ferramentas do Formador"
 >
 
-
-<!-- DESIGN INSTRUCIONAL -->
 
 <a
-    class="tool-card"
-    href="ferramentas/design-instrucional.html"
-    role="listitem"
+ class="tool-card"
+ href="ferramentas/design-instrucional.html"
+ role="listitem"
 >
 
-    <div>
-        <span class="card-icon" aria-hidden="true">🧭</span>
+ <div>
+  <span class="card-icon" aria-hidden="true">🧭</span>
+  <span class="card-title">Design Instrucional</span>
+  <span class="card-description">
+   Planos de sessão, objetivos, ADDIE, matrizes pedagógicas e storyboards.
+  </span>
+ </div>
 
-        <span class="card-title">
-            Design Instrucional
-        </span>
-
-        <span class="card-description">
-            Planos de sessão, objetivos, ADDIE,
-            matrizes pedagógicas e storyboards.
-        </span>
-    </div>
-
-    <span class="card-action">
-        Explorar 6 ferramentas <span aria-hidden="true">→</span>
-    </span>
+ <span class="card-action">
+  Explorar 6 ferramentas <span aria-hidden="true">→</span>
+ </span>
 
 </a>
 
 
-<!-- GERADORES PEDAGÓGICOS -->
-
 <a
-    class="tool-card"
-    href="ferramentas/geradores-pedagogicos.html"
-    role="listitem"
+ class="tool-card"
+ href="ferramentas/geradores-pedagogicos.html"
+ role="listitem"
 >
 
-    <div>
-        <span class="card-icon" aria-hidden="true">📝</span>
+ <div>
+  <span class="card-icon" aria-hidden="true">📝</span>
+  <span class="card-title">Geradores Pedagógicos</span>
+  <span class="card-description">
+   Dinâmicas de grupo, estudos de caso, perguntas para debate,
+   atividades, cenários e guiões de trabalho de grupo.
+  </span>
+ </div>
 
-        <span class="card-title">
-            Geradores Pedagógicos
-        </span>
-
-        <span class="card-description">
-            Dinâmicas de grupo, estudos de caso, perguntas para debate,
-            atividades, cenários e guiões de trabalho de grupo.
-        </span>
-    </div>
-
-    <span class="card-action">
-        Explorar 6 ferramentas <span aria-hidden="true">→</span>
-    </span>
+ <span class="card-action">
+  Explorar 6 ferramentas <span aria-hidden="true">→</span>
+ </span>
 
 </a>
 
 
-<!-- AVALIAÇÃO E FEEDBACK -->
-
 <a
-    class="tool-card"
-    href="ferramentas/avaliacao-feedback.html"
-    role="listitem"
+ class="tool-card"
+ href="ferramentas/avaliacao-feedback.html"
+ role="listitem"
 >
 
-    <div>
-        <span class="card-icon" aria-hidden="true">📊</span>
+ <div>
+  <span class="card-icon" aria-hidden="true">📊</span>
+  <span class="card-title">Avaliação &amp; Feedback</span>
+  <span class="card-description">
+   Rubricas, grelhas, classificações, autoavaliação e feedback.
+  </span>
+ </div>
 
-        <span class="card-title">
-            Avaliação &amp; Feedback
-        </span>
-
-        <span class="card-description">
-            Rubricas, grelhas, classificações,
-            autoavaliação e feedback.
-        </span>
-    </div>
-
-    <span class="card-action">
-        Explorar 6 ferramentas <span aria-hidden="true">→</span>
-    </span>
+ <span class="card-action">
+  Explorar 6 ferramentas <span aria-hidden="true">→</span>
+ </span>
 
 </a>
 
 
-<!-- GESTÃO DA FORMAÇÃO -->
-
 <a
-    class="tool-card"
-    href="ferramentas/gestao-formacao.html"
-    role="listitem"
+ class="tool-card"
+ href="ferramentas/gestao-formacao.html"
+ role="listitem"
 >
 
-    <div>
-        <span class="card-icon" aria-hidden="true">📅</span>
+ <div>
+  <span class="card-icon" aria-hidden="true">📅</span>
+  <span class="card-title">Gestão da Formação</span>
+  <span class="card-description">
+   Horas, sessões, presenças, checklists, tarefas e planeamento.
+  </span>
+ </div>
 
-        <span class="card-title">
-            Gestão da Formação
-        </span>
-
-        <span class="card-description">
-            Horas, sessões, presenças,
-            checklists, tarefas e planeamento.
-        </span>
-    </div>
-
-    <span class="card-action">
-        Explorar 6 ferramentas <span aria-hidden="true">→</span>
-    </span>
+ <span class="card-action">
+  Explorar 6 ferramentas <span aria-hidden="true">→</span>
+ </span>
 
 </a>
 
 
-<!-- E-LEARNING & MOODLE -->
-
 <a
-    class="tool-card"
-    href="ferramentas/elearning-moodle.html"
-    role="listitem"
+ class="tool-card"
+ href="ferramentas/elearning-moodle.html"
+ role="listitem"
 >
 
-    <div>
-        <span class="card-icon" aria-hidden="true">🎓</span>
+ <div>
+  <span class="card-icon" aria-hidden="true">🎓</span>
+  <span class="card-title">E-learning &amp; Moodle</span>
+  <span class="card-description">
+   Cursos Moodle, H5P/Lumi, módulos, atividades e avaliação online.
+  </span>
+ </div>
 
-        <span class="card-title">
-            E-learning &amp; Moodle
-        </span>
-
-        <span class="card-description">
-            Cursos Moodle, H5P/Lumi, módulos,
-            atividades e avaliação online.
-        </span>
-    </div>
-
-    <span class="card-action">
-        Explorar 6 ferramentas <span aria-hidden="true">→</span>
-    </span>
+ <span class="card-action">
+  Explorar 6 ferramentas <span aria-hidden="true">→</span>
+ </span>
 
 </a>
 
 
-<!-- LABORATÓRIO DIGITAL -->
-
 <a
-    class="tool-card"
-    href="ferramentas/laboratorio-digital.html"
-    role="listitem"
+ class="tool-card"
+ href="ferramentas/laboratorio-digital.html"
+ role="listitem"
 >
 
-    <div>
-        <span class="card-icon" aria-hidden="true">🛠️</span>
+ <div>
+  <span class="card-icon" aria-hidden="true">🛠️</span>
+  <span class="card-title">Laboratório Digital</span>
+  <span class="card-description">
+   QR Codes, HTML, Markdown, JSON, cores e outros utilitários.
+  </span>
+ </div>
 
-        <span class="card-title">
-            Laboratório Digital
-        </span>
-
-        <span class="card-description">
-            QR Codes, HTML, Markdown, JSON,
-            cores e outros utilitários.
-        </span>
-    </div>
-
-    <span class="card-action">
-        Explorar 6 ferramentas <span aria-hidden="true">→</span>
-    </span>
+ <span class="card-action">
+  Explorar 6 ferramentas <span aria-hidden="true">→</span>
+ </span>
 
 </a>
 
 
-<!-- ACESSIBILIDADE & QUALIDADE -->
-
 <a
-    class="tool-card"
-    href="ferramentas/acessibilidade-qualidade.html"
-    role="listitem"
+ class="tool-card"
+ href="ferramentas/acessibilidade-qualidade.html"
+ role="listitem"
 >
 
-    <div>
-        <span class="card-icon" aria-hidden="true">♿</span>
+ <div>
+  <span class="card-icon" aria-hidden="true">♿</span>
+  <span class="card-title">Acessibilidade &amp; Qualidade</span>
+  <span class="card-description">
+   Contraste, WCAG, legibilidade, linguagem clara e qualidade pedagógica.
+  </span>
+ </div>
 
-        <span class="card-title">
-            Acessibilidade &amp; Qualidade
-        </span>
-
-        <span class="card-description">
-            Contraste, WCAG, legibilidade,
-            linguagem clara e qualidade pedagógica.
-        </span>
-    </div>
-
-    <span class="card-action">
-        Explorar 6 ferramentas <span aria-hidden="true">→</span>
-    </span>
+ <span class="card-action">
+  Explorar 6 ferramentas <span aria-hidden="true">→</span>
+ </span>
 
 </a>
 
 
-<!-- METODOLOGIAS ATIVAS -->
-
 <a
-    class="tool-card"
-    href="ferramentas/metodologias-ativas.html"
-    role="listitem"
+ class="tool-card"
+ href="ferramentas/metodologias-ativas.html"
+ role="listitem"
 >
 
-    <div>
-        <span class="card-icon" aria-hidden="true">💡</span>
+ <div>
+  <span class="card-icon" aria-hidden="true">💡</span>
+  <span class="card-title">Metodologias Ativas</span>
+  <span class="card-description">
+   Design Thinking, ABP, gamificação, microlearning,
+   role-playing e outras metodologias.
+  </span>
+ </div>
 
-        <span class="card-title">
-            Metodologias Ativas
-        </span>
-
-        <span class="card-description">
-            Design Thinking, ABP, gamificação,
-            microlearning, role-playing e outras metodologias.
-        </span>
-    </div>
-
-    <span class="card-action">
-        Explorar 6 ferramentas <span aria-hidden="true">→</span>
-    </span>
+ <span class="card-action">
+  Explorar 6 ferramentas <span aria-hidden="true">→</span>
+ </span>
 
 </a>
-
 
 </div>
 
@@ -1133,33 +1404,33 @@ main {
 
 <section class="about-section" aria-label="Sobre">
 
-    <a
-        class="about-card"
-        href="sobre.html"
-        aria-label="Abrir página Sobre"
-    >
+ <a
+  class="about-card"
+  href="sobre.html"
+  aria-label="Abrir página Sobre"
+ >
 
-        <span class="about-icon" aria-hidden="true">
-            ℹ️
-        </span>
+  <span class="about-icon" aria-hidden="true">
+   ℹ️
+  </span>
 
-        <span class="about-content">
+  <span class="about-content">
 
-            <span class="about-title">
-                Sobre
-            </span>
+   <span class="about-title">
+    Sobre
+   </span>
 
-            <span class="about-description">
-                Percurso, habilitações, formação e principais áreas de intervenção.
-            </span>
+   <span class="about-description">
+    Percurso, habilitações, formação e principais áreas de intervenção.
+   </span>
 
-        </span>
+  </span>
 
-        <span class="about-action" aria-hidden="true">
-            →
-        </span>
+  <span class="about-action" aria-hidden="true">
+   →
+  </span>
 
-    </a>
+ </a>
 
 </section>
 
@@ -1171,22 +1442,608 @@ main {
 
 <footer class="site-footer">
 
-    <div class="footer-inner">
+ <div class="footer-inner">
 
-        <p>
-            © 2026 João Pernas · Recursos Didáticos. Todos os direitos reservados.
-        </p>
+  <p>
+   © 2026 João Pernas · Recursos Didáticos. Todos os direitos reservados.
+  </p>
 
-        <a
-            class="footer-link"
-            href="#conteudo"
-        >
-            Voltar ao topo ↑
-        </a>
+  <a
+   class="footer-link"
+   href="#conteudo"
+  >
+   Voltar ao topo ↑
+  </a>
 
-    </div>
+ </div>
 
 </footer>
+
+
+<script>
+(function () {
+ "use strict";
+
+ const searchInput = document.getElementById("portal-search");
+ const clearSearchButton = document.getElementById("clear-search");
+ const searchResults = document.getElementById("search-results");
+ const resultsList = document.getElementById("results-list");
+ const resultsStatus = document.getElementById("results-status");
+
+ const favouritesButton = document.getElementById("show-favourites");
+ const favouritesPanel = document.getElementById("favourites-panel");
+ const favouritesList = document.getElementById("favourites-list");
+ const favouritesCount = document.getElementById("favourites-count");
+
+ const storageKey = "recursos-didaticos-favoritos";
+
+ const normalise = value =>
+  String(value || "")
+   .normalize("NFD")
+   .replace(/[\u0300-\u036f]/g, "")
+   .toLowerCase()
+   .trim();
+
+
+ const resourceItems = [
+
+  {
+   id: "quadro-branco",
+   name: "Quadro Branco",
+   category: "Recursos principais",
+   icon: "🖍️",
+   url: "quadro-branco.html",
+   keywords: "desenho quadro ideias explicação visual"
+  },
+
+  {
+   id: "pomodoro",
+   name: "Pomodoro",
+   category: "Recursos principais",
+   icon: "🍅",
+   url: "pomodoro.html",
+   keywords: "tempo foco produtividade pausas"
+  },
+
+  {
+   id: "inteligencia-artificial",
+   name: "Inteligência Artificial",
+   category: "Recursos principais",
+   icon: "🤖",
+   url: "recursos/inteligencia-artificial.html",
+   keywords: "ia inteligência artificial prompts copilot agentes"
+  },
+
+  {
+   id: "quiz-m365",
+   name: "Quiz Microsoft 365",
+   category: "Recursos principais",
+   icon: "❓",
+   url: "quiz-m365/quiz-m365.html",
+   keywords: "quiz microsoft 365 teams forms loop sharepoint onedrive copilot"
+  },
+
+  {
+   id: "desafio-dia",
+   name: "Desafio do Dia",
+   category: "Recursos principais",
+   icon: "🏆",
+   url: "desafio/",
+   keywords: "jogo perguntas desafio formação"
+  },
+
+  {
+   id: "recursos-externos",
+   name: "Recursos Externos",
+   category: "Recursos principais",
+   icon: "🔗",
+   url: "recursos.html",
+   keywords: "recursos externos ferramentas sites imagens"
+  },
+
+  {
+   id: "microsoft-learn",
+   name: "Microsoft Learn",
+   category: "Recursos principais",
+   icon: "🎓",
+   url: "recursos/microsoft-learn.html",
+   keywords: "microsoft learn copilot teams sharepoint power automate formação"
+  },
+
+  {
+   id: "founderz",
+   name: "Founderz | AI Business School",
+   category: "Recursos principais",
+   icon: "🧠",
+   url: "recursos/founderz.html",
+   keywords: "founderz inteligência artificial copilot prompting agentes"
+  },
+
+  {
+   id: "sharepoint",
+   name: "Guia SharePoint",
+   category: "Recursos principais",
+   icon: "🌐",
+   url: "recursos/sharepoint.html",
+   keywords: "sharepoint sites páginas bibliotecas permissões metadados"
+  },
+
+  {
+   id: "design-instrucional",
+   name: "Design Instrucional",
+   category: "Caixa de Ferramentas",
+   icon: "🧭",
+   url: "ferramentas/design-instrucional.html",
+   keywords: "objetivos addie plano sessão matriz competências storyboard"
+  },
+
+  {
+   id: "geradores-pedagogicos",
+   name: "Geradores Pedagógicos",
+   category: "Caixa de Ferramentas",
+   icon: "📝",
+   url: "ferramentas/geradores-pedagogicos.html",
+   keywords: "dinâmicas estudos caso perguntas debate atividades cenários guiões"
+  },
+
+  {
+   id: "avaliacao-feedback",
+   name: "Avaliação & Feedback",
+   category: "Caixa de Ferramentas",
+   icon: "📊",
+   url: "ferramentas/avaliacao-feedback.html",
+   keywords: "avaliação feedback rubricas grelhas competências questionário"
+  },
+
+  {
+   id: "gestao-formacao",
+   name: "Gestão da Formação",
+   category: "Caixa de Ferramentas",
+   icon: "📅",
+   url: "ferramentas/gestao-formacao.html",
+   keywords: "gestão formação inscrições assiduidade tarefas cronograma"
+  },
+
+  {
+   id: "elearning-moodle",
+   name: "E-learning & Moodle",
+   category: "Caixa de Ferramentas",
+   icon: "🎓",
+   url: "ferramentas/elearning-moodle.html",
+   keywords: "elearning e-learning moodle h5p lumi curso módulo"
+  },
+
+  {
+   id: "laboratorio-digital",
+   name: "Laboratório Digital",
+   category: "Caixa de Ferramentas",
+   icon: "🛠️",
+   url: "ferramentas/laboratorio-digital.html",
+   keywords: "qr codes html markdown json cores utilitários digital"
+  },
+
+  {
+   id: "acessibilidade",
+   name: "Acessibilidade & Qualidade",
+   category: "Caixa de Ferramentas",
+   icon: "♿",
+   url: "ferramentas/acessibilidade-qualidade.html",
+   keywords: "acessibilidade qualidade wcag contraste legibilidade"
+  },
+
+  {
+   id: "metodologias-ativas",
+   name: "Metodologias Ativas",
+   category: "Caixa de Ferramentas",
+   icon: "💡",
+   url: "ferramentas/metodologias-ativas.html",
+   keywords: "design thinking abp gamificação microlearning role playing"
+  },
+
+  {
+   id: "sobre",
+   name: "Sobre",
+   category: "Portal",
+   icon: "ℹ️",
+   url: "sobre.html",
+   keywords: "percurso habilitações formação áreas intervenção"
+  }
+
+ ];
+
+
+ function getFavourites() {
+
+  try {
+
+   const stored = JSON.parse(
+    localStorage.getItem(storageKey)
+   );
+
+   return Array.isArray(stored) ? stored : [];
+
+  } catch {
+
+   return [];
+
+  }
+
+ }
+
+
+ function saveFavourites(favourites) {
+
+  try {
+
+   localStorage.setItem(
+    storageKey,
+    JSON.stringify(favourites)
+   );
+
+  } catch {}
+
+ }
+
+
+ function isFavourite(id) {
+  return getFavourites().includes(id);
+ }
+
+
+ function toggleFavourite(id) {
+
+  const favourites = getFavourites();
+
+  const index = favourites.indexOf(id);
+
+  if (index >= 0) {
+   favourites.splice(index,1);
+  } else {
+   favourites.push(id);
+  }
+
+  saveFavourites(favourites);
+
+  updateFavouritesCount();
+
+  if (!favouritesPanel.hidden) {
+   renderFavourites();
+  }
+
+  const query = searchInput.value.trim();
+
+  if (query) {
+   runSearch(query);
+  }
+
+ }
+
+
+ function createResultItem(item) {
+
+  const wrapper = document.createElement("div");
+  wrapper.className = "result-item";
+
+
+  const link = document.createElement("a");
+
+  link.href = item.url;
+  link.className = "result-link";
+
+
+  const icon = document.createElement("span");
+
+  icon.className = "result-icon";
+  icon.setAttribute("aria-hidden","true");
+  icon.textContent = item.icon;
+
+
+  const content = document.createElement("span");
+
+  content.className = "result-content";
+
+
+  const name = document.createElement("span");
+
+  name.className = "result-name";
+  name.textContent = item.name;
+
+
+  const category = document.createElement("span");
+
+  category.className = "result-category";
+  category.textContent = item.category;
+
+
+  content.append(name,category);
+  link.append(icon,content);
+
+
+  const favourite = document.createElement("button");
+
+  favourite.type = "button";
+  favourite.className = "favourite-button";
+
+
+  if (isFavourite(item.id)) {
+
+   favourite.classList.add("selected");
+
+   favourite.textContent = "★";
+
+   favourite.setAttribute(
+    "aria-label",
+    `Remover ${item.name} dos favoritos`
+   );
+
+   favourite.title = "Remover dos favoritos";
+
+  } else {
+
+   favourite.textContent = "☆";
+
+   favourite.setAttribute(
+    "aria-label",
+    `Adicionar ${item.name} aos favoritos`
+   );
+
+   favourite.title = "Adicionar aos favoritos";
+
+  }
+
+
+  favourite.addEventListener(
+   "click",
+   event => {
+
+    event.preventDefault();
+    event.stopPropagation();
+
+    toggleFavourite(item.id);
+
+   }
+  );
+
+
+  wrapper.append(link,favourite);
+
+  return wrapper;
+
+ }
+
+
+ function runSearch(query) {
+
+  const term = normalise(query);
+
+  clearSearchButton.style.display =
+   term ? "grid" : "none";
+
+
+  if (!term) {
+
+   searchResults.hidden = true;
+
+   resultsList.innerHTML = "";
+
+   resultsStatus.textContent = "";
+
+   return;
+
+  }
+
+
+  const matches = resourceItems.filter(item => {
+
+   const searchable = normalise(
+    `${item.name} ${item.category} ${item.keywords}`
+   );
+
+   return searchable.includes(term);
+
+  });
+
+
+  resultsList.innerHTML = "";
+
+
+  matches.forEach(item => {
+
+   resultsList.appendChild(
+    createResultItem(item)
+   );
+
+  });
+
+
+  resultsStatus.textContent =
+   matches.length === 1
+    ? "1 resultado"
+    : `${matches.length} resultados`;
+
+
+  if (!matches.length) {
+
+   const empty =
+    document.createElement("p");
+
+   empty.className = "empty-message";
+
+   empty.textContent =
+    "Não foram encontrados recursos para esta pesquisa.";
+
+   resultsList.appendChild(empty);
+
+  }
+
+
+  searchResults.hidden = false;
+
+ }
+
+
+ function renderFavourites() {
+
+  const favouriteIds =
+   getFavourites();
+
+
+  const items =
+   resourceItems.filter(
+    item =>
+     favouriteIds.includes(item.id)
+   );
+
+
+  favouritesList.innerHTML = "";
+
+
+  if (!items.length) {
+
+   const empty =
+    document.createElement("p");
+
+   empty.className = "empty-message";
+
+   empty.textContent =
+    "Ainda não adicionou recursos aos favoritos.";
+
+   favouritesList.appendChild(empty);
+
+   return;
+
+  }
+
+
+  items.forEach(item => {
+
+   favouritesList.appendChild(
+    createResultItem(item)
+   );
+
+  });
+
+ }
+
+
+ function updateFavouritesCount() {
+
+  favouritesCount.textContent =
+   getFavourites().length;
+
+ }
+
+
+ searchInput.addEventListener(
+  "input",
+  event => {
+
+   runSearch(event.target.value);
+
+  }
+ );
+
+
+ searchInput.addEventListener(
+  "keydown",
+  event => {
+
+   if (event.key === "Escape") {
+
+    searchInput.value = "";
+
+    runSearch("");
+
+    searchInput.blur();
+
+   }
+
+  }
+ );
+
+
+ clearSearchButton.addEventListener(
+  "click",
+  () => {
+
+   searchInput.value = "";
+
+   runSearch("");
+
+   searchInput.focus();
+
+  }
+ );
+
+
+ favouritesButton.addEventListener(
+  "click",
+  () => {
+
+   const willOpen =
+    favouritesPanel.hidden;
+
+
+   favouritesPanel.hidden =
+    !willOpen;
+
+
+   favouritesButton.classList.toggle(
+    "active",
+    willOpen
+   );
+
+
+   favouritesButton.setAttribute(
+    "aria-expanded",
+    String(willOpen)
+   );
+
+
+   if (willOpen) {
+    renderFavourites();
+   }
+
+  }
+ );
+
+
+ document.addEventListener(
+  "keydown",
+  event => {
+
+   const active =
+    document.activeElement;
+
+
+   const isTyping =
+    active &&
+    (
+     active.tagName === "INPUT" ||
+     active.tagName === "TEXTAREA" ||
+     active.isContentEditable
+    );
+
+
+   if (
+    event.key === "/" &&
+    !isTyping
+   ) {
+
+    event.preventDefault();
+
+    searchInput.focus();
+
+   }
+
+  }
+ );
+
+
+ updateFavouritesCount();
+
+})();
+</script>
 
 
 </body>
