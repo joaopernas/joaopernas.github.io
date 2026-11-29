@@ -1,477 +1,57 @@
 <!DOCTYPE html>
-<!DOCTYPE html>
-
 <html lang="pt-PT">
 <head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<meta content="Ferramentas pedagógicas para criação de dinâmicas, estudos de caso, debates, atividades, cenários e trabalhos de grupo." name="description"/>
-<meta content="#142a42" name="theme-color"/>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="description" content="Ferramentas pedagógicas para criação de dinâmicas, estudos de caso, debates, atividades, cenários e trabalhos de grupo.">
+<meta name="theme-color" content="#142a42">
+<link rel="icon" href="data:,">
 <title>Geradores Pedagógicos | Recursos Didáticos</title>
 <style>
-    :root {
-      --primary: #1f3b5b;
-      --primary-dark: #142a42;
-      --primary-light: #e9f0f7;
-      --accent: #2e78b7;
-      --accent-turquoise: #18aeb5;
-      --surface: #ffffff;
-      --background: #f4f7fa;
-      --text: #182433;
-      --muted: #5d6b7a;
-      --border: #d8e1ea;
-      --shadow: 0 12px 30px rgba(31, 59, 91, 0.10);
-      --radius: 18px;
-      --max-width: 1180px;
-    }
 
-    * {
-      box-sizing: border-box;
-    }
+:root{--navy:#142a42;--primary:#1f3b5b;--blue:#2e78b7;--cyan:#18aeb5;--gold:#e7ad39;--bg:#f3f7fb;--surface:#fff;--surface2:#eaf1f7;--surface3:#f8fafc;--text:#182433;--muted:#5d6b7a;--border:#d7e1eb;--ok:#18754d;--warn:#9a6212;--bad:#a43b3b;--shadow:0 16px 42px rgba(20,42,66,.11);--radius:20px;--max:1160px}
+[data-theme="dark"]{--bg:#0d1722;--surface:#142230;--surface2:#1b2d3d;--surface3:#101d29;--text:#edf5fb;--muted:#adc0cf;--border:#30475a;--primary:#8ec4ef;--blue:#68b9ee;--ok:#63d2a0;--warn:#f4c46f;--bad:#ff9a9a;--shadow:0 16px 42px rgba(0,0,0,.3)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;display:flex;flex-direction:column;color:var(--text);background:var(--bg);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.6}button,input,textarea,select{font:inherit}button{cursor:pointer}a{color:var(--blue)}[hidden]{display:none!important}:focus-visible{outline:3px solid var(--gold);outline-offset:3px}.skip-link{position:fixed;left:1rem;top:1rem;z-index:999;padding:.7rem 1rem;border-radius:10px;color:#fff;background:#000;transform:translateY(-180%)}.skip-link:focus{transform:none}
+.topbar{position:sticky;top:0;z-index:100;color:#fff;background:rgba(20,42,66,.96);border-bottom:1px solid rgba(255,255,255,.13);backdrop-filter:blur(12px)}.topbar-inner{width:min(calc(100% - 2rem),var(--max));min-height:66px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:1rem}.brand{display:flex;align-items:center;gap:.75rem;color:#fff;text-decoration:none;font-weight:850}.brand-mark{width:40px;height:40px;display:grid;place-items:center;border-radius:12px;color:#142a42;background:linear-gradient(135deg,#ffd77e,var(--gold));box-shadow:0 6px 18px rgba(0,0,0,.2)}.top-actions{display:flex;align-items:center;gap:.55rem}.back-link,.top-btn{min-height:40px;display:inline-flex;align-items:center;justify-content:center;padding:.54rem .8rem;border:1px solid rgba(255,255,255,.27);border-radius:11px;color:#fff;background:rgba(255,255,255,.08);text-decoration:none;font-weight:750}.back-link{color:#142a42;border-color:#ffd77e;background:linear-gradient(135deg,#ffd77e,var(--gold))}.back-link:hover{transform:translateX(-2px)}.top-btn:hover{background:rgba(255,255,255,.16)}
+.hero{position:relative;overflow:hidden;color:#fff;background:linear-gradient(132deg,#102438,#1f3b5b 58%,#176c79)}.hero:after{content:"";position:absolute;width:420px;height:420px;right:-130px;top:-190px;border-radius:50%;background:radial-gradient(circle,rgba(24,174,181,.4),transparent 65%)}.hero-inner{position:relative;z-index:1;width:min(calc(100% - 2rem),var(--max));margin:auto;padding:clamp(3rem,7vw,5.4rem) 0;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(260px,.6fr);gap:2.5rem;align-items:center}.eyebrow{margin:0 0 .75rem;color:#bcecf0;font-size:.78rem;font-weight:850;letter-spacing:.15em;text-transform:uppercase}.hero h1{margin:0;font-size:clamp(2.5rem,7vw,5rem);line-height:1;letter-spacing:-.04em}.hero h1 span{display:block;color:#91e1e5}.lead{max-width:760px;margin:1.2rem 0 0;color:#dfeaf2;font-size:clamp(1rem,2vw,1.16rem)}.hero-card{padding:1.3rem;border:1px solid rgba(255,255,255,.22);border-radius:22px;background:rgba(255,255,255,.09);box-shadow:0 22px 55px rgba(0,0,0,.2);backdrop-filter:blur(10px)}.hero-card strong{display:block;font-size:1.15rem}.hero-card p{margin:.45rem 0 0;color:#e2edf4}.hero-badges{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:1rem}.hero-badges span{padding:.3rem .55rem;border-radius:999px;background:rgba(255,255,255,.11);font-size:.76rem;font-weight:750}
+.container{width:min(calc(100% - 2rem),var(--max));margin:0 auto;padding:2.4rem 0 4.5rem;flex:1}.section-head{margin-bottom:1.3rem}.section-kicker{margin:0 0 .35rem;color:var(--blue);font-size:.77rem;font-weight:850;letter-spacing:.13em;text-transform:uppercase}.section-head h2{margin:0;font-size:clamp(1.7rem,4vw,2.65rem);line-height:1.12}.section-head p{max-width:800px;margin:.65rem 0 0;color:var(--muted)}
+.tool-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}.tool-card{min-height:245px;display:flex;flex-direction:column;justify-content:space-between;padding:1.25rem;border:1px solid var(--border);border-radius:var(--radius);color:var(--text);background:var(--surface);box-shadow:0 10px 28px rgba(20,42,66,.07);text-decoration:none;transition:.18s}.tool-card:hover{transform:translateY(-4px);border-color:var(--blue);box-shadow:var(--shadow)}.tool-icon{width:52px;height:52px;display:grid;place-items:center;border-radius:15px;background:var(--surface2);font-size:1.55rem}.tool-card h3{margin:.9rem 0 .35rem;font-size:1.12rem}.tool-card p{margin:0;color:var(--muted);font-size:.91rem}.tool-meta{display:flex;align-items:center;justify-content:space-between;gap:.7rem;margin-top:1rem;color:var(--blue);font-size:.82rem;font-weight:850}.tag{padding:.23rem .5rem;border-radius:999px;color:var(--primary);background:var(--surface2);font-size:.69rem;text-transform:uppercase}
+.workspace{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,.85fr);gap:1.1rem;align-items:start}.panel{padding:1.25rem;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface);box-shadow:0 10px 28px rgba(20,42,66,.06)}.panel h2,.panel h3{margin-top:0}.panel-title{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;margin-bottom:1rem}.panel-title h2,.panel-title h3{margin:0}.panel-title p{margin:.25rem 0 0;color:var(--muted);font-size:.88rem}.field{display:grid;gap:.38rem;margin-bottom:.9rem}.field label,.label{color:var(--muted);font-size:.81rem;font-weight:800}.field input,.field textarea,.field select,.codebox{width:100%;padding:.78rem .85rem;border:1px solid var(--border);border-radius:12px;color:var(--text);background:var(--surface3)}.field textarea{min-height:160px;resize:vertical}.codebox{min-height:260px;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.88rem;line-height:1.55;resize:vertical;tab-size:2}.row{display:grid;grid-template-columns:repeat(2,1fr);gap:.8rem}.row-3{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem}.actions{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:1rem}.btn{min-height:42px;padding:.58rem .85rem;border:1px solid var(--border);border-radius:11px;color:var(--text);background:var(--surface2);font-weight:800}.btn:hover{filter:brightness(.98);transform:translateY(-1px)}.btn.primary{color:#fff;border-color:var(--blue);background:linear-gradient(135deg,var(--blue),var(--cyan))}.btn.danger{color:var(--bad);background:var(--surface)}.btn.small{min-height:34px;padding:.38rem .6rem;font-size:.78rem}.status{margin-top:.9rem;padding:.75rem .85rem;border-radius:12px;color:var(--muted);background:var(--surface2);font-size:.88rem}.status.ok{color:var(--ok);border-left:4px solid var(--ok)}.status.bad{color:var(--bad);border-left:4px solid var(--bad)}.status.warn{color:var(--warn);border-left:4px solid var(--warn)}.preview{min-height:300px;overflow:auto;border:1px solid var(--border);border-radius:15px;background:#fff;color:#182433}.preview-pad{padding:1rem}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:.65rem;margin-top:.9rem}.metric{padding:.75rem;border-radius:13px;background:var(--surface2)}.metric strong{display:block;color:var(--text);font-size:1.15rem}.metric span{color:var(--muted);font-size:.75rem}.note{margin-top:1rem;padding:.9rem;border-left:4px solid var(--cyan);border-radius:10px;background:var(--surface2);color:var(--muted);font-size:.87rem}.tabs{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1rem}.tab{padding:.5rem .75rem;border:1px solid var(--border);border-radius:10px;color:var(--muted);background:var(--surface);font-weight:800}.tab.active{color:#fff;border-color:var(--blue);background:var(--blue)}.toast{position:fixed;right:1rem;bottom:1rem;z-index:300;padding:.72rem 1rem;border-radius:12px;color:#fff;background:#142a42;box-shadow:var(--shadow);opacity:0;transform:translateY(12px);pointer-events:none;transition:.2s}.toast.show{opacity:1;transform:none}
+footer{margin-top:auto;color:#dce7f1;background:var(--navy)}.footer-inner{width:min(calc(100% - 2rem),var(--max));min-height:90px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:1rem}.footer-inner p{margin:0}.footer-inner a{color:#fff}
+@media(max-width:900px){.hero-inner{grid-template-columns:1fr}.hero-card{max-width:620px}.tool-grid{grid-template-columns:repeat(2,1fr)}.workspace{grid-template-columns:1fr}}
+@media(max-width:620px){.brand span:last-child{display:none}.topbar-inner{gap:.4rem}.top-actions{gap:.35rem}.back-link,.top-btn{padding:.47rem .57rem;font-size:.74rem}.top-btn.print{display:none}.tool-grid,.row,.row-3{grid-template-columns:1fr}.metrics{grid-template-columns:1fr 1fr}.footer-inner{min-height:0;padding:1.25rem 0;align-items:flex-start;flex-direction:column}.hero-inner{padding:2.7rem 0}.container{padding-top:1.5rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
+@media print{.skip-link,.topbar,.actions,.tabs,.toast{display:none!important}body{background:#fff}.hero{color:#000;background:#fff;border-bottom:2px solid #142a42}.hero h1,.hero h1 span,.eyebrow{color:#142a42}.lead,.hero-card p{color:#333}.hero-inner{display:block;padding:1.5rem 0}.hero-card{margin-top:1rem;border:1px solid #aaa;background:#fff;box-shadow:none}.container{width:100%;padding:1rem 0}.panel,.tool-card{box-shadow:none;break-inside:avoid}.workspace{display:block}.workspace>.panel{margin-bottom:1rem}footer{display:none}}
 
-    html {
-      scroll-behavior: smooth;
-    }
 
-    body {
-      margin: 0;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      color: var(--text);
-      background: var(--background);
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system,
-        BlinkMacSystemFont, "Segoe UI", sans-serif;
-      line-height: 1.6;
-    }
+/* Extensões para conteúdos específicos, mantendo o modelo do Laboratório Digital. */
+.info-stack{display:grid;gap:1rem;margin-top:1rem}.info-panel{display:block}.info-panel h2,.info-panel h3{margin-top:0}.info-panel summary{cursor:pointer;color:var(--text);font-weight:850}.info-panel[open] summary{margin-bottom:1rem}.info-panel ol,.info-panel ul{margin:.7rem 0 0;padding-left:1.35rem}.info-panel li+li{margin-top:.45rem}.source-list a{overflow-wrap:anywhere}.note h2{margin:0 0 .55rem;color:var(--text);font-size:1.15rem}.note ol{margin:.5rem 0 0;padding-left:1.35rem}.note li+li{margin-top:.35rem}
+@media print{.info-panel{box-shadow:none;break-inside:avoid}}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#conteudo">Saltar para o conteúdo principal</a>
+<header class="topbar"><div class="topbar-inner"><div class="brand"><span class="brand-mark" aria-hidden="true">GP</span><span>Geradores Pedagógicos</span></div><div class="top-actions"><a class="back-link" href="../index.html" aria-label="Voltar à Caixa de Ferramentas">← Voltar à Caixa de Ferramentas</a><button class="top-btn print" id="printBtn" type="button">Imprimir</button><button class="top-btn" id="themeBtn" type="button" aria-pressed="false">Modo escuro</button></div></div></header>
+<section class="hero"><div class="hero-inner"><div><p class="eyebrow">Caixa de Ferramentas do Formador</p><h1>Geradores<span>Pedagógicos</span></h1><p class="lead">Ferramentas práticas para transformar objetivos e temas de formação em propostas prontas a adaptar, facilitar e avaliar.</p></div><aside class="hero-card"><strong>Criar, adaptar e facilitar.</strong><p>Propostas estruturadas para diferentes objetivos, públicos e contextos de formação.</p><div class="hero-badges"><span>6 geradores</span><span>Criação guiada</span><span>Dados locais</span></div></aside></div></section>
+<main class="container" id="conteudo"><section class="section-head" aria-labelledby="ferramentas"><p class="section-kicker">6 geradores autónomos</p><h2 id="ferramentas">Ferramentas disponíveis</h2><p>Utilize estas ferramentas para criar dinâmicas, estudos de caso, perguntas, atividades e desafios pedagógicos adaptados aos objetivos, ao público e ao contexto da ação de formação.</p></section><div class="tool-grid" role="list"><a class="tool-card" href="gerador-dinamicas-grupo.html"><div><span class="tool-icon" aria-hidden="true">🤝</span><h3>Gerador de Dinâmicas de Grupo</h3><p>Crie dinâmicas estruturadas para ativação, colaboração, reflexão
+            ou consolidação das aprendizagens.</p></div><div class="tool-meta"><span class="tag">Dinâmicas</span><span>Abrir ferramenta →</span></div></a><a class="tool-card" href="gerador-estudos-caso.html"><div><span class="tool-icon" aria-hidden="true">📚</span><h3>Gerador de Estudos de Caso</h3><p>Construa casos com contexto, dilemas, tarefas de análise e
+            critérios de apreciação para diferentes públicos.</p></div><div class="tool-meta"><span class="tag">Estudos de caso</span><span>Abrir ferramenta →</span></div></a><a class="tool-card" href="gerador-perguntas-debate.html"><div><span class="tool-icon" aria-hidden="true">💬</span><h3>Gerador de Perguntas para Debate</h3><p>Prepare perguntas abertas, questões de aprofundamento e sínteses
+            para orientar debates equilibrados e participativos.</p></div><div class="tool-meta"><span class="tag">Debate</span><span>Abrir ferramenta →</span></div></a><a class="tool-card" href="gerador-atividades-aprendizagem.html"><div><span class="tool-icon" aria-hidden="true">🧠</span><h3>Gerador de Atividades de Aprendizagem</h3><p>Alinhe objetivos, estratégias, etapas, recursos, tempos e
+            evidências de aprendizagem numa atividade estruturada.</p></div><div class="tool-meta"><span class="tag">Atividades</span><span>Abrir ferramenta →</span></div></a><a class="tool-card" href="gerador-cenarios-problemas.html"><div><span class="tool-icon" aria-hidden="true">🧭</span><h3>Gerador de Cenários/Problemas</h3><p>Crie desafios autênticos para análise, tomada de decisão,
+            resolução colaborativa e aplicação prática de conhecimentos.</p></div><div class="tool-meta"><span class="tag">Cenários</span><span>Abrir ferramenta →</span></div></a><a class="tool-card" href="gerador-guioes-trabalho-grupo.html"><div><span class="tool-icon" aria-hidden="true">👥</span><h3>Gerador de Guiões para Trabalho de Grupo</h3><p>Defina missão, papéis, etapas, tempos, entregáveis e regras de
+            colaboração para orientar o trabalho em grupo.</p></div><div class="tool-meta"><span class="tag">Trabalho de grupo</span><span>Abrir ferramenta →</span></div></a></div></main>
+<footer><div class="footer-inner"><p>© 2026 João Pernas · Recursos Didáticos</p><a href="#conteudo">Voltar ao topo ↑</a></div></footer>
+<script>
 
-    a {
-      color: inherit;
-    }
+const q=(s,c=document)=>c.querySelector(s);
+const pageStore={get:(k,d='')=>{try{return localStorage.getItem(k)??d}catch{return d}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch{}}};
+const themeButton=q('#themeBtn');
+const setPageTheme=(v)=>{document.documentElement.dataset.theme=v;pageStore.set('lab-theme',v);if(themeButton){themeButton.textContent=v==='dark'?'Modo claro':'Modo escuro';themeButton.setAttribute('aria-pressed',String(v==='dark'))}};
+setPageTheme(pageStore.get('lab-theme',matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));
+themeButton?.addEventListener('click',()=>setPageTheme(document.documentElement.dataset.theme==='dark'?'light':'dark'));
+q('#printBtn')?.addEventListener('click',()=>print());
 
-    /* =========================
-       ACESSIBILIDADE
-       ========================= */
-    .skip-link {
-      position: fixed;
-      top: 0.75rem;
-      left: 0.75rem;
-      z-index: 100;
-      padding: 0.75rem 1rem;
-      color: #ffffff;
-      background: var(--primary-dark);
-      border-radius: 10px;
-      transform: translateY(-160%);
-      transition: transform 0.2s ease;
-    }
 
-    .skip-link:focus {
-      transform: translateY(0);
-    }
-
-    :focus-visible {
-      outline: 3px solid #f5b942;
-      outline-offset: 4px;
-    }
-
-    /* =========================
-       CABEÇALHO
-       ========================= */
-    .site-header {
-      color: #ffffff;
-      background:
-        radial-gradient(
-          circle at 85% 15%,
-          rgba(255, 255, 255, 0.14),
-          transparent 25%
-        ),
-        linear-gradient(
-          135deg,
-          var(--primary-dark),
-          var(--primary) 58%,
-          #2b5a83
-        );
-    }
-
-    .header-inner,
-    .main-inner,
-    .footer-inner {
-      width: min(calc(100% - 3rem), var(--max-width));
-      margin-inline: auto;
-    }
-
-    .header-inner {
-      min-height: 200px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 2rem;
-      padding-block: 2.2rem;
-    }
-
-    .header-brand {
-      display: flex;
-      align-items: center;
-      gap: 1.4rem;
-    }
-
-    .logo-img {
-      width: 115px;
-      height: 115px;
-      flex: 0 0 auto;
-      object-fit: contain;
-      border-radius: 50%;
-      background: transparent;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
-    }
-
-    .eyebrow {
-      margin: 0 0 0.25rem;
-      color: #cfe3f6;
-      font-size: 0.76rem;
-      font-weight: 800;
-      letter-spacing: 0.17em;
-      text-transform: uppercase;
-    }
-
-    h1 {
-      margin: 0;
-      font-size: clamp(2rem, 5vw, 3.25rem);
-      line-height: 1.07;
-      letter-spacing: 0.01em;
-    }
-
-    .header-description {
-      max-width: 660px;
-      margin: 0.6rem 0 0;
-      color: #e4eef7;
-      font-size: clamp(0.92rem, 2vw, 1.05rem);
-    }
-
-    /* =========================
-       VOLTAR AO PORTAL
-       ========================= */
-    .back-link {
-      min-height: 44px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.45rem;
-      flex: 0 0 auto;
-      padding: 0.65rem 1rem;
-      color: #ffffff;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.27);
-      border-radius: 12px;
-      font-size: 0.88rem;
-      font-weight: 700;
-      text-decoration: none;
-      transition: background 0.2s ease, border-color 0.2s ease,
-        transform 0.2s ease;
-    }
-
-    .back-link:hover {
-      background: rgba(255, 255, 255, 0.16);
-      border-color: rgba(255, 255, 255, 0.42);
-      transform: translateX(-3px);
-    }
-
-    /* =========================
-       CONTEÚDO
-       ========================= */
-    main {
-      flex: 1;
-    }
-
-    .main-inner {
-      padding-block: clamp(2.5rem, 6vw, 4.5rem);
-    }
-
-    .intro {
-      max-width: 800px;
-      margin-bottom: 2rem;
-    }
-
-    .intro h2 {
-      margin: 0 0 0.45rem;
-      color: var(--primary);
-      font-size: clamp(1.65rem, 3vw, 2.2rem);
-      line-height: 1.2;
-    }
-
-    .intro p {
-      margin: 0;
-      color: var(--muted);
-    }
-
-    /* =========================
-       FERRAMENTAS
-       ========================= */
-    .tools-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 1.25rem;
-    }
-
-    .tool-card {
-      min-height: 255px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 1.2rem;
-      padding: 1.6rem;
-      color: var(--text);
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-      text-decoration: none;
-      transition: transform 0.2s ease, border-color 0.2s ease,
-        box-shadow 0.2s ease;
-    }
-
-    .tool-card:hover {
-      transform: translateY(-5px);
-      border-color: #a8c1d8;
-      box-shadow: 0 18px 36px rgba(31, 59, 91, 0.16);
-    }
-
-    .tool-icon {
-      width: 58px;
-      height: 58px;
-      display: grid;
-      place-items: center;
-      margin-bottom: 1rem;
-      color: var(--primary);
-      background: var(--primary-light);
-      border-radius: 16px;
-      font-size: 1.7rem;
-    }
-
-    .tool-title {
-      display: block;
-      margin-bottom: 0.45rem;
-      color: var(--primary);
-      font-size: 1.25rem;
-      font-weight: 750;
-      line-height: 1.3;
-    }
-
-    .tool-description {
-      display: block;
-      color: var(--muted);
-      font-size: 0.94rem;
-    }
-
-    .tool-action {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      color: var(--accent);
-      font-size: 0.88rem;
-      font-weight: 750;
-    }
-
-    /* =========================
-       RODAPÉ
-       ========================= */
-    .site-footer {
-      color: #dce7f1;
-      background: var(--primary-dark);
-    }
-
-    .footer-inner {
-      min-height: 80px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      padding-block: 1.2rem;
-    }
-
-    .footer-inner p {
-      margin: 0;
-    }
-
-    .footer-link {
-      color: #ffffff;
-      text-underline-offset: 0.2em;
-    }
-
-    /* =========================
-       TABLET
-       ========================= */
-    @media (max-width: 850px) {
-      .header-inner {
-        align-items: flex-start;
-        flex-direction: column;
-      }
-    }
-
-    /* =========================
-       TELEMÓVEL
-       ========================= */
-    @media (max-width: 580px) {
-      .header-inner,
-      .main-inner,
-      .footer-inner {
-        width: min(calc(100% - 2rem), var(--max-width));
-      }
-
-      .header-brand {
-        align-items: center;
-        gap: 1rem;
-      }
-
-      .logo-img {
-        width: 88px;
-        height: 88px;
-      }
-
-      h1 {
-        font-size: 2rem;
-      }
-
-      .back-link {
-        width: 100%;
-      }
-
-      .tools-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .tool-card {
-        min-height: 220px;
-      }
-
-      .footer-inner {
-        align-items: flex-start;
-        flex-direction: column;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      html {
-        scroll-behavior: auto;
-      }
-
-      *,
-      *::before,
-      *::after {
-        transition: none !important;
-      }
-    }
-  </style>
-
-<link href="ferramentas.css" rel="stylesheet"/></head>
-<body><a class="skip-link" href="#conteudo">Saltar para o conteúdo principal</a><header class="topbar"><div class="topbar-inner"><div class="brand"><span aria-hidden="true" class="brand-mark">GP</span><span>Geradores Pedagógicos</span></div><div class="top-actions"><a class="back-link" href="../index.html">← Voltar à Caixa de Ferramentas</a><button class="top-btn print" id="labPrintBtn" type="button">Imprimir</button><button aria-pressed="false" class="top-btn" id="labThemeBtn" type="button">Modo escuro</button></div></div></header><section class="hero"><div class="hero-inner"><div><p class="eyebrow">Caixa de Ferramentas do Formador</p><h1>Geradores<span>Pedagógicos</span></h1><p class="lead">Ferramentas pedagógicas para criação de dinâmicas, estudos de caso, debates, atividades, cenários e trabalhos de grupo.</p></div><aside class="hero-card"><strong>Escolha uma ferramenta e avance ao seu ritmo.</strong><p>Criar propostas pedagógicas práticas, adaptáveis e prontas a utilizar.</p><div class="hero-badges"><span>Criação guiada</span><span>Dados locais</span><span>Impressão</span></div></aside></div></section>
-
-<!-- CABEÇALHO -->
-
-<!-- CONTEÚDO -->
-<main class="main-inner lab-content" id="conteudo">
-<section class="intro">
-<h2>Ferramentas disponíveis</h2>
-<p>
-        Utilize estas ferramentas para criar dinâmicas, estudos de caso,
-        perguntas, atividades e desafios pedagógicos adaptados aos objetivos,
-        ao público e ao contexto da ação de formação.
-      </p>
-</section>
-<section aria-label="Geradores Pedagógicos" class="tools-grid">
-<!-- DINÂMICAS DE GRUPO -->
-<a aria-label="Abrir Gerador de Dinâmicas de Grupo" class="tool-card" href="gerador-dinamicas-grupo.html">
-<div>
-<span aria-hidden="true" class="tool-icon">🤝</span>
-<span class="tool-title">Gerador de Dinâmicas de Grupo</span>
-<span class="tool-description">
-            Crie dinâmicas estruturadas para ativação, colaboração, reflexão
-            ou consolidação das aprendizagens.
-          </span>
-</div>
-<span class="tool-action">
-          Abrir ferramenta
-          <span aria-hidden="true">→</span>
-</span>
-</a>
-<!-- ESTUDOS DE CASO -->
-<a aria-label="Abrir Gerador de Estudos de Caso" class="tool-card" href="gerador-estudos-caso.html">
-<div>
-<span aria-hidden="true" class="tool-icon">📚</span>
-<span class="tool-title">Gerador de Estudos de Caso</span>
-<span class="tool-description">
-            Construa casos com contexto, dilemas, tarefas de análise e
-            critérios de apreciação para diferentes públicos.
-          </span>
-</div>
-<span class="tool-action">
-          Abrir ferramenta
-          <span aria-hidden="true">→</span>
-</span>
-</a>
-<!-- PERGUNTAS PARA DEBATE -->
-<a aria-label="Abrir Gerador de Perguntas para Debate" class="tool-card" href="gerador-perguntas-debate.html">
-<div>
-<span aria-hidden="true" class="tool-icon">💬</span>
-<span class="tool-title">Gerador de Perguntas para Debate</span>
-<span class="tool-description">
-            Prepare perguntas abertas, questões de aprofundamento e sínteses
-            para orientar debates equilibrados e participativos.
-          </span>
-</div>
-<span class="tool-action">
-          Abrir ferramenta
-          <span aria-hidden="true">→</span>
-</span>
-</a>
-<!-- ATIVIDADES DE APRENDIZAGEM -->
-<a aria-label="Abrir Gerador de Atividades de Aprendizagem" class="tool-card" href="gerador-atividades-aprendizagem.html">
-<div>
-<span aria-hidden="true" class="tool-icon">🧠</span>
-<span class="tool-title">Gerador de Atividades de Aprendizagem</span>
-<span class="tool-description">
-            Alinhe objetivos, estratégias, etapas, recursos, tempos e
-            evidências de aprendizagem numa atividade estruturada.
-          </span>
-</div>
-<span class="tool-action">
-          Abrir ferramenta
-          <span aria-hidden="true">→</span>
-</span>
-</a>
-<!-- CENÁRIOS/PROBLEMAS -->
-<a aria-label="Abrir Gerador de Cenários e Problemas" class="tool-card" href="gerador-cenarios-problemas.html">
-<div>
-<span aria-hidden="true" class="tool-icon">🧭</span>
-<span class="tool-title">Gerador de Cenários/Problemas</span>
-<span class="tool-description">
-            Crie desafios autênticos para análise, tomada de decisão,
-            resolução colaborativa e aplicação prática de conhecimentos.
-          </span>
-</div>
-<span class="tool-action">
-          Abrir ferramenta
-          <span aria-hidden="true">→</span>
-</span>
-</a>
-<!-- GUIÕES PARA TRABALHO DE GRUPO -->
-<a aria-label="Abrir Gerador de Guiões para Trabalho de Grupo" class="tool-card" href="gerador-guioes-trabalho-grupo.html">
-<div>
-<span aria-hidden="true" class="tool-icon">👥</span>
-<span class="tool-title">Gerador de Guiões para Trabalho de Grupo</span>
-<span class="tool-description">
-            Defina missão, papéis, etapas, tempos, entregáveis e regras de
-            colaboração para orientar o trabalho em grupo.
-          </span>
-</div>
-<span class="tool-action">
-          Abrir ferramenta
-          <span aria-hidden="true">→</span>
-</span>
-</a>
-</section>
-</main><footer><div class="footer-inner"><p>Geradores Pedagógicos · Recursos Didáticos</p><a href="#conteudo">Voltar ao topo ↑</a></div></footer>
-<!-- RODAPÉ -->
-
-<script data-lab-chrome="true">(()=>{const root=document.documentElement,themeBtn=document.getElementById('labThemeBtn'),printBtn=document.getElementById('labPrintBtn'),key='lab-theme';const read=()=>{try{return localStorage.getItem(key)}catch{return null}},write=v=>{try{localStorage.setItem(key,v)}catch{}};const setTheme=v=>{root.dataset.theme=v;if(themeBtn){themeBtn.textContent=v==='dark'?'Modo claro':'Modo escuro';themeBtn.setAttribute('aria-pressed',String(v==='dark'))}};setTheme(read()||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));themeBtn?.addEventListener('click',()=>{const v=root.dataset.theme==='dark'?'light':'dark';setTheme(v);write(v)});printBtn?.addEventListener('click',()=>window.print())})();</script></body>
+</script>
+</body>
 </html>
