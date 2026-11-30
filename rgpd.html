@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Recursos práticos sobre proteção de dados pessoais, privacidade e aplicação do RGPD na Administração Pública.">
+  <meta name="theme-color" content="#142a42">
+  <title>Proteção de Dados e RGPD | Recursos Didáticos</title>
+  <style>
+    :root{--navy:#142a42;--primary:#1f3b5b;--blue:#2e78b7;--cyan:#18aeb5;--gold:#e7ad39;--bg:#f3f7fb;--surface:#fff;--surface2:#eaf1f7;--surface3:#f8fafc;--text:#182433;--muted:#5d6b7a;--border:#d7e1eb;--ok:#18754d;--warn:#8a5a00;--bad:#a43b3b;--shadow:0 16px 42px rgba(20,42,66,.11);--radius:20px;--max:1160px}
+    [data-theme="dark"]{--bg:#0d1722;--surface:#142230;--surface2:#1b2d3d;--surface3:#101d29;--text:#edf5fb;--muted:#adc0cf;--border:#30475a;--primary:#8ec4ef;--blue:#68b9ee;--ok:#63d2a0;--warn:#f4c46f;--bad:#ff9a9a;--shadow:0 16px 42px rgba(0,0,0,.3)}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;display:flex;flex-direction:column;color:var(--text);background:var(--bg);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.6}button,input,select{font:inherit}button{cursor:pointer}a{color:var(--blue)}[hidden]{display:none!important}:focus-visible{outline:3px solid var(--gold);outline-offset:3px}.skip-link{position:fixed;left:1rem;top:1rem;z-index:999;padding:.7rem 1rem;border-radius:10px;color:#fff;background:#000;transform:translateY(-180%)}.skip-link:focus{transform:none}
+    .topbar{position:sticky;top:0;z-index:100;color:#fff;background:rgba(20,42,66,.96);border-bottom:1px solid rgba(255,255,255,.13);backdrop-filter:blur(12px)}.topbar-inner{width:min(calc(100% - 2rem),var(--max));min-height:66px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:1rem}.brand{display:flex;align-items:center;gap:.75rem;color:#fff;text-decoration:none;font-weight:850}.brand-mark{width:40px;height:40px;display:grid;place-items:center;border-radius:12px;color:#142a42;background:linear-gradient(135deg,#ffd77e,var(--gold));box-shadow:0 6px 18px rgba(0,0,0,.2)}.top-actions{display:flex;align-items:center;gap:.55rem}.back-link,.top-btn{min-height:40px;display:inline-flex;align-items:center;justify-content:center;padding:.54rem .8rem;border:1px solid rgba(255,255,255,.27);border-radius:11px;color:#fff;background:rgba(255,255,255,.08);text-decoration:none;font-weight:750}.back-link{color:#142a42;border-color:#ffd77e;background:linear-gradient(135deg,#ffd77e,var(--gold))}.back-link:hover{transform:translateX(-2px)}.top-btn:hover{background:rgba(255,255,255,.16)}
+    .hero{position:relative;overflow:hidden;color:#fff;background:linear-gradient(132deg,#102438,#1f3b5b 58%,#176c79)}.hero:after{content:"";position:absolute;width:440px;height:440px;right:-130px;top:-210px;border-radius:50%;background:radial-gradient(circle,rgba(24,174,181,.4),transparent 65%)}.hero-inner{position:relative;z-index:1;width:min(calc(100% - 2rem),var(--max));margin:auto;padding:clamp(3rem,7vw,5.4rem) 0;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(270px,.6fr);gap:2.5rem;align-items:center}.eyebrow{margin:0 0 .75rem;color:#bcecf0;font-size:.78rem;font-weight:850;letter-spacing:.15em;text-transform:uppercase}.hero h1{margin:0;font-size:clamp(2.5rem,7vw,4.8rem);line-height:1;letter-spacing:-.04em}.hero h1 span{display:block;color:#91e1e5}.lead{max-width:760px;margin:1.2rem 0 0;color:#dfeaf2;font-size:clamp(1rem,2vw,1.16rem)}.hero-card{padding:1.3rem;border:1px solid rgba(255,255,255,.22);border-radius:22px;background:rgba(255,255,255,.09);box-shadow:0 22px 55px rgba(0,0,0,.2);backdrop-filter:blur(10px)}.hero-card strong{display:block;font-size:1.15rem}.hero-card p{margin:.45rem 0 0;color:#e2edf4}.hero-badges{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:1rem}.hero-badges span{padding:.3rem .55rem;border-radius:999px;background:rgba(255,255,255,.11);font-size:.76rem;font-weight:750}
+    .container{width:min(calc(100% - 2rem),var(--max));margin:0 auto;padding:2.4rem 0 4.5rem;flex:1}.section{padding-top:1.2rem;scroll-margin-top:78px}.section+.section{margin-top:2.6rem}.section-head{margin-bottom:1.3rem}.section-kicker{margin:0 0 .35rem;color:var(--blue);font-size:.77rem;font-weight:850;letter-spacing:.13em;text-transform:uppercase}.section-head h2{margin:0;font-size:clamp(1.7rem,4vw,2.65rem);line-height:1.12}.section-head p{max-width:820px;margin:.65rem 0 0;color:var(--muted)}
+    .topic-grid,.principle-grid,.rights-grid,.source-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}.topic-card,.principle,.right-card,.source-card,.panel{border:1px solid var(--border);border-radius:var(--radius);background:var(--surface);box-shadow:0 10px 28px rgba(20,42,66,.07)}.topic-card{min-height:210px;display:flex;flex-direction:column;justify-content:space-between;padding:1.15rem;color:var(--text);text-decoration:none;transition:.18s}.topic-card:hover{transform:translateY(-4px);border-color:var(--blue);box-shadow:var(--shadow)}.topic-icon{width:48px;height:48px;display:grid;place-items:center;border-radius:14px;color:var(--primary);background:var(--surface2);font-size:.84rem;font-weight:900;letter-spacing:.04em}.topic-card h3{margin:.8rem 0 .35rem;font-size:1.06rem;line-height:1.25}.topic-card p{margin:0;color:var(--muted);font-size:.88rem}.topic-link{margin-top:1rem;color:var(--blue);font-size:.8rem;font-weight:850}.panel{padding:1.3rem}.panel h3{margin:.1rem 0 .6rem}.panel p{color:var(--muted)}.two-col{display:grid;grid-template-columns:1fr 1fr;gap:1rem;align-items:start}.callout{padding:1rem;border-left:4px solid var(--cyan);border-radius:12px;background:var(--surface2)}.callout strong{color:var(--text)}.callout p{margin:.35rem 0 0}.callout.warn{border-color:var(--gold)}.callout.bad{border-color:var(--bad)}
+    .principle{padding:1rem}.principle strong{display:block;color:var(--primary)}.principle p{margin:.35rem 0 0;color:var(--muted);font-size:.88rem}.right-card{padding:1rem}.right-card h3{margin:0;color:var(--primary);font-size:1rem}.right-card p{margin:.4rem 0 0;color:var(--muted);font-size:.86rem}.right-card small{display:block;margin-top:.55rem;color:var(--warn);font-weight:700}
+    .field{display:grid;gap:.4rem;margin-bottom:1rem}.field label{color:var(--muted);font-size:.83rem;font-weight:800}.field select{width:100%;padding:.78rem .85rem;border:1px solid var(--border);border-radius:12px;color:var(--text);background:var(--surface3)}.result{min-height:120px;padding:1rem;border-radius:14px;background:var(--surface2)}.result h3{margin:0 0 .35rem}.result p{margin:.25rem 0}.result .legal{margin-top:.75rem;color:var(--muted);font-size:.8rem}
+    .steps{counter-reset:step;display:grid;gap:.8rem}.step{position:relative;padding:1rem 1rem 1rem 4.2rem;border:1px solid var(--border);border-radius:16px;background:var(--surface)}.step:before{counter-increment:step;content:counter(step);position:absolute;left:1rem;top:1rem;width:2.2rem;height:2.2rem;display:grid;place-items:center;border-radius:50%;color:#fff;background:linear-gradient(135deg,var(--blue),var(--cyan));font-weight:900}.step h3{margin:0;font-size:1rem}.step p{margin:.25rem 0 0;color:var(--muted);font-size:.88rem}.step.critical{border-left:5px solid var(--gold)}
+    .checklist{display:grid;gap:.7rem}.check-row{display:grid;grid-template-columns:auto 1fr;gap:.7rem;align-items:start;padding:.8rem;border:1px solid var(--border);border-radius:12px;background:var(--surface3)}.check-row input{width:1.18rem;height:1.18rem;margin-top:.18rem;accent-color:var(--blue)}.check-row span{font-size:.9rem}.check-summary{margin-top:1rem;padding:1rem;border-radius:14px;background:var(--surface2)}.check-summary strong{display:block}.progress{height:10px;overflow:hidden;margin:.65rem 0;border-radius:999px;background:var(--border)}.progress span{display:block;width:0;height:100%;background:linear-gradient(90deg,var(--blue),var(--cyan));transition:.2s}.actions{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:1rem}.btn{min-height:42px;padding:.58rem .85rem;border:1px solid var(--border);border-radius:11px;color:var(--text);background:var(--surface2);font-weight:800}.btn:hover{transform:translateY(-1px)}.btn.primary{color:#fff;border-color:var(--blue);background:linear-gradient(135deg,var(--blue),var(--cyan))}
+    .source-card{display:flex;flex-direction:column;justify-content:space-between;gap:.8rem;padding:1rem;text-decoration:none;color:var(--text)}.source-card:hover{border-color:var(--blue)}.source-card strong{color:var(--primary)}.source-card span{color:var(--muted);font-size:.83rem}.source-card b{color:var(--blue);font-size:.8rem}.disclaimer{margin-top:1.2rem;padding:1rem;border:1px solid var(--border);border-radius:14px;color:var(--muted);background:var(--surface3);font-size:.83rem}.toast{position:fixed;right:1rem;bottom:1rem;z-index:300;padding:.72rem 1rem;border-radius:12px;color:#fff;background:#142a42;box-shadow:var(--shadow);opacity:0;transform:translateY(12px);pointer-events:none;transition:.2s}.toast.show{opacity:1;transform:none}
+    footer{margin-top:auto;color:#dce7f1;background:var(--navy)}.footer-inner{width:min(calc(100% - 2rem),var(--max));min-height:90px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:1rem}.footer-inner p{margin:0}.footer-inner a{color:#fff}
+    @media(max-width:1000px){.topic-grid,.principle-grid,.rights-grid,.source-grid{grid-template-columns:repeat(2,1fr)}.hero-inner{grid-template-columns:1fr}.hero-card{max-width:640px}}
+    @media(max-width:720px){.two-col{grid-template-columns:1fr}.topbar-inner{align-items:flex-start;padding:.7rem 0;flex-direction:column}.top-actions{width:100%;flex-wrap:wrap}.back-link{margin-right:auto}.section{scroll-margin-top:122px}}
+    @media(max-width:560px){.brand span:last-child{display:none}.top-btn.print{display:none}.topic-grid,.principle-grid,.rights-grid,.source-grid{grid-template-columns:1fr}.hero-inner{padding:2.7rem 0}.container{padding-top:1.5rem}.footer-inner{min-height:0;padding:1.25rem 0;align-items:flex-start;flex-direction:column}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
+    @media print{.skip-link,.topbar,.actions,.toast{display:none!important}body{background:#fff}.hero{color:#000;background:#fff;border-bottom:2px solid #142a42}.hero h1,.hero h1 span,.eyebrow{color:#142a42}.lead,.hero-card p{color:#333}.hero-inner{display:block;padding:1.5rem 0}.hero-card{margin-top:1rem;border:1px solid #aaa;background:#fff;box-shadow:none}.container{width:100%;padding:1rem 0}.topic-card,.principle,.right-card,.source-card,.panel,.step{box-shadow:none;break-inside:avoid}.topic-grid,.principle-grid,.rights-grid,.source-grid{grid-template-columns:repeat(2,1fr)}footer{display:none}}
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Saltar para o conteúdo principal</a>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand"><span class="brand-mark" aria-hidden="true">PD</span><span>Proteção de Dados e RGPD</span></div>
+      <div class="top-actions">
+        <a class="back-link" href="../index.html">← Voltar aos Recursos Didáticos</a>
+        <button class="top-btn print" id="printBtn" type="button">Imprimir</button>
+        <button class="top-btn" id="themeBtn" type="button" aria-pressed="false">Modo escuro</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero" aria-labelledby="page-title">
+    <div class="hero-inner">
+      <div>
+        <p class="eyebrow">Utilização responsável e segura</p>
+        <h1 id="page-title">Proteção de Dados<span>e RGPD</span></h1>
+        <p class="lead">Recursos práticos para reconhecer dados pessoais, aplicar os princípios do RGPD e tomar decisões mais seguras no contexto da Administração Pública.</p>
+      </div>
+      <aside class="hero-card" aria-label="Ideia essencial">
+        <strong>Tratar apenas o necessário.</strong>
+        <p>Antes de recolher ou utilizar dados pessoais, confirme a finalidade, a base de licitude, a minimização, o prazo de conservação e as medidas de segurança.</p>
+        <div class="hero-badges"><span>Privacidade por conceção</span><span>Transparência</span><span>Responsabilização</span></div>
+      </aside>
+    </div>
+  </section>
+
+  <main class="container" id="conteudo">
+    <section class="section" aria-labelledby="mapa-title">
+      <div class="section-head"><p class="section-kicker">Mapa da página</p><h2 id="mapa-title">Escolha o tema</h2><p>Os cartões conduzem a explicações breves, exemplos e verificações práticas nesta página. Não existem ligações para páginas ainda não criadas.</p></div>
+      <nav class="topic-grid" aria-label="Temas de proteção de dados">
+        <a class="topic-card" href="#dados"><div><span class="topic-icon" aria-hidden="true">DP</span><h3>O que são dados pessoais?</h3><p>Identificação direta, indireta e categorias especiais de dados.</p></div><span class="topic-link">Consultar →</span></a>
+        <a class="topic-card" href="#principios"><div><span class="topic-icon" aria-hidden="true">PR</span><h3>Princípios do RGPD</h3><p>Regras que orientam todo o ciclo de vida do tratamento.</p></div><span class="topic-link">Consultar →</span></a>
+        <a class="topic-card" href="#licitude"><div><span class="topic-icon" aria-hidden="true">BL</span><h3>Bases de licitude</h3><p>Identificar o fundamento adequado antes de tratar dados.</p></div><span class="topic-link">Ver orientador →</span></a>
+        <a class="topic-card" href="#direitos"><div><span class="topic-icon" aria-hidden="true">DT</span><h3>Direitos dos titulares</h3><p>Direitos, condições de exercício e prazos de resposta.</p></div><span class="topic-link">Consultar →</span></a>
+        <a class="topic-card" href="#violacoes"><div><span class="topic-icon" aria-hidden="true">VD</span><h3>Violações de dados</h3><p>Conter, registar, avaliar o risco e escalar rapidamente.</p></div><span class="topic-link">Ver sequência →</span></a>
+        <a class="topic-card" href="#aipd"><div><span class="topic-icon" aria-hidden="true">AI</span><h3>Avaliação de Impacto</h3><p>Reconhecer tratamentos suscetíveis de gerar risco elevado.</p></div><span class="topic-link">Ver indicadores →</span></a>
+        <a class="topic-card" href="#ia"><div><span class="topic-icon" aria-hidden="true">IA</span><h3>RGPD e Inteligência Artificial</h3><p>Reduzir riscos ao utilizar sistemas baseados em IA.</p></div><span class="topic-link">Consultar →</span></a>
+        <a class="topic-card" href="#checklist"><div><span class="topic-icon" aria-hidden="true">CK</span><h3>Checklist RGPD</h3><p>Faça uma verificação preliminar antes de avançar.</p></div><span class="topic-link">Iniciar →</span></a>
+      </nav>
+    </section>
+
+    <section class="section" id="dados" aria-labelledby="dados-title">
+      <div class="section-head"><p class="section-kicker">Conceitos fundamentais</p><h2 id="dados-title">Dados pessoais: mais do que nome e contacto</h2><p>É dado pessoal qualquer informação relativa a uma pessoa singular identificada ou identificável. A identificação pode resultar da combinação de vários elementos.</p></div>
+      <div class="two-col">
+        <article class="panel"><h3>Exemplos frequentes</h3><ul><li>Nome, número de identificação, morada e contactos.</li><li>Identificadores profissionais, número mecanográfico e endereço IP.</li><li>Imagem, voz, localização e registos de acesso.</li><li>Informação social, financeira, familiar ou académica.</li><li>Opiniões e avaliações associadas a uma pessoa.</li></ul></article>
+        <article class="panel"><h3>Categorias especiais</h3><p>Exigem proteção reforçada, entre outros, os dados de saúde, biométricos para identificação inequívoca, origem racial ou étnica, opiniões políticas, convicções religiosas, filiação sindical, vida sexual e orientação sexual.</p><div class="callout warn"><strong>Atenção</strong><p>Pseudonimizar não é anonimizar. Se a pessoa puder voltar a ser identificada com informação adicional, os dados continuam abrangidos pelo RGPD.</p></div></article>
+      </div>
+    </section>
+
+    <section class="section" id="principios" aria-labelledby="principios-title">
+      <div class="section-head"><p class="section-kicker">Artigo 5.º do RGPD</p><h2 id="principios-title">Princípios a aplicar em conjunto</h2><p>O cumprimento não se resume a obter consentimento. O responsável pelo tratamento deve aplicar e conseguir demonstrar estes princípios.</p></div>
+      <div class="principle-grid">
+        <article class="principle"><strong>Licitude, lealdade e transparência</strong><p>Tratar com fundamento jurídico, sem surpreender a pessoa e explicando o tratamento de forma clara.</p></article>
+        <article class="principle"><strong>Limitação das finalidades</strong><p>Recolher para finalidades determinadas, explícitas e legítimas; reavaliar utilizações posteriores.</p></article>
+        <article class="principle"><strong>Minimização dos dados</strong><p>Utilizar apenas os dados adequados, pertinentes e necessários para a finalidade definida.</p></article>
+        <article class="principle"><strong>Exatidão</strong><p>Manter os dados corretos e atualizados e corrigir ou apagar inexatidões sem demora.</p></article>
+        <article class="principle"><strong>Limitação da conservação</strong><p>Definir prazos e critérios; não conservar dados identificáveis por tempo indeterminado.</p></article>
+        <article class="principle"><strong>Integridade e confidencialidade</strong><p>Proteger contra acesso, alteração, perda ou destruição não autorizados ou acidentais.</p></article>
+        <article class="principle"><strong>Responsabilidade</strong><p>Documentar decisões, controlos, responsabilidades, riscos e evidências de conformidade.</p></article>
+        <article class="principle"><strong>Proteção desde a conceção</strong><p>Integrar a privacidade no desenho do serviço e configurar, por defeito, a opção menos intrusiva.</p></article>
+      </div>
+    </section>
+
+    <section class="section" id="licitude" aria-labelledby="licitude-title">
+      <div class="section-head"><p class="section-kicker">Orientador preliminar</p><h2 id="licitude-title">Que base de licitude pode ser relevante?</h2><p>Selecione o contexto mais próximo. O resultado serve para preparar a análise e não substitui a validação jurídica ou do Encarregado de Proteção de Dados.</p></div>
+      <div class="two-col">
+        <div class="panel">
+          <div class="field"><label for="purpose">Contexto principal do tratamento</label><select id="purpose"><option value="">Selecione uma opção</option><option value="legal">Cumprir uma obrigação legal</option><option value="public">Executar uma atribuição de interesse público ou exercer autoridade pública</option><option value="contract">Executar um contrato ou diligências pré-contratuais pedidas pela pessoa</option><option value="vital">Proteger interesses vitais</option><option value="consent">A pessoa pode escolher livremente e retirar a autorização sem prejuízo</option><option value="legitimate">Prosseguir um interesse legítimo</option></select></div>
+          <div class="callout warn"><strong>No setor público</strong><p>O consentimento nem sempre é adequado devido ao possível desequilíbrio entre a entidade e a pessoa. O interesse legítimo não se aplica às autoridades públicas quando atuam no desempenho das suas atribuições.</p></div>
+        </div>
+        <div class="result" id="lawfulResult" role="status" aria-live="polite"><h3>Comece pela finalidade</h3><p>Defina com precisão por que motivo os dados são necessários e qual a norma, atribuição ou relação que sustenta o tratamento.</p><p class="legal">Confirme também regras setoriais e condições adicionais para categorias especiais de dados.</p></div>
+      </div>
+    </section>
+
+    <section class="section" id="direitos" aria-labelledby="direitos-title">
+      <div class="section-head"><p class="section-kicker">Relação com o titular</p><h2 id="direitos-title">Direitos dos titulares dos dados</h2><p>Os pedidos são dirigidos ao responsável pelo tratamento, através do canal indicado. Em regra, deve existir resposta no prazo de um mês, prorrogável por mais dois meses quando necessário e devidamente comunicado.</p></div>
+      <div class="rights-grid">
+        <article class="right-card"><h3>Informação e transparência</h3><p>Saber quem trata os dados, para quê, com que fundamento, durante quanto tempo e com quem são partilhados.</p></article>
+        <article class="right-card"><h3>Acesso</h3><p>Confirmar se há tratamento e obter acesso aos dados e à informação essencial sobre esse tratamento.</p></article>
+        <article class="right-card"><h3>Retificação</h3><p>Corrigir dados inexatos e completar dados incompletos.</p></article>
+        <article class="right-card"><h3>Apagamento</h3><p>Solicitar o apagamento quando se verifiquem os pressupostos legais.</p><small>Não é um direito absoluto.</small></article>
+        <article class="right-card"><h3>Limitação</h3><p>Restringir temporariamente determinadas operações de tratamento nas situações previstas.</p></article>
+        <article class="right-card"><h3>Portabilidade</h3><p>Receber ou transmitir dados em formato estruturado quando estiverem reunidas as condições legais.</p><small>Aplica-se apenas em contextos específicos.</small></article>
+        <article class="right-card"><h3>Oposição</h3><p>Opor-se ao tratamento com fundamento na situação particular, quando a base legal o permita.</p></article>
+        <article class="right-card"><h3>Decisões automatizadas</h3><p>Obter salvaguardas face a decisões exclusivamente automatizadas com efeitos jurídicos ou impacto significativo.</p></article>
+      </div>
+    </section>
+
+    <section class="section" id="violacoes" aria-labelledby="violacoes-title">
+      <div class="section-head"><p class="section-kicker">Resposta rápida</p><h2 id="violacoes-title">Perante uma violação de dados pessoais</h2><p>Uma violação pode envolver perda, destruição, alteração, divulgação ou acesso não autorizado, de forma acidental ou ilícita. Quem deteta uma situação deve comunicá-la imediatamente pelos canais internos definidos.</p></div>
+      <div class="steps">
+        <article class="step"><h3>Conter sem destruir evidência</h3><p>Interrompa a exposição quando for seguro fazê-lo, preserve registos e não tente resolver silenciosamente.</p></article>
+        <article class="step"><h3>Comunicar internamente de imediato</h3><p>Informe a equipa de segurança, a chefia e o Encarregado de Proteção de Dados pelos canais institucionais aplicáveis.</p></article>
+        <article class="step"><h3>Registar os factos</h3><p>Anote o que aconteceu, quando foi detetado, dados e pessoas potencialmente afetados, sistemas envolvidos e medidas já tomadas.</p></article>
+        <article class="step"><h3>Avaliar o risco</h3><p>Considere natureza e volume dos dados, facilidade de identificação, consequências possíveis e características das pessoas afetadas.</p></article>
+        <article class="step critical"><h3>Decidir a notificação</h3><p>O responsável pelo tratamento notifica a CNPD, quando aplicável, sem demora injustificada e, se possível, até 72 horas após ter conhecimento. A exceção é quando a violação não seja suscetível de resultar em risco para os direitos e liberdades das pessoas.</p></article>
+        <article class="step"><h3>Comunicar às pessoas quando exigido</h3><p>Se existir elevado risco, pode ser necessário informar as pessoas afetadas em linguagem clara, indicando consequências e medidas de proteção.</p></article>
+      </div>
+    </section>
+
+    <section class="section" id="aipd" aria-labelledby="aipd-title">
+      <div class="section-head"><p class="section-kicker">Risco elevado</p><h2 id="aipd-title">Quando ponderar uma AIPD</h2><p>A Avaliação de Impacto sobre a Proteção de Dados deve ser realizada antes do tratamento quando este for suscetível de gerar elevado risco para os direitos e liberdades das pessoas.</p></div>
+      <div class="two-col">
+        <article class="panel"><h3>Indicadores frequentes</h3><ul><li>Avaliação ou definição de perfis com efeitos significativos.</li><li>Decisões automatizadas que afetem significativamente pessoas.</li><li>Tratamento em larga escala de categorias especiais de dados ou dados relativos a condenações e infrações.</li><li>Controlo sistemático de zonas acessíveis ao público em larga escala.</li><li>Utilização de tecnologia nova combinada com outros fatores de risco.</li></ul></article>
+        <article class="panel"><h3>O que deve produzir</h3><ul><li>Descrição do tratamento, finalidades e intervenientes.</li><li>Avaliação da necessidade e proporcionalidade.</li><li>Análise dos riscos para as pessoas.</li><li>Medidas para eliminar ou reduzir os riscos.</li><li>Registo da participação do Encarregado de Proteção de Dados.</li></ul><div class="callout bad"><strong>Risco residual elevado</strong><p>Se as medidas previstas não reduzirem o risco elevado, deve ser analisada a necessidade de consulta prévia à CNPD.</p></div></article>
+      </div>
+    </section>
+
+    <section class="section" id="ia" aria-labelledby="ia-title">
+      <div class="section-head"><p class="section-kicker">Tecnologias emergentes</p><h2 id="ia-title">RGPD e Inteligência Artificial</h2><p>A utilização de IA não elimina as obrigações de proteção de dados. A análise deve abranger entradas, resultados, registos, fornecedores, transferências e reutilização de informação.</p></div>
+      <div class="two-col">
+        <article class="panel"><h3>Antes de utilizar</h3><ul><li>Confirme se o serviço está autorizado pela entidade.</li><li>Defina a finalidade e a base de licitude.</li><li>Evite introduzir dados pessoais quando não forem indispensáveis.</li><li>Verifique se os dados podem ser usados para treinar ou melhorar o serviço.</li><li>Avalie retenção, localização, acessos e subcontratantes.</li><li>Considere a necessidade de AIPD e de supervisão humana.</li></ul></article>
+        <article class="panel"><h3>Nunca delegar sem controlo</h3><ul><li>Decisões administrativas com efeitos sobre pessoas.</li><li>Validação da exatidão e do contexto dos resultados.</li><li>Fundamentação, transparência e possibilidade de contestação.</li><li>Proteção de informação confidencial ou sujeita a dever de sigilo.</li></ul><div class="callout"><strong>Regra prática</strong><p>Use dados fictícios, anonimizados de forma robusta ou sintéticos para testar um caso, sempre que a finalidade o permita.</p></div></article>
+      </div>
+    </section>
+
+    <section class="section" id="checklist" aria-labelledby="checklist-title">
+      <div class="section-head"><p class="section-kicker">Autoavaliação local</p><h2 id="checklist-title">Checklist antes de avançar</h2><p>Assinale apenas o que já está confirmado. As respostas permanecem neste navegador e não são enviadas para qualquer serviço.</p></div>
+      <div class="panel">
+        <div class="checklist" id="rgpdChecklist">
+          <label class="check-row"><input type="checkbox"><span>A finalidade está definida, documentada e foi comunicada de forma clara.</span></label>
+          <label class="check-row"><input type="checkbox"><span>Existe uma base de licitude identificada e, quando necessário, uma condição para categorias especiais de dados.</span></label>
+          <label class="check-row"><input type="checkbox"><span>São recolhidos apenas os dados estritamente necessários.</span></label>
+          <label class="check-row"><input type="checkbox"><span>Foram definidos prazos de conservação e um modo seguro de eliminação.</span></label>
+          <label class="check-row"><input type="checkbox"><span>Os titulares recebem informação clara e dispõem de canal para exercer direitos.</span></label>
+          <label class="check-row"><input type="checkbox"><span>Os acessos estão limitados às pessoas que deles necessitam.</span></label>
+          <label class="check-row"><input type="checkbox"><span>As medidas técnicas e organizativas são adequadas ao risco.</span></label>
+          <label class="check-row"><input type="checkbox"><span>Fornecedores, partilhas e transferências foram avaliados e documentados.</span></label>
+          <label class="check-row"><input type="checkbox"><span>Foi verificada a necessidade de AIPD e de consulta ao Encarregado de Proteção de Dados.</span></label>
+          <label class="check-row"><input type="checkbox"><span>Existe um procedimento para incidentes e violações de dados pessoais.</span></label>
+        </div>
+        <div class="check-summary" id="checkSummary" role="status" aria-live="polite"><strong>0 de 10 verificações confirmadas</strong><div class="progress" aria-hidden="true"><span></span></div><span>Comece por clarificar a finalidade e envolver as funções responsáveis.</span></div>
+        <div class="actions"><button class="btn primary" id="copyChecklist" type="button">Copiar resumo</button><button class="btn" id="resetChecklist" type="button">Limpar seleção</button></div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="fontes-title">
+      <div class="section-head"><p class="section-kicker">Fontes oficiais</p><h2 id="fontes-title">Aprofundar e confirmar</h2><p>Consulte sempre as normas, orientações internas e fontes oficiais aplicáveis ao caso concreto.</p></div>
+      <div class="source-grid">
+        <a class="source-card" href="https://eur-lex.europa.eu/legal-content/PT/TXT/?uri=CELEX:32016R0679" target="_blank" rel="noopener"><div><strong>Regulamento Geral sobre a Proteção de Dados</strong><span>Texto do Regulamento (UE) 2016/679 no EUR-Lex.</span></div><b>Abrir fonte oficial ↗</b></a>
+        <a class="source-card" href="https://www.cnpd.pt/cidadaos/direitos/" target="_blank" rel="noopener"><div><strong>Direitos dos titulares</strong><span>Informação da Comissão Nacional de Proteção de Dados.</span></div><b>Abrir na CNPD ↗</b></a>
+        <a class="source-card" href="https://www.cnpd.pt/organizacoes/outras-obrigacoes/violacao-de-dados-ou-data-breach/" target="_blank" rel="noopener"><div><strong>Violação de dados pessoais</strong><span>Critérios e formulário de notificação disponibilizados pela CNPD.</span></div><b>Abrir na CNPD ↗</b></a>
+        <a class="source-card" href="https://www.cnpd.pt/organizacoes/outras-obrigacoes/avaliacao-de-impacto/" target="_blank" rel="noopener"><div><strong>Avaliação de Impacto</strong><span>Enquadramento, listas e consulta prévia à CNPD.</span></div><b>Abrir na CNPD ↗</b></a>
+      </div>
+      <p class="disclaimer"><strong>Nota:</strong> este recurso tem finalidade informativa e pedagógica. Não substitui a legislação aplicável, as orientações internas, a análise do responsável pelo tratamento, o parecer do Encarregado de Proteção de Dados ou aconselhamento jurídico.</p>
+    </section>
+  </main>
+
+  <footer><div class="footer-inner"><p>Proteção de Dados e RGPD · Recursos Didáticos</p><a href="#conteudo">Voltar ao topo ↑</a></div></footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script>
+    (()=>{'use strict';
+      const $=(s,c=document)=>c.querySelector(s), $$=(s,c=document)=>[...c.querySelectorAll(s)];
+      const store={get:(k,d='')=>{try{return localStorage.getItem(k)??d}catch{return d}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch{}}};
+      const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(window.__toast);window.__toast=setTimeout(()=>t.classList.remove('show'),2200)};
+      const copy=async text=>{try{await navigator.clipboard.writeText(text);toast('Resumo copiado.')}catch{const x=document.createElement('textarea');x.value=text;document.body.append(x);x.select();document.execCommand('copy');x.remove();toast('Resumo copiado.')}};
+      const themeBtn=$('#themeBtn');
+      const setTheme=v=>{document.documentElement.dataset.theme=v;store.set('portal-theme',v);themeBtn.textContent=v==='dark'?'Modo claro':'Modo escuro';themeBtn.setAttribute('aria-pressed',String(v==='dark'))};
+      setTheme(store.get('portal-theme',matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));
+      themeBtn.addEventListener('click',()=>setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark'));
+      $('#printBtn').addEventListener('click',()=>print());
+
+      const guidance={
+        legal:['Obrigação jurídica','O tratamento pode apoiar-se no cumprimento de uma obrigação legal aplicável ao responsável. Identifique a norma concreta e os dados estritamente exigidos.'],
+        public:['Interesse público ou autoridade pública','Pode ser relevante quando o tratamento é necessário ao exercício de atribuições públicas previstas no direito da União ou nacional. Documente a atribuição e a necessidade.'],
+        contract:['Execução de contrato','Pode ser relevante apenas para dados objetivamente necessários à execução do contrato com a pessoa ou a diligências pré-contratuais pedidas por esta.'],
+        vital:['Interesses vitais','É uma base excecional, aplicável quando o tratamento é necessário para proteger interesses essenciais à vida da pessoa ou de outra pessoa singular.'],
+        consent:['Consentimento','Exige manifestação livre, específica, informada e inequívoca, além de prova e possibilidade real de retirar o consentimento. No setor público, avalie cuidadosamente se existe verdadeira liberdade de escolha.'],
+        legitimate:['Interesses legítimos','Exige finalidade legítima, necessidade e ponderação face aos direitos da pessoa. Não se aplica às autoridades públicas no desempenho das suas atribuições.']
+      };
+      $('#purpose').addEventListener('change',e=>{const r=$('#lawfulResult'),g=guidance[e.target.value];r.innerHTML=g?`<h3>${g[0]}</h3><p>${g[1]}</p><p class="legal">Resultado indicativo. Confirme a legislação setorial, o artigo 6.º do RGPD e, se aplicável, o artigo 9.º.</p>`:'<h3>Comece pela finalidade</h3><p>Defina com precisão por que motivo os dados são necessários e qual a norma, atribuição ou relação que sustenta o tratamento.</p><p class="legal">Confirme também regras setoriais e condições adicionais para categorias especiais de dados.</p>'});
+
+      const checks=$$('#rgpdChecklist input'), summary=$('#checkSummary');
+      function update(){const n=checks.filter(x=>x.checked).length,p=n*10;let msg=n<4?'Existem elementos essenciais por confirmar antes de avançar.':n<8?'A análise está em curso; resolva os pontos em falta e registe as decisões.':'A verificação preliminar está avançada; valide o caso com as funções responsáveis.';summary.innerHTML=`<strong>${n} de 10 verificações confirmadas</strong><div class="progress" aria-hidden="true"><span style="width:${p}%"></span></div><span>${msg}</span>`}
+      checks.forEach(x=>x.addEventListener('change',update));
+      $('#resetChecklist').addEventListener('click',()=>{checks.forEach(x=>x.checked=false);update();toast('Seleção limpa.')});
+      $('#copyChecklist').addEventListener('click',()=>{const n=checks.filter(x=>x.checked).length;const lines=checks.map((x,i)=>`${x.checked?'[x]':'[ ]'} ${i+1}. ${x.nextElementSibling.textContent}`);copy(`Checklist RGPD — ${n}/10 confirmações\n\n${lines.join('\n')}\n\nVerificação preliminar: confirmar com as funções responsáveis.`)});
+      update();
+    })();
+  </script>
+</body>
+</html>
