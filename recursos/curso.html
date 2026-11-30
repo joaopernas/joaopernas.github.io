@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Percurso autónomo de aprendizagem em Fundamentos de Cibersegurança, com oito módulos, laboratórios autorizados e recursos portugueses e internacionais selecionados.">
+  <meta name="theme-color" content="#142a42">
+  <title>Fundamentos de Cibersegurança | Percurso de aprendizagem</title>
+  <style>
+    :root{--navy:#142a42;--primary:#1f3b5b;--blue:#2e78b7;--cyan:#18aeb5;--gold:#e7ad39;--bg:#f3f7fb;--surface:#fff;--surface2:#eaf1f7;--surface3:#f8fafc;--text:#182433;--muted:#5d6b7a;--border:#d7e1eb;--ok:#18754d;--warn:#8a5a00;--bad:#a43b3b;--shadow:0 16px 42px rgba(20,42,66,.11);--radius:20px;--max:1160px}
+    [data-theme="dark"]{--bg:#0d1722;--surface:#142230;--surface2:#1b2d3d;--surface3:#101d29;--text:#edf5fb;--muted:#adc0cf;--border:#30475a;--primary:#8ec4ef;--blue:#68b9ee;--ok:#63d2a0;--warn:#f4c46f;--bad:#ff9a9a;--shadow:0 16px 42px rgba(0,0,0,.3)}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;display:flex;flex-direction:column;color:var(--text);background:var(--bg);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.6}button,input,select{font:inherit}button{cursor:pointer}a{color:var(--blue)}[hidden]{display:none!important}:focus-visible{outline:3px solid var(--gold);outline-offset:3px}.skip-link{position:fixed;left:1rem;top:1rem;z-index:999;padding:.7rem 1rem;border-radius:10px;color:#fff;background:#000;transform:translateY(-180%)}.skip-link:focus{transform:none}
+    .topbar{position:sticky;top:0;z-index:100;color:#fff;background:rgba(20,42,66,.96);border-bottom:1px solid rgba(255,255,255,.13);backdrop-filter:blur(12px)}.topbar-inner{width:min(calc(100% - 2rem),var(--max));min-height:66px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:1rem}.brand{display:flex;align-items:center;gap:.75rem;color:#fff;text-decoration:none;font-weight:850}.brand-mark{width:40px;height:40px;display:grid;place-items:center;border-radius:12px;color:#142a42;background:linear-gradient(135deg,#ffd77e,var(--gold));box-shadow:0 6px 18px rgba(0,0,0,.2)}.top-actions{display:flex;align-items:center;gap:.55rem}.back-link,.top-btn{min-height:40px;display:inline-flex;align-items:center;justify-content:center;padding:.54rem .8rem;border:1px solid rgba(255,255,255,.27);border-radius:11px;color:#fff;background:rgba(255,255,255,.08);text-decoration:none;font-weight:750}.back-link{color:#142a42;border-color:#ffd77e;background:linear-gradient(135deg,#ffd77e,var(--gold))}.back-link:hover{transform:translateX(-2px)}.top-btn:hover{background:rgba(255,255,255,.16)}
+    .hero{position:relative;overflow:hidden;color:#fff;background:linear-gradient(132deg,#102438,#1f3b5b 58%,#176c79)}.hero:after{content:"";position:absolute;width:500px;height:500px;right:-150px;top:-240px;border-radius:50%;background:radial-gradient(circle,rgba(24,174,181,.42),transparent 65%)}.hero-inner{position:relative;z-index:1;width:min(calc(100% - 2rem),var(--max));margin:auto;padding:clamp(3rem,7vw,5.4rem) 0;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(300px,.65fr);gap:2.5rem;align-items:center}.eyebrow{margin:0 0 .75rem;color:#bcecf0;font-size:.78rem;font-weight:850;letter-spacing:.15em;text-transform:uppercase}.hero h1{margin:0;font-size:clamp(2.45rem,6.5vw,4.8rem);line-height:1;letter-spacing:-.04em}.hero h1 span{display:block;color:#91e1e5}.lead{max-width:760px;margin:1.2rem 0 0;color:#dfeaf2;font-size:clamp(1rem,2vw,1.16rem)}.hero-actions{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.4rem}.hero-btn{min-height:46px;display:inline-flex;align-items:center;justify-content:center;padding:.66rem 1rem;border:1px solid rgba(255,255,255,.3);border-radius:12px;color:#fff;background:rgba(255,255,255,.1);text-decoration:none;font-weight:850}.hero-btn.primary{color:#142a42;border-color:#ffd77e;background:linear-gradient(135deg,#ffd77e,var(--gold))}.hero-card{padding:1.35rem;border:1px solid rgba(255,255,255,.22);border-radius:22px;background:rgba(255,255,255,.09);box-shadow:0 22px 55px rgba(0,0,0,.2);backdrop-filter:blur(10px)}.progress-label{display:flex;align-items:end;justify-content:space-between;gap:1rem}.progress-label strong{font-size:1.15rem}.progress-label b{font-size:1.55rem;color:#ffd77e}.progress-track{height:12px;overflow:hidden;margin:.85rem 0;border-radius:999px;background:rgba(255,255,255,.2)}.progress-track span{display:block;width:0;height:100%;border-radius:inherit;background:linear-gradient(90deg,#ffd77e,var(--gold));transition:width .3s}.hero-card p{margin:.55rem 0 0;color:#e2edf4;font-size:.91rem}.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.55rem;margin-top:1rem}.hero-stat{padding:.65rem .45rem;border-radius:12px;text-align:center;background:rgba(255,255,255,.09)}.hero-stat strong{display:block;color:#fff;font-size:1.1rem}.hero-stat span{font-size:.72rem;color:#d9e7f0}
+    .container{width:min(calc(100% - 2rem),var(--max));margin:0 auto;padding:2.4rem 0 4.5rem;flex:1}.section{padding-top:1.2rem;scroll-margin-top:78px}.section+.section{margin-top:2.8rem}.section-head{margin-bottom:1.3rem}.section-kicker{margin:0 0 .35rem;color:var(--blue);font-size:.77rem;font-weight:850;letter-spacing:.13em;text-transform:uppercase}.section-head h2{margin:0;font-size:clamp(1.7rem,4vw,2.65rem);line-height:1.12}.section-head p{max-width:860px;margin:.65rem 0 0;color:var(--muted)}
+    .panel,.module,.resource-card,.route-card{border:1px solid var(--border);border-radius:var(--radius);background:var(--surface);box-shadow:0 10px 28px rgba(20,42,66,.07)}.overview-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:1rem}.panel{padding:1.3rem}.panel h3{margin:.1rem 0 .55rem}.panel p{color:var(--muted)}.outcomes{display:grid;grid-template-columns:repeat(2,1fr);gap:.7rem;margin-top:1rem}.outcome{padding:.8rem;border-radius:13px;background:var(--surface2);font-size:.88rem}.outcome strong{display:block;color:var(--primary)}.route-list{display:grid;gap:.65rem}.route-item{display:grid;grid-template-columns:auto 1fr;gap:.7rem;align-items:start;padding:.75rem;border-radius:13px;background:var(--surface3)}.route-num{width:30px;height:30px;display:grid;place-items:center;border-radius:9px;color:#fff;background:linear-gradient(135deg,var(--blue),var(--cyan));font-weight:900}.route-item strong{display:block}.route-item span{color:var(--muted);font-size:.82rem}
+    .module-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem}.module{scroll-margin-top:88px;overflow:hidden;transition:.18s}.module:hover{border-color:var(--blue);box-shadow:var(--shadow)}.module-top{padding:1.15rem}.module-heading{display:grid;grid-template-columns:auto 1fr auto;gap:.85rem;align-items:start}.module-number{width:47px;height:47px;display:grid;place-items:center;border-radius:14px;color:#fff;background:linear-gradient(135deg,var(--primary),var(--blue));font-weight:900}.module h3{margin:.05rem 0 .25rem;font-size:1.12rem;line-height:1.25}.module-summary{margin:0;color:var(--muted);font-size:.88rem}.module-check{display:grid;place-items:center;gap:.2rem;color:var(--muted);font-size:.68rem;cursor:pointer}.module-check input{width:1.35rem;height:1.35rem;accent-color:var(--ok)}.badges{display:flex;flex-wrap:wrap;gap:.38rem;margin-top:.85rem}.badge{display:inline-flex;align-items:center;min-height:24px;padding:.2rem .5rem;border:1px solid var(--border);border-radius:999px;color:var(--muted);background:var(--surface3);font-size:.69rem;font-weight:800}.badge.essential{color:var(--primary);border-color:rgba(46,120,183,.3);background:var(--surface2)}.badge.lab{color:var(--ok);border-color:rgba(24,117,77,.3)}.badge.warn{color:var(--warn);border-color:rgba(231,173,57,.45)}.module details{border-top:1px solid var(--border);background:var(--surface3)}.module summary{padding:.85rem 1.15rem;color:var(--blue);font-weight:850;cursor:pointer;list-style:none}.module summary::-webkit-details-marker{display:none}.module summary:after{content:"+";float:right}.module details[open] summary:after{content:"−"}.module-body{padding:0 1.15rem 1.15rem}.module-body h4{margin:1rem 0 .35rem;color:var(--primary);font-size:.88rem;text-transform:uppercase;letter-spacing:.06em}.module-body ul{margin:.35rem 0;padding-left:1.2rem}.module-body li{margin:.28rem 0;font-size:.87rem}.resource-line{display:flex;flex-wrap:wrap;gap:.4rem .55rem;align-items:center;padding:.55rem 0;border-bottom:1px dashed var(--border);font-size:.85rem}.resource-line:last-child{border-bottom:0}.resource-line a{font-weight:800}.resource-line .meta{color:var(--muted);font-size:.72rem}.local{font-weight:750;color:var(--text)}
+    .notice{padding:1.05rem 1.1rem;border-left:5px solid var(--gold);border-radius:14px;background:var(--surface2)}.notice strong{display:block;color:var(--text)}.notice p{margin:.3rem 0 0;color:var(--muted)}.notice.danger{border-color:var(--bad)}.notice.ok{border-color:var(--ok)}
+    .practice-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}.route-card{display:flex;flex-direction:column;padding:1.1rem}.route-card .route-icon{width:44px;height:44px;display:grid;place-items:center;border-radius:13px;color:var(--primary);background:var(--surface2);font-size:.77rem;font-weight:900}.route-card h3{margin:.75rem 0 .35rem;font-size:1rem}.route-card p{margin:0;color:var(--muted);font-size:.85rem;flex:1}.route-card a{margin-top:.85rem;font-size:.82rem;font-weight:850}.route-card .badges{margin-top:.7rem}
+    .toolbar{display:grid;grid-template-columns:minmax(220px,1fr) repeat(3,minmax(140px,.35fr));gap:.7rem;margin-bottom:1rem}.field{display:grid;gap:.28rem}.field label{font-size:.75rem;color:var(--muted);font-weight:800}.field input,.field select{min-height:43px;width:100%;padding:.55rem .7rem;border:1px solid var(--border);border-radius:11px;color:var(--text);background:var(--surface)}.library-shell{padding:1rem;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface)}.library-summary{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:.8rem}.library-summary p{margin:0;color:var(--muted);font-size:.84rem}.resource-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem}.resource-card{display:flex;flex-direction:column;padding:1rem;box-shadow:none}.resource-card h3{margin:.5rem 0 .3rem;font-size:.98rem;line-height:1.3}.resource-card p{margin:0;color:var(--muted);font-size:.8rem;flex:1}.resource-card a{margin-top:.8rem;font-size:.8rem;font-weight:850}.resource-card .no-link{margin-top:.8rem;color:var(--muted);font-size:.76rem;font-weight:750}.resource-card .badges{margin-top:0}.empty{padding:2rem;text-align:center;color:var(--muted)}.actions{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:1rem}.btn{min-height:42px;padding:.58rem .85rem;border:1px solid var(--border);border-radius:11px;color:var(--text);background:var(--surface2);font-weight:800}.btn:hover{transform:translateY(-1px)}.btn.primary{color:#fff;border-color:var(--blue);background:linear-gradient(135deg,var(--blue),var(--cyan))}.btn.danger{color:var(--bad)}
+    footer{margin-top:auto;color:#dce7f1;background:var(--navy)}.footer-inner{width:min(calc(100% - 2rem),var(--max));min-height:90px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:1rem}.footer-inner p{margin:0}.footer-inner a{color:#fff}.toast{position:fixed;right:1rem;bottom:1rem;z-index:300;padding:.72rem 1rem;border-radius:12px;color:#fff;background:#142a42;box-shadow:var(--shadow);opacity:0;transform:translateY(12px);pointer-events:none;transition:.2s}.toast.show{opacity:1;transform:none}
+    @media(max-width:1000px){.hero-inner,.overview-grid{grid-template-columns:1fr}.hero-card{max-width:680px}.practice-grid,.resource-grid{grid-template-columns:repeat(2,1fr)}.toolbar{grid-template-columns:1fr 1fr}}
+    @media(max-width:740px){.module-grid,.outcomes{grid-template-columns:1fr}.topbar-inner{align-items:flex-start;padding:.7rem 0;flex-direction:column}.top-actions{width:100%;flex-wrap:wrap}.back-link{margin-right:auto}.section{scroll-margin-top:124px}.module{scroll-margin-top:132px}}
+    @media(max-width:560px){.brand span:last-child{display:none}.top-btn.print{display:none}.practice-grid,.resource-grid,.toolbar{grid-template-columns:1fr}.hero-inner{padding:2.7rem 0}.container{padding-top:1.5rem}.hero-stats{grid-template-columns:1fr}.module-heading{grid-template-columns:auto 1fr}.module-check{grid-column:1/-1;display:flex;justify-content:flex-start}.footer-inner{min-height:0;padding:1.25rem 0;align-items:flex-start;flex-direction:column}.library-summary{align-items:flex-start;flex-direction:column}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
+    @media print{.skip-link,.topbar,.hero-actions,.toolbar,.actions,.toast,.module-check{display:none!important}body{background:#fff}.hero{color:#000;background:#fff;border-bottom:2px solid #142a42}.hero h1,.hero h1 span,.eyebrow{color:#142a42}.lead,.hero-card p{color:#333}.hero-inner{display:block;padding:1.5rem 0}.hero-card{margin-top:1rem;border:1px solid #aaa;background:#fff;box-shadow:none}.progress-track{border:1px solid #999}.container{width:100%;padding:1rem 0}.module,.panel,.resource-card,.route-card{box-shadow:none;break-inside:avoid}.module-grid,.practice-grid,.resource-grid{grid-template-columns:repeat(2,1fr)}.module details{display:block}.module details>.module-body{display:block!important}footer{display:none}}
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Saltar para o conteúdo principal</a>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../ciberseguranca.html"><span class="brand-mark" aria-hidden="true">CS</span><span>Fundamentos de Cibersegurança</span></a>
+      <div class="top-actions">
+        <a class="back-link" href="../ciberseguranca.html">← Voltar à Cibersegurança</a>
+        <button class="top-btn print" id="printBtn" type="button">Imprimir</button>
+        <button class="top-btn" id="themeBtn" type="button" aria-pressed="false">Modo escuro</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero" aria-labelledby="page-title">
+    <div class="hero-inner">
+      <div>
+        <p class="eyebrow">Percurso autónomo · nível introdutório a intermédio</p>
+        <h1 id="page-title">Fundamentos de <span>Cibersegurança</span></h1>
+        <p class="lead">Oito módulos para compreender o risco, proteger informação, reconhecer ataques, aplicar ciber-higiene e praticar em ambientes controlados, com prioridade para recursos portugueses e oficiais.</p>
+        <div class="hero-actions">
+          <button class="hero-btn primary" id="continueBtn" type="button">Iniciar percurso</button>
+          <a class="hero-btn" href="#modulos">Ver os oito módulos</a>
+          <a class="hero-btn" href="#biblioteca">Consultar biblioteca</a>
+        </div>
+      </div>
+      <aside class="hero-card" aria-label="Progresso do curso">
+        <div class="progress-label"><strong>O seu progresso</strong><b id="progressPercent">0%</b></div>
+        <div class="progress-track" role="progressbar" aria-label="Progresso do percurso" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="progressBar"></span></div>
+        <p id="progressText">Nenhum módulo concluído. Comece pelos fundamentos.</p>
+        <div class="hero-stats">
+          <div class="hero-stat"><strong>8</strong><span>módulos</span></div>
+          <div class="hero-stat"><strong>4</strong><span>tipos de recurso</span></div>
+          <div class="hero-stat"><strong>Local</strong><span>progresso guardado</span></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <main class="container" id="conteudo">
+    <section class="section" aria-labelledby="sobre-title">
+      <div class="section-head"><p class="section-kicker">Orientação</p><h2 id="sobre-title">Como seguir o percurso</h2><p>A estrutura adapta a base pedagógica da microcredencial a um percurso autónomo. Os materiais não são apresentados como uma lista: cada recurso tem uma função concreta no processo de aprendizagem.</p></div>
+      <div class="overview-grid">
+        <article class="panel">
+          <h3>Resultados de aprendizagem</h3>
+          <p>No final do percurso, deverá conseguir:</p>
+          <div class="outcomes">
+            <div class="outcome"><strong>Compreender</strong>ameaças, vulnerabilidades, risco, incidentes e os princípios de proteção da informação.</div>
+            <div class="outcome"><strong>Reconhecer</strong>as fases de um ciberataque, phishing, engenharia social e sinais de comprometimento.</div>
+            <div class="outcome"><strong>Aplicar</strong>boas práticas de autenticação, encriptação, cópias de segurança e configuração segura.</div>
+            <div class="outcome"><strong>Responder</strong>de forma prudente, comunicar incidentes e respeitar procedimentos institucionais.</div>
+          </div>
+        </article>
+        <aside class="panel">
+          <h3>Quatro funções dos recursos</h3>
+          <div class="route-list">
+            <div class="route-item"><span class="route-num">1</span><div><strong>Essencial</strong><span>Conteúdo necessário para cumprir os objetivos do módulo.</span></div></div>
+            <div class="route-item"><span class="route-num">2</span><div><strong>Aprofundamento</strong><span>Referenciais, leituras e percursos para consolidar conhecimentos.</span></div></div>
+            <div class="route-item"><span class="route-num">3</span><div><strong>Laboratório</strong><span>Aplicação prática, sempre em sistemas próprios ou expressamente autorizados.</span></div></div>
+            <div class="route-item"><span class="route-num">4</span><div><strong>Biblioteca</strong><span>Consulta pontual de guias, glossários, ferramentas e fontes oficiais.</span></div></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="modulos" aria-labelledby="modulos-title">
+      <div class="section-head"><p class="section-kicker">Plano de aprendizagem</p><h2 id="modulos-title">Oito módulos, uma progressão coerente</h2><p>Abra o plano de cada módulo, siga primeiro os conteúdos essenciais e assinale a conclusão quando tiver realizado a atividade proposta.</p></div>
+      <div class="module-grid">
+        <article class="module" id="modulo-1" data-module="1">
+          <div class="module-top"><div class="module-heading"><span class="module-number">01</span><div><h3>Fundamentos de Cibersegurança</h3><p class="module-summary">Conceitos, ativos, ameaça, vulnerabilidade, risco, incidente e contexto nacional.</p></div><label class="module-check"><input type="checkbox" data-complete="1"><span>Concluído</span></label></div><div class="badges"><span class="badge essential">Essencial</span><span class="badge">Iniciação</span><span class="badge">Conceitos</span></div></div>
+          <details><summary>Ver plano e recursos</summary><div class="module-body">
+            <h4>Aprender</h4><ul><li>Distinguir segurança da informação e cibersegurança.</li><li>Relacionar confidencialidade, integridade e disponibilidade.</li><li>Distinguir ameaça, vulnerabilidade, risco e incidente.</li></ul>
+            <h4>Recursos essenciais</h4>
+            <div class="resource-line"><span class="local">Guia da MC Fundamentos de Cibersegurança versão full.pdf</span><span class="meta">PDF local · essencial · iniciação</span></div>
+            <div class="resource-line"><a href="https://www.nau.edu.pt/pt/curso/fundamentos-de-ciberseguranca/" target="_blank" rel="noopener">Fundamentos de Cibersegurança — NAU</a><span class="meta">curso · iniciação · acesso gratuito</span></div>
+            <div class="resource-line"><a href="https://cncs.gov.pt/pt/cursos-e-learning/" target="_blank" rel="noopener">Cursos e-learning — CNCS</a><span class="meta">cursos oficiais · gratuito</span></div>
+            <h4>Aprofundar</h4><div class="resource-line"><span class="local">Glossário de Cibersegurança.pdf · rel-sociedade2024-obcibercncs15m.pdf · Bibliografia facultativa.pdf</span><span class="meta">consulta · iniciação/intermédio</span></div>
+            <h4>Atividade</h4><p>Construir um mapa de conceitos e identificar três ativos de informação, respetivas ameaças, vulnerabilidades e medidas de proteção.</p>
+          </div></details>
+        </article>
+
+        <article class="module" id="modulo-2" data-module="2">
+          <div class="module-top"><div class="module-heading"><span class="module-number">02</span><div><h3>Proteção da Informação e Criptografia</h3><p class="module-summary">Encriptação de ficheiros, suportes e comunicações; cópias de segurança e gestão de chaves.</p></div><label class="module-check"><input type="checkbox" data-complete="2"><span>Concluído</span></label></div><div class="badges"><span class="badge essential">Essencial</span><span class="badge">Iniciação–intermédio</span><span class="badge lab">Prática guiada</span></div></div>
+          <details><summary>Ver plano e recursos</summary><div class="module-body">
+            <h4>Aprender</h4><ul><li>Compreender encriptação simétrica, assimétrica, hash e assinatura digital.</li><li>Selecionar medidas adequadas para ficheiros, suportes e correio eletrónico.</li><li>Proteger chaves e manter cópias de segurança recuperáveis.</li></ul>
+            <h4>Recursos essenciais</h4><div class="resource-line"><span class="local">Comprimir encriptar desencriptar extrair 7-Zip.pdf · Inserir uma chave pública no FlowCrypt.pdf</span><span class="meta">guias locais · intermédio</span></div>
+            <h4>Laboratórios</h4><div class="resource-line"><span class="local">Criar partição encriptada na pen com o VeraCrypt.pdf · Montar e Desmontar uma partição ou ficheiro com o VeraCrypt.pdf</span><span class="meta">laboratório local · intermédio</span></div><div class="resource-line"><a href="https://gchq.github.io/CyberChef/" target="_blank" rel="noopener">CyberChef</a><span class="meta">ferramenta web · gratuito/código aberto · não usar dados sensíveis</span></div>
+            <h4>Atividade</h4><p>Comparar dois métodos de proteção de um ficheiro e documentar o processo de recuperação, sem utilizar informação real ou classificada.</p>
+          </div></details>
+        </article>
+
+        <article class="module" id="modulo-3" data-module="3">
+          <div class="module-top"><div class="module-heading"><span class="module-number">03</span><div><h3>Anatomia de um Ciberataque</h3><p class="module-summary">Fases do ataque, reconhecimento, OSINT, vulnerabilidades, phishing e engenharia social.</p></div><label class="module-check"><input type="checkbox" data-complete="3"><span>Concluído</span></label></div><div class="badges"><span class="badge essential">Essencial</span><span class="badge">Intermédio</span><span class="badge lab">Análise</span></div></div>
+          <details><summary>Ver plano e recursos</summary><div class="module-body">
+            <h4>Aprender</h4><ul><li>Reconhecer as etapas de um ciberataque e a recolha de informação.</li><li>Compreender OSINT, metadados, vulnerabilidades e fontes de inteligência.</li><li>Identificar técnicas de persuasão e indicadores de phishing.</li></ul>
+            <h4>Recursos essenciais</h4><div class="resource-line"><span class="local">M3 UD1 As fases de um ciberataque (anotado).pdf · M3 UD2 Reconhecimento, OSINT e deteção de phishing (anotado).pdf · M3 UD3 - Engenharia social.pdf</span><span class="meta">PDF local · intermédio</span></div>
+            <h4>Laboratórios e ferramentas</h4><div class="resource-line"><a href="https://portswigger.net/web-security" target="_blank" rel="noopener">PortSwigger Web Security Academy</a><span class="meta">laboratórios web · intermédio/avançado · gratuito</span></div><div class="resource-line"><a href="https://www.virustotal.com/" target="_blank" rel="noopener">VirusTotal</a><span class="meta">análise complementar · nunca submeter ficheiros ou endereços confidenciais</span></div><div class="resource-line"><a href="https://owasp.org/" target="_blank" rel="noopener">OWASP</a><span class="meta">referenciais e projetos · gratuito/código aberto</span></div>
+            <h4>Atividade</h4><p>Analisar uma mensagem simulada, identificar sinais de fraude e registar a decisão sem interagir com ligações ou anexos reais.</p>
+          </div></details>
+        </article>
+
+        <article class="module" id="modulo-4" data-module="4">
+          <div class="module-top"><div class="module-heading"><span class="module-number">04</span><div><h3>Identidade e Autenticação</h3><p class="module-summary">Palavras-passe, gestores de credenciais, MFA, exposição de contas e controlo de acesso.</p></div><label class="module-check"><input type="checkbox" data-complete="4"><span>Concluído</span></label></div><div class="badges"><span class="badge essential">Essencial</span><span class="badge">Iniciação</span><span class="badge lab">Prática pessoal</span></div></div>
+          <details><summary>Ver plano e recursos</summary><div class="module-body">
+            <h4>Aprender</h4><ul><li>Criar credenciais longas, únicas e adequadamente protegidas.</li><li>Compreender fatores de autenticação e métodos resistentes a phishing.</li><li>Aplicar o menor privilégio e métodos seguros de recuperação.</li></ul>
+            <h4>Recursos essenciais</h4><div class="resource-line"><a href="https://www.cncs.gov.pt/pt/boas-praticas-passwords/" target="_blank" rel="noopener">Boas práticas para palavras-passe — CNCS</a><span class="meta">orientação oficial · iniciação · gratuito</span></div><div class="resource-line"><a href="https://www.cncs.gov.pt/docs/guia-mfa.pdf" target="_blank" rel="noopener">Guia de autenticação multifator — CNCS</a><span class="meta">guia oficial · intermédio · gratuito</span></div>
+            <h4>Laboratório</h4><div class="resource-line"><span class="local">passwords.pdf · Boas Práticas nas Palavras-passe.pdf · Usar o Keepass para guardar passwords.pdf · Fazer e Repor Backups no Keepass.pdf · KeePassRecSheet.pdf</span><span class="meta">guias locais · iniciação</span></div><div class="resource-line"><a href="https://haveibeenpwned.com/" target="_blank" rel="noopener">Have I Been Pwned</a><span class="meta">verificação pública · gratuito · usar apenas endereço próprio/autorizado</span></div>
+            <h4>Atividade</h4><p>Criar uma política pessoal de autenticação e demonstrar, com dados fictícios, a criação, cópia de segurança e recuperação de uma base de credenciais.</p>
+          </div></details>
+        </article>
+
+        <article class="module" id="modulo-5" data-module="5">
+          <div class="module-top"><div class="module-heading"><span class="module-number">05</span><div><h3>Ciber-higiene</h3><p class="module-summary">Atualizações, navegação, correio eletrónico, teletrabalho, mobilidade, viagens e resposta inicial.</p></div><label class="module-check"><input type="checkbox" data-complete="5"><span>Concluído</span></label></div><div class="badges"><span class="badge essential">Essencial</span><span class="badge">Iniciação</span><span class="badge">Boas práticas</span></div></div>
+          <details><summary>Ver plano e recursos</summary><div class="module-body">
+            <h4>Aprender</h4><ul><li>Reduzir a superfície de ataque no quotidiano.</li><li>Utilizar redes, dispositivos e serviços de forma prudente.</li><li>Reconhecer quando parar, verificar e comunicar.</li></ul>
+            <h4>Recursos essenciais</h4><div class="resource-line"><span class="local">Guia_de_ciberhigiene_informatica.pdf · Boas Práticas de Cibersegurança.pdf · correio_eletronico.pdf · navegacao_segura.pdf</span><span class="meta">guias locais · iniciação</span></div><div class="resource-line"><a href="https://internetsegura.pt/" target="_blank" rel="noopener">Centro Internet Segura</a><span class="meta">portal português · sensibilização · acesso gratuito</span></div><div class="resource-line"><a href="https://safety.google/" target="_blank" rel="noopener">Google Safety Center</a><span class="meta">referência internacional · iniciação · gratuito</span></div>
+            <h4>Aprofundar</h4><div class="resource-line"><span class="local">sensibilizar_ciberseguranca.pdf · Boas Práticas em Teletrabalho.pdf · Boas Práticas em Viagem.pdf · recomendações_smartphones.pdf · Segurança_de_dispositivos_moveis.pdf · VPN.pdf</span><span class="meta">biblioteca local</span></div>
+            <h4>Atividade</h4><p>Realizar uma autoavaliação de ciber-higiene e definir três melhorias com prioridade, prazo e indicador de conclusão.</p>
+          </div></details>
+        </article>
+
+        <article class="module" id="modulo-6" data-module="6">
+          <div class="module-top"><div class="module-heading"><span class="module-number">06</span><div><h3>Configuração Segura de Sistemas</h3><p class="module-summary">Hardening, atualizações, cópias de segurança, redes, registos e monitorização.</p></div><label class="module-check"><input type="checkbox" data-complete="6"><span>Concluído</span></label></div><div class="badges"><span class="badge essential">Essencial</span><span class="badge">Intermédio</span><span class="badge lab">Laboratório</span></div></div>
+          <details><summary>Ver plano e recursos</summary><div class="module-body">
+            <h4>Aprender</h4><ul><li>Aplicar configuração mínima segura e gestão de atualizações.</li><li>Compreender registos, tráfego de rede e defesa em profundidade.</li><li>Validar cópias de segurança e procedimentos de reposição.</li></ul>
+            <h4>Recursos essenciais</h4><div class="resource-line"><span class="local">CIS_Microsoft_Windows_10_Enterprise_Release_1909_Benchmark_v1.8.1.pdf</span><span class="meta">referencial local · intermédio · confirmar atualidade antes de aplicar</span></div><div class="resource-line"><a href="https://mosaico.gov.pt/areas-tecnicas/seguranca-informacao" target="_blank" rel="noopener">Segurança da Informação — Mosaico</a><span class="meta">Administração Pública · oficial · acesso gratuito</span></div>
+            <h4>Ferramentas</h4><div class="resource-line"><a href="https://www.wireshark.org/" target="_blank" rel="noopener">Wireshark</a><span class="meta">análise de protocolos · intermédio · gratuito/código aberto</span></div><div class="resource-line"><a href="https://www.malwarebytes.com/mwb-download" target="_blank" rel="noopener">Malwarebytes Free</a><span class="meta">verificação complementar · gratuito para uso compatível com a licença</span></div><div class="resource-line"><a href="https://csrc.nist.gov/" target="_blank" rel="noopener">NIST Computer Security Resource Center</a><span class="meta">referenciais técnicos · avançado · acesso gratuito</span></div>
+            <h4>Atividade</h4><p>Aplicar uma lista de verificação a uma máquina de laboratório e registar alterações, justificação, teste e possibilidade de reversão.</p>
+          </div></details>
+        </article>
+
+        <article class="module" id="modulo-7" data-module="7">
+          <div class="module-top"><div class="module-heading"><span class="module-number">07</span><div><h3>Laboratório de Cibersegurança</h3><p class="module-summary">Ambiente isolado, aprendizagem prática, Linux, defesa, análise forense e segurança web.</p></div><label class="module-check"><input type="checkbox" data-complete="7"><span>Concluído</span></label></div><div class="badges"><span class="badge lab">Laboratório</span><span class="badge">Iniciação–avançado</span><span class="badge warn">Uso autorizado</span></div></div>
+          <details><summary>Ver plano e recursos</summary><div class="module-body">
+            <h4>Preparar</h4><div class="resource-line"><span class="local">Fundamentos de Cibersegurança (PSP) - Preparar LAboratório.pdf · formatar_pen.pdf · Rede_Guest.pdf</span><span class="meta">guias locais · iniciação/intermédio</span></div>
+            <h4>Percursos práticos</h4><div class="resource-line"><a href="https://tryhackme.com/room/careersincyber" target="_blank" rel="noopener">TryHackMe — Careers in Cyber</a><span class="meta">orientação · iniciação · acesso gratuito disponível</span></div><div class="resource-line"><a href="https://www.netacad.com/courses/introduction-to-cybersecurity?courseLang=en-US" target="_blank" rel="noopener">Cisco Networking Academy — Introduction to Cybersecurity</a><span class="meta">curso · iniciação · gratuito</span></div><div class="resource-line"><a href="https://overthewire.org/wargames/" target="_blank" rel="noopener">OverTheWire Wargames</a><span class="meta">Linux e segurança · iniciação/intermédio · gratuito</span></div><div class="resource-line"><a href="https://cyberdefenders.org/tracks/" target="_blank" rel="noopener">CyberDefenders</a><span class="meta">blue team e forense · intermédio/avançado · oferta gratuita e paga</span></div><div class="resource-line"><a href="https://cylabacademy.org/learners.html" target="_blank" rel="noopener">CyLab Security Academy</a><span class="meta">CTF e desafios · iniciação–avançado · acesso gratuito</span></div><div class="resource-line"><a href="https://academy.hackthebox.com/" target="_blank" rel="noopener">Hack The Box Academy</a><span class="meta">laboratórios guiados · intermédio/avançado · conteúdos gratuitos e pagos</span></div>
+            <h4>Atividade</h4><p>Concluir um desafio introdutório, registar objetivo, comandos utilizados, evidência e aprendizagem, sem atacar sistemas fora do ambiente disponibilizado.</p>
+          </div></details>
+        </article>
+
+        <article class="module" id="modulo-8" data-module="8">
+          <div class="module-top"><div class="module-heading"><span class="module-number">08</span><div><h3>Cibersegurança na Administração Pública</h3><p class="module-summary">Serviço público digital, gestão do risco, continuidade, proteção de dados e resposta a incidentes.</p></div><label class="module-check"><input type="checkbox" data-complete="8"><span>Concluído</span></label></div><div class="badges"><span class="badge essential">Essencial</span><span class="badge">Intermédio</span><span class="badge">Contexto autárquico</span></div></div>
+          <details><summary>Ver plano e recursos</summary><div class="module-body">
+            <h4>Aprender</h4><ul><li>Relacionar cibersegurança, continuidade, privacidade e qualidade do serviço público.</li><li>Compreender responsabilidades, canais de reporte e preservação de evidência.</li><li>Aplicar princípios de segurança e privacidade desde a conceção.</li></ul>
+            <h4>Recursos essenciais</h4><div class="resource-line"><a href="https://www.cncs.gov.pt/pt/certpt/" target="_blank" rel="noopener">CERT.PT — CNCS</a><span class="meta">resposta a incidentes · oficial · acesso gratuito</span></div><div class="resource-line"><a href="https://mosaico.gov.pt/principios/4" target="_blank" rel="noopener">Serviço seguro e proteção da privacidade — Mosaico</a><span class="meta">Administração Pública · oficial</span></div><div class="resource-line"><span class="local">joao_pernas_trabalho1.pdf · E-Atividade 3.pdf · E-Atividade 4.pdf</span><span class="meta">trabalhos locais · consolidação</span></div>
+            <h4>Aprofundar</h4><div class="resource-line"><a href="https://www.enisa.europa.eu/" target="_blank" rel="noopener">ENISA</a><span class="meta">referência europeia · intermédio/avançado</span></div><div class="resource-line"><a href="https://www.cisa.gov/resources-tools/resources/cyber-essentials" target="_blank" rel="noopener">CISA Cyber Essentials</a><span class="meta">referência internacional · intermédio</span></div><div class="resource-line"><a href="https://csrc.nist.gov/" target="_blank" rel="noopener">NIST CSRC</a><span class="meta">normas e referenciais · avançado</span></div>
+            <h4>Atividade final</h4><p>Elaborar uma proposta breve de melhoria para um serviço público digital: risco, medida, responsáveis, dependências, comunicação e evidência de eficácia.</p>
+          </div></details>
+        </article>
+      </div>
+      <div class="notice danger" style="margin-top:1rem"><strong>Regra obrigatória para laboratórios de ethical hacking</strong><p>As técnicas, ferramentas e plataformas práticas só podem ser utilizadas em ambientes próprios, de formação ou expressamente autorizados. Nunca teste endereços, contas, redes, aplicações ou equipamentos de terceiros sem autorização prévia e inequívoca. A finalidade pedagógica não substitui a autorização.</p></div>
+    </section>
+
+    <section class="section" id="pratica" aria-labelledby="pratica-title">
+      <div class="section-head"><p class="section-kicker">Percursos complementares</p><h2 id="pratica-title">Praticar sem perder o rumo</h2><p>Estas plataformas não substituem os módulos. Use-as no momento indicado e escolha apenas um percurso de cada vez.</p></div>
+      <div class="practice-grid">
+        <article class="route-card"><span class="route-icon">PT</span><h3>Base portuguesa e oficial</h3><p>Comece por CNCS, CERT.PT, Internet Segura, NAU e Mosaico para enquadramento nacional, sensibilização e aplicação no serviço público.</p><div class="badges"><span class="badge essential">Prioritário</span><span class="badge">Iniciação–intermédio</span><span class="badge">Gratuito</span></div><a href="https://cncs.gov.pt/pt/cursos-e-learning/" target="_blank" rel="noopener">Começar no CNCS →</a></article>
+        <article class="route-card"><span class="route-icon">IN</span><h3>Primeiro contacto prático</h3><p>TryHackMe, Cisco Networking Academy e OverTheWire oferecem entradas progressivas para carreiras, redes, Linux e fundamentos.</p><div class="badges"><span class="badge lab">Laboratório</span><span class="badge">Iniciação</span><span class="badge">Gratuito/freemium</span></div><a href="#modulo-7">Consultar o Módulo 7 →</a></article>
+        <article class="route-card"><span class="route-icon">WB</span><h3>Segurança de aplicações web</h3><p>PortSwigger Web Security Academy e OWASP apoiam a compreensão segura e estruturada de vulnerabilidades em aplicações.</p><div class="badges"><span class="badge lab">Laboratório</span><span class="badge">Intermédio–avançado</span><span class="badge">Gratuito</span></div><a href="#modulo-3">Consultar o Módulo 3 →</a></article>
+        <article class="route-card"><span class="route-icon">DF</span><h3>Defesa e análise forense</h3><p>CyberDefenders desenvolve competências de blue team e análise; Wireshark apoia a observação de protocolos em ambientes autorizados.</p><div class="badges"><span class="badge lab">Laboratório</span><span class="badge">Intermédio–avançado</span></div><a href="https://cyberdefenders.org/tracks/" target="_blank" rel="noopener">Ver percursos →</a></article>
+        <article class="route-card"><span class="route-icon">CTF</span><h3>Desafios e CTF</h3><p>CyLab Security Academy e Hack The Box permitem consolidar competências através de desafios progressivos.</p><div class="badges"><span class="badge lab">Laboratório</span><span class="badge">Todos os níveis</span><span class="badge">Gratuito/freemium</span></div><a href="https://cylabacademy.org/learners.html" target="_blank" rel="noopener">Explorar desafios →</a></article>
+        <article class="route-card"><span class="route-icon">RF</span><h3>Referenciais internacionais</h3><p>ENISA, CISA e NIST servem para aprofundar governação, gestão do risco, boas práticas e referenciais técnicos.</p><div class="badges"><span class="badge">Aprofundamento</span><span class="badge">Intermédio–avançado</span><span class="badge">Gratuito</span></div><a href="https://www.enisa.europa.eu/" target="_blank" rel="noopener">Consultar a ENISA →</a></article>
+      </div>
+    </section>
+
+    <section class="section" id="biblioteca" aria-labelledby="biblioteca-title">
+      <div class="section-head"><p class="section-kicker">Consulta seletiva</p><h2 id="biblioteca-title">Biblioteca e ferramentas</h2><p>A biblioteca reúne os materiais locais e as fontes externas. Use os filtros para encontrar o recurso certo; os PDF locais ficam associados aos módulos e não geram hiperligações quebradas.</p></div>
+      <div class="notice ok" style="margin-bottom:1rem"><strong>Proteção de informação</strong><p>Não introduza dados pessoais, informação municipal, credenciais, indicadores internos ou ficheiros sensíveis em serviços públicos de análise. Use amostras fictícias ou especificamente autorizadas.</p></div>
+      <div class="toolbar" role="search">
+        <div class="field"><label for="resourceSearch">Pesquisar</label><input id="resourceSearch" type="search" placeholder="Ex.: phishing, encriptação, CNCS"></div>
+        <div class="field"><label for="roleFilter">Função</label><select id="roleFilter"><option value="all">Todas</option><option value="essential">Essencial</option><option value="deepening">Aprofundamento</option><option value="lab">Laboratório</option><option value="library">Biblioteca</option></select></div>
+        <div class="field"><label for="levelFilter">Nível</label><select id="levelFilter"><option value="all">Todos</option><option value="beginner">Iniciação</option><option value="intermediate">Intermédio</option><option value="advanced">Avançado</option></select></div>
+        <div class="field"><label for="costFilter">Acesso</label><select id="costFilter"><option value="all">Todos</option><option value="free">Gratuito</option><option value="mixed">Gratuito e pago</option><option value="local">Material local</option></select></div>
+      </div>
+      <div class="library-shell">
+        <div class="library-summary"><p id="resultCount" aria-live="polite"></p><button class="btn" id="showAllBtn" type="button">Mostrar todos</button></div>
+        <div class="resource-grid" id="resourceGrid"></div>
+        <div class="empty" id="emptyState" hidden>Não foram encontrados recursos com estes critérios.</div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="gestao-title">
+      <div class="section-head"><p class="section-kicker">Gestão local</p><h2 id="gestao-title">Progresso e privacidade</h2><p>O estado dos módulos e o tema visual são guardados apenas neste navegador através de <code>localStorage</code>. Não são enviados para qualquer serviço externo.</p></div>
+      <div class="panel"><h3>Controlos do percurso</h3><p>Pode imprimir o plano ou apagar o progresso guardado neste dispositivo.</p><div class="actions"><button class="btn primary" id="openNextBtn" type="button">Continuar onde fiquei</button><button class="btn danger" id="resetProgressBtn" type="button">Repor progresso</button></div></div>
+    </section>
+  </main>
+
+  <footer><div class="footer-inner"><p>Fundamentos de Cibersegurança · Recursos Didáticos</p><a href="#conteudo">Voltar ao topo ↑</a></div></footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+  (()=>{'use strict';
+    const $=(s,c=document)=>c.querySelector(s), $$=(s,c=document)=>[...c.querySelectorAll(s)];
+    const store={get:(k,d='')=>{try{return localStorage.getItem(k)??d}catch{return d}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch{}},remove:k=>{try{localStorage.removeItem(k)}catch{}}};
+    const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(window.__toast);window.__toast=setTimeout(()=>t.classList.remove('show'),2400)};
+
+    const themeBtn=$('#themeBtn');
+    const setTheme=v=>{document.documentElement.dataset.theme=v;store.set('portal-theme',v);themeBtn.textContent=v==='dark'?'Modo claro':'Modo escuro';themeBtn.setAttribute('aria-pressed',String(v==='dark'))};
+    setTheme(store.get('portal-theme',matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));
+    themeBtn.addEventListener('click',()=>setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark'));
+    $('#printBtn').addEventListener('click',()=>print());
+
+    const progressKey='curso-ciberseguranca-progress-v1';
+    const getProgress=()=>{try{return JSON.parse(store.get(progressKey,'{}'))}catch{return {}}};
+    const setProgress=p=>store.set(progressKey,JSON.stringify(p));
+    const checks=$$('[data-complete]');
+    function updateProgress(){
+      const p=getProgress();
+      checks.forEach(c=>c.checked=Boolean(p[c.dataset.complete]));
+      const done=checks.filter(c=>c.checked).length, percent=Math.round(done/checks.length*100);
+      $('#progressPercent').textContent=percent+'%';$('#progressBar').style.width=percent+'%';
+      $('.progress-track').setAttribute('aria-valuenow',String(percent));
+      $('#progressText').textContent=done===0?'Nenhum módulo concluído. Comece pelos fundamentos.':done===checks.length?'Percurso concluído. Reveja os módulos e mantenha a prática.':`${done} de ${checks.length} módulos concluídos.`;
+      $('#continueBtn').textContent=done===0?'Iniciar percurso':done===checks.length?'Rever percurso':'Continuar onde fiquei';
+    }
+    checks.forEach(c=>c.addEventListener('change',()=>{const p=getProgress();p[c.dataset.complete]=c.checked;setProgress(p);updateProgress();toast(c.checked?'Módulo assinalado como concluído.':'Conclusão do módulo removida.')}));
+    function goNext(){const next=checks.find(c=>!c.checked)||checks[0];const card=next.closest('.module');card.scrollIntoView({behavior:'smooth',block:'start'});const details=$('details',card);if(details)details.open=true;}
+    $('#continueBtn').addEventListener('click',goNext);$('#openNextBtn').addEventListener('click',goNext);
+    $('#resetProgressBtn').addEventListener('click',()=>{if(confirm('Pretende apagar o progresso deste curso neste navegador?')){store.remove(progressKey);updateProgress();toast('Progresso reposto.')}});
+    updateProgress();
+
+    const resources=[
+      {title:'Guia da MC Fundamentos de Cibersegurança — versão full',desc:'Estrutura, objetivos, conteúdos e metodologia da microcredencial de referência.',role:'essential',level:'beginner',cost:'local',type:'PDF local',module:'1'},
+      {title:'Glossário de Cibersegurança',desc:'Referência transversal para conceitos e terminologia.',role:'library',level:'beginner',cost:'local',type:'PDF local',module:'1'},
+      {title:'Bibliografia facultativa',desc:'Leituras e referenciais para aprofundamento.',role:'deepening',level:'intermediate',cost:'local',type:'PDF local',module:'1'},
+      {title:'Relatório Sociedade 2024 — Observatório de Cibersegurança',desc:'Contextualização nacional e indicadores sobre cibersegurança.',role:'deepening',level:'intermediate',cost:'local',type:'PDF local',module:'1'},
+      {title:'CNCS — Cursos e-learning',desc:'Cursos oficiais portugueses para cidadãos e profissionais.',role:'essential',level:'beginner',cost:'free',type:'Curso oficial',module:'1',url:'https://cncs.gov.pt/pt/cursos-e-learning/'},
+      {title:'NAU — Fundamentos de Cibersegurança',desc:'Curso online português de introdução aos fundamentos.',role:'essential',level:'beginner',cost:'free',type:'Curso online',module:'1',url:'https://www.nau.edu.pt/pt/curso/fundamentos-de-ciberseguranca/'},
+      {title:'7-Zip — comprimir, encriptar e extrair',desc:'Guia prático para proteção de ficheiros comprimidos.',role:'lab',level:'beginner',cost:'local',type:'PDF local',module:'2'},
+      {title:'VeraCrypt — criar partição encriptada numa pen',desc:'Procedimento prático para suportes amovíveis de laboratório.',role:'lab',level:'intermediate',cost:'local',type:'PDF local',module:'2'},
+      {title:'VeraCrypt — montar e desmontar partição ou ficheiro',desc:'Operação segura de volumes encriptados.',role:'lab',level:'intermediate',cost:'local',type:'PDF local',module:'2'},
+      {title:'VeraCrypt — contentor com password, keyfiles e volume oculto',desc:'Laboratório avançado de encriptação; usar apenas dados fictícios.',role:'lab',level:'advanced',cost:'local',type:'PDF local',module:'2'},
+      {title:'FlowCrypt — inserir uma chave pública',desc:'Guia de encriptação de correio eletrónico.',role:'lab',level:'intermediate',cost:'local',type:'PDF local',module:'2'},
+      {title:'Cópias de segurança com PortableApps, OneDrive e pen encriptada',desc:'Procedimento local de cópia e reposição em suportes protegidos.',role:'lab',level:'intermediate',cost:'local',type:'PDF local',module:'2'},
+      {title:'CyberChef',desc:'Operações de codificação, transformação e análise sem usar dados sensíveis.',role:'lab',level:'intermediate',cost:'free',type:'Ferramenta web',module:'2',url:'https://gchq.github.io/CyberChef/'},
+      {title:'M3 UD1 — As fases de um ciberataque (anotado)',desc:'Fases, objetivos e progressão de um ciberataque.',role:'essential',level:'intermediate',cost:'local',type:'PDF local',module:'3'},
+      {title:'M3 UD2 — Reconhecimento, OSINT e deteção de phishing (anotado)',desc:'Reconhecimento, fontes abertas, metadados e análise.',role:'essential',level:'intermediate',cost:'local',type:'PDF local',module:'3'},
+      {title:'M3 UD2 (parte 2) — Vulnerabilidades Tecnológicas',desc:'Vulnerabilidades, deteção e enquadramento técnico.',role:'deepening',level:'intermediate',cost:'local',type:'PDF local',module:'3'},
+      {title:'M3 UD3 — Engenharia social',desc:'Fatores de persuasão e técnicas de manipulação.',role:'essential',level:'intermediate',cost:'local',type:'PDF local',module:'3'},
+      {title:'A Arte de Enganar — Kevin D. Mitnick',desc:'Leitura complementar sobre engenharia social e fator humano.',role:'deepening',level:'intermediate',cost:'local',type:'Livro local',module:'3'},
+      {title:'CNCS — Phishing, smishing e vishing',desc:'Boas práticas oficiais para reconhecer e responder a fraude.',role:'essential',level:'beginner',cost:'free',type:'Guia oficial',module:'3',url:'https://www.cncs.gov.pt/pt/boas-praticas-contra-o-phishing-o-smishing-e-o-vishing/'},
+      {title:'PortSwigger Web Security Academy',desc:'Formação e laboratórios de segurança de aplicações web.',role:'lab',level:'intermediate',cost:'free',type:'Laboratório',module:'3',url:'https://portswigger.net/web-security'},
+      {title:'OWASP',desc:'Projetos e referenciais abertos para segurança de aplicações.',role:'deepening',level:'intermediate',cost:'free',type:'Referencial',module:'3',url:'https://owasp.org/'},
+      {title:'VirusTotal',desc:'Análise pública de ficheiros, URLs, domínios e IP; nunca submeter informação sensível.',role:'library',level:'intermediate',cost:'free',type:'Ferramenta web',module:'3',url:'https://www.virustotal.com/'},
+      {title:'CNCS — Boas práticas para palavras-passe',desc:'Orientação oficial para criação e proteção de credenciais.',role:'essential',level:'beginner',cost:'free',type:'Guia oficial',module:'4',url:'https://www.cncs.gov.pt/pt/boas-praticas-passwords/'},
+      {title:'CNCS — Guia de autenticação multifator',desc:'Referencial para seleção e adoção de MFA.',role:'essential',level:'intermediate',cost:'free',type:'Guia oficial',module:'4',url:'https://www.cncs.gov.pt/docs/guia-mfa.pdf'},
+      {title:'KeePass — guardar palavras-passe',desc:'Guia prático para gestão local de credenciais.',role:'lab',level:'beginner',cost:'local',type:'PDF local',module:'4'},
+      {title:'KeePass — fazer e repor cópias de segurança',desc:'Procedimento de recuperação da base de credenciais.',role:'lab',level:'beginner',cost:'local',type:'PDF local',module:'4'},
+      {title:'KeePassRecSheet',desc:'Folha de apoio à recuperação e continuidade.',role:'library',level:'beginner',cost:'local',type:'PDF local',module:'4'},
+      {title:'Passwords',desc:'Criação, gestão, autenticação e prevenção de ataques a palavras-passe.',role:'essential',level:'beginner',cost:'local',type:'PDF local',module:'4'},
+      {title:'Boas Práticas nas Palavras-passe',desc:'Recomendações práticas para credenciais seguras e únicas.',role:'essential',level:'beginner',cost:'local',type:'PDF local',module:'4'},
+      {title:'Have I Been Pwned',desc:'Verificação de exposição de endereços próprios ou autorizados.',role:'library',level:'beginner',cost:'free',type:'Ferramenta web',module:'4',url:'https://haveibeenpwned.com/'},
+      {title:'Guia de ciber-higiene informática',desc:'Práticas transversais para reduzir risco no quotidiano.',role:'essential',level:'beginner',cost:'local',type:'PDF local',module:'5'},
+      {title:'Boas Práticas de Cibersegurança',desc:'Recomendações gerais de sensibilização.',role:'essential',level:'beginner',cost:'local',type:'PDF local',module:'5'},
+      {title:'Sensibilizar para a Cibersegurança',desc:'Ameaças, prevenção, deteção, resposta e cultura de segurança.',role:'deepening',level:'beginner',cost:'local',type:'PDF local',module:'5'},
+      {title:'Correio eletrónico',desc:'Anexos, engenharia social, phishing e comunicação segura.',role:'essential',level:'beginner',cost:'local',type:'PDF local',module:'5'},
+      {title:'Navegação segura',desc:'Navegadores, malware, spam e comportamentos seguros.',role:'essential',level:'beginner',cost:'local',type:'PDF local',module:'5'},
+      {title:'Boas Práticas em Teletrabalho',desc:'Proteção do posto de trabalho e das comunicações à distância.',role:'deepening',level:'beginner',cost:'local',type:'PDF local',module:'5'},
+      {title:'Boas Práticas em Viagem',desc:'Cuidados com equipamentos, redes e informação em deslocação.',role:'deepening',level:'beginner',cost:'local',type:'PDF local',module:'5'},
+      {title:'Recomendações para smartphones',desc:'Boas práticas de configuração e utilização de smartphones.',role:'library',level:'beginner',cost:'local',type:'PDF local',module:'5'},
+      {title:'Segurança de dispositivos móveis',desc:'Proteção de telemóveis e tablets.',role:'library',level:'beginner',cost:'local',type:'PDF local',module:'5'},
+      {title:'VPN',desc:'Conceitos e utilização prudente de redes privadas virtuais.',role:'deepening',level:'intermediate',cost:'local',type:'PDF local',module:'5'},
+      {title:'Internet Segura — Recursos',desc:'Biblioteca portuguesa de sensibilização e literacia digital.',role:'library',level:'beginner',cost:'free',type:'Portal oficial',module:'5',url:'https://www.internetsegura.pt/recursos/all/all'},
+      {title:'Google Safety Center',desc:'Orientações internacionais sobre segurança e privacidade online.',role:'deepening',level:'beginner',cost:'free',type:'Portal',module:'5',url:'https://safety.google/'},
+      {title:'CIS Windows 10 Enterprise Benchmark v1.8.1',desc:'Referencial técnico local; validar versão e aplicabilidade antes de usar.',role:'deepening',level:'advanced',cost:'local',type:'PDF local',module:'6'},
+      {title:'Mosaico — Segurança da Informação',desc:'Área técnica da Administração Pública para segurança da informação.',role:'essential',level:'intermediate',cost:'free',type:'Portal oficial',module:'6',url:'https://mosaico.gov.pt/areas-tecnicas/seguranca-informacao'},
+      {title:'Wireshark',desc:'Análise de protocolos e tráfego em redes próprias ou autorizadas.',role:'lab',level:'intermediate',cost:'free',type:'Ferramenta',module:'6',url:'https://www.wireshark.org/'},
+      {title:'Malwarebytes Free',desc:'Verificação complementar de malware, de acordo com a licença aplicável.',role:'library',level:'beginner',cost:'free',type:'Ferramenta',module:'6',url:'https://www.malwarebytes.com/mwb-download'},
+      {title:'NIST Computer Security Resource Center',desc:'Normas, orientações e publicações técnicas de referência.',role:'deepening',level:'advanced',cost:'free',type:'Referencial',module:'6',url:'https://csrc.nist.gov/'},
+      {title:'Preparar Laboratório — Fundamentos de Cibersegurança',desc:'Guia local para criação de ambiente isolado de prática.',role:'essential',level:'intermediate',cost:'local',type:'PDF local',module:'7'},
+      {title:'Formatar pen',desc:'Procedimento de preparação de suporte amovível para atividades controladas.',role:'library',level:'beginner',cost:'local',type:'PDF local',module:'7'},
+      {title:'Rede Guest',desc:'Guia local sobre utilização de rede de convidados.',role:'library',level:'beginner',cost:'local',type:'PDF local',module:'7'},
+      {title:'TryHackMe — Careers in Cyber',desc:'Introdução a funções e percursos profissionais em cibersegurança.',role:'lab',level:'beginner',cost:'mixed',type:'Plataforma prática',module:'7',url:'https://tryhackme.com/room/careersincyber'},
+      {title:'Cisco Networking Academy — Introduction to Cybersecurity',desc:'Curso introdutório sobre tendências, ameaças e proteção.',role:'lab',level:'beginner',cost:'free',type:'Curso online',module:'7',url:'https://www.netacad.com/courses/introduction-to-cybersecurity?courseLang=en-US'},
+      {title:'OverTheWire Wargames',desc:'Desafios progressivos para Linux e conceitos de segurança.',role:'lab',level:'beginner',cost:'free',type:'Laboratório',module:'7',url:'https://overthewire.org/wargames/'},
+      {title:'CyberDefenders',desc:'Percursos de blue team, análise forense e resposta.',role:'lab',level:'intermediate',cost:'mixed',type:'Plataforma prática',module:'7',url:'https://cyberdefenders.org/tracks/'},
+      {title:'CyLab Security Academy',desc:'Desafios CTF em criptografia, web, forense e exploração.',role:'lab',level:'beginner',cost:'free',type:'Plataforma prática',module:'7',url:'https://cylabacademy.org/learners.html'},
+      {title:'Hack The Box Academy',desc:'Formação guiada e laboratórios técnicos.',role:'lab',level:'intermediate',cost:'mixed',type:'Plataforma prática',module:'7',url:'https://academy.hackthebox.com/'},
+      {title:'CERT.PT — CNCS',desc:'Informação nacional sobre prevenção e resposta a incidentes.',role:'essential',level:'intermediate',cost:'free',type:'Serviço oficial',module:'8',url:'https://www.cncs.gov.pt/pt/certpt/'},
+      {title:'Mosaico — Serviço seguro e proteção da privacidade',desc:'Princípio para conceção de serviços públicos digitais.',role:'essential',level:'intermediate',cost:'free',type:'Referencial oficial',module:'8',url:'https://mosaico.gov.pt/principios/4'},
+      {title:'E-Atividade 3',desc:'Pesquisa avançada, metadados, phishing e VirusTotal.',role:'lab',level:'intermediate',cost:'local',type:'Trabalho local',module:'8'},
+      {title:'E-Atividade 4',desc:'Credenciais predefinidas, certificados e credibilidade de fontes.',role:'lab',level:'intermediate',cost:'local',type:'Trabalho local',module:'8'},
+      {title:'Trabalho 1 — CNCS e Cisco',desc:'Comparação entre perspetivas nacional, estratégica e tecnológica.',role:'deepening',level:'beginner',cost:'local',type:'Trabalho local',module:'8'},
+      {title:'ENISA',desc:'Agência da União Europeia para a Cibersegurança.',role:'deepening',level:'intermediate',cost:'free',type:'Referência europeia',module:'8',url:'https://www.enisa.europa.eu/'},
+      {title:'CISA Cyber Essentials',desc:'Orientações de base para cultura e gestão do risco.',role:'deepening',level:'intermediate',cost:'free',type:'Referencial',module:'8',url:'https://www.cisa.gov/resources-tools/resources/cyber-essentials'}
+    ];
+    const labels={role:{essential:'Essencial',deepening:'Aprofundamento',lab:'Laboratório',library:'Biblioteca'},level:{beginner:'Iniciação',intermediate:'Intermédio',advanced:'Avançado'},cost:{free:'Gratuito',mixed:'Gratuito e pago',local:'Material local'}};
+    let showAll=false;
+    const esc=s=>String(s).replace(/[&<>'"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]));
+    function renderResources(){
+      const q=$('#resourceSearch').value.trim().toLowerCase(), role=$('#roleFilter').value, level=$('#levelFilter').value, cost=$('#costFilter').value;
+      const filtered=resources.filter(r=>(!q||`${r.title} ${r.desc} ${r.type} ${r.module}`.toLowerCase().includes(q))&&(role==='all'||r.role===role)&&(level==='all'||r.level===level)&&(cost==='all'||r.cost===cost));
+      const shown=showAll?filtered:filtered.slice(0,12);$('#resultCount').textContent=`${filtered.length} recurso${filtered.length===1?'':'s'} encontrado${filtered.length===1?'':'s'}${!showAll&&filtered.length>12?' · a mostrar 12':''}.`;
+      $('#showAllBtn').hidden=filtered.length<=12;$('#showAllBtn').textContent=showAll?'Mostrar menos':'Mostrar todos';$('#emptyState').hidden=filtered.length!==0;
+      $('#resourceGrid').innerHTML=shown.map(r=>`<article class="resource-card"><div class="badges"><span class="badge ${r.role==='essential'?'essential':r.role==='lab'?'lab':''}">${esc(labels.role[r.role])}</span><span class="badge">${esc(labels.level[r.level])}</span><span class="badge">${esc(labels.cost[r.cost])}</span></div><h3>${esc(r.title)}</h3><p>${esc(r.desc)}</p>${r.url?`<a href="${esc(r.url)}" target="_blank" rel="noopener">Abrir ${esc(r.type)} ↗</a>`:`<span class="no-link">${esc(r.type)} · Módulo ${esc(r.module)}</span>`}</article>`).join('');
+    }
+    ['#resourceSearch','#roleFilter','#levelFilter','#costFilter'].forEach(s=>$(s).addEventListener('input',()=>{showAll=false;renderResources()}));
+    $('#showAllBtn').addEventListener('click',()=>{showAll=!showAll;renderResources()});renderResources();
+  })();
+  </script>
+</body>
+</html>
