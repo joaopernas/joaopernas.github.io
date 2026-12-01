@@ -25,6 +25,11 @@
  @media(max-width:560px){.brand span:last-child{display:none}.top-btn.print{display:none}.topic-grid,.practice-grid,.source-grid{grid-template-columns:1fr}.hero-inner{padding:2.7rem 0}.container{padding-top:1.5rem}.footer-inner{min-height:0;padding:1.25rem 0;align-items:flex-start;flex-direction:column}}
  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
  @media print{.skip-link,.topbar,.actions,.toast{display:none!important}body{background:#fff}.hero{color:#000;background:#fff;border-bottom:2px solid #142a42}.hero h1,.hero h1 span,.eyebrow{color:#142a42}.lead,.hero-card p{color:#333}.hero-inner{display:block;padding:1.5rem 0}.hero-card{margin-top:1rem;border:1px solid #aaa;background:#fff;box-shadow:none}.container{width:100%;padding:1rem 0}.topic-card,.practice-card,.source-card,.panel,.step,.question{box-shadow:none;break-inside:avoid}.topic-grid,.practice-grid,.source-grid{grid-template-columns:repeat(2,1fr)}footer{display:none}}
+
+ .legal-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}.legal-card{padding:1.1rem;border:1px solid var(--border);border-radius:16px;background:var(--surface3)}.legal-card .law-label{display:inline-block;padding:.23rem .5rem;border-radius:999px;color:var(--primary);background:var(--surface2);font-size:.72rem;font-weight:900;letter-spacing:.06em;text-transform:uppercase}.legal-card h3{margin:.7rem 0 .35rem;font-size:1.05rem}.legal-card p{margin:0;color:var(--muted);font-size:.88rem}.legal-card a{display:inline-block;margin-top:.7rem;font-size:.82rem;font-weight:850}
+ .scope-form{display:grid;gap:1rem}.field-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem}.field label{display:block;margin-bottom:.3rem;font-size:.84rem;font-weight:850}.field select{width:100%;min-height:46px;padding:.65rem .75rem;border:1px solid var(--border);border-radius:11px;color:var(--text);background:var(--surface)}.scope-result{padding:1rem;border-left:4px solid var(--gold);border-radius:12px;background:var(--surface2)}.scope-result strong{display:block}.scope-result p{margin:.3rem 0 0}.scope-result ul{margin:.55rem 0 0}.scope-result a{font-weight:850}.obligation-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:.8rem}.obligation{padding:1rem;border:1px solid var(--border);border-radius:14px;background:var(--surface3)}.obligation strong{display:block;color:var(--primary)}.obligation p{margin:.3rem 0 0;color:var(--muted);font-size:.88rem}.law-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:.8rem;counter-reset:lawstep}.law-step{position:relative;padding:3.6rem 1rem 1rem;border:1px solid var(--border);border-radius:16px;background:var(--surface)}.law-step:before{counter-increment:lawstep;content:counter(lawstep);position:absolute;left:1rem;top:1rem;width:2rem;height:2rem;display:grid;place-items:center;border-radius:50%;color:#fff;background:linear-gradient(135deg,var(--blue),var(--cyan));font-weight:900}.law-step strong{display:block}.law-step p{margin:.3rem 0 0;color:var(--muted);font-size:.86rem}.mini-links{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.8rem}.mini-links a{display:inline-flex;align-items:center;min-height:38px;padding:.45rem .7rem;border:1px solid var(--blue);border-radius:10px;text-decoration:none;font-size:.82rem;font-weight:850}.mini-links a.primary{color:#fff;background:linear-gradient(135deg,var(--blue),var(--cyan))}
+ @media(max-width:1000px){.legal-grid,.law-steps{grid-template-columns:repeat(2,1fr)}.field-grid{grid-template-columns:1fr}}
+ @media(max-width:560px){.legal-grid,.law-steps,.obligation-grid{grid-template-columns:1fr}}
  </style>
 </head>
 <body>
@@ -73,6 +78,8 @@
  <a class="topic-card" href="#dispositivos"><div><span class="topic-icon" aria-hidden="true">DV</span><h3>Utilização segura de dispositivos</h3><p>Atualizações, bloqueio, redes e suportes amovíveis.</p></div><span class="topic-link">Consultar →</span></a>
  <a class="topic-card" href="#partilha"><div><span class="topic-icon" aria-hidden="true">PS</span><h3>Partilha segura de informação</h3><p>Destinatários, permissões, classificação e prazo de acesso.</p></div><span class="topic-link">Ver checklist →</span></a>
  <a class="topic-card" href="#incidente"><div><span class="topic-icon" aria-hidden="true">IR</span><h3>Perante um incidente</h3><p>Primeiras medidas para limitar danos e preservar evidência.</p></div><span class="topic-link">Ver sequência →</span></a>
+
+ <a class="topic-card" href="#nis2"><div><span class="topic-icon" aria-hidden="true">N2</span><h3>NIS2 e Regime Jurídico</h3><p>Conheça o enquadramento nacional, as entidades abrangidas e as obrigações principais.</p></div><span class="topic-link">Explorar regime →</span></a>
  <a class="topic-card" href="#quiz"><div><span class="topic-icon" aria-hidden="true">QZ</span><h3>Quiz de Cibersegurança</h3><p>Teste cinco decisões frequentes do quotidiano digital.</p></div><span class="topic-link">Iniciar →</span></a>
  </nav>
  </section>
@@ -168,6 +175,69 @@
  <div class="callout bad" style="margin-top:1rem"><strong>Se envolver dados pessoais</strong><p>Acione também o procedimento de violação de dados e o Encarregado de Proteção de Dados. Os prazos legais podem começar quando a entidade toma conhecimento do incidente.</p></div>
  </section>
 
+
+ <section class="section" id="nis2" aria-labelledby="nis2-title">
+ <div class="section-head"><p class="section-kicker">Enquadramento legal e operacional</p><h2 id="nis2-title">NIS2 e Regime Jurídico da Cibersegurança</h2><p>A Diretiva NIS2 foi transposta para a ordem jurídica portuguesa pelo Decreto-Lei n.º 125/2025, de 4 de dezembro. O Regulamento n.º 756/2026, de 22 de junho, concretiza a plataforma eletrónica, o QNRCS, a Matriz de Risco, as medidas mínimas e várias comunicações obrigatórias.</p></div>
+ <div class="callout"><strong>Regime em aplicação</strong><p>O Regime Jurídico da Cibersegurança entrou em vigor em 3 de abril de 2026. A qualificação e as obrigações concretas de cada entidade dependem do âmbito legal, da decisão da autoridade de cibersegurança competente e, quando aplicável, do nível de conformidade ou grupo comunicado através da plataforma MyCiber.</p></div>
+
+ <div class="legal-grid" style="margin-top:1rem">
+ <article class="legal-card"><span class="law-label">União Europeia</span><h3>Diretiva (UE) 2022/2555 — NIS2</h3><p>Estabelece um nível comum elevado de cibersegurança, reforça a gestão do risco, a responsabilidade dos órgãos de gestão e a notificação de incidentes.</p><a href="https://eur-lex.europa.eu/eli/dir/2022/2555/oj?locale=pt" target="_blank" rel="noopener">Consultar no EUR-Lex ↗</a></article>
+ <article class="legal-card"><span class="law-label">Portugal</span><h3>Decreto-Lei n.º 125/2025</h3><p>Aprova o novo Regime Jurídico da Cibersegurança, define o âmbito, as categorias de entidades, as obrigações, a supervisão e o regime sancionatório.</p><a href="https://diariodarepublica.pt/dr/detalhe/decreto-lei/125-2025-962603401" target="_blank" rel="noopener">Consultar no Diário da República ↗</a></article>
+ <article class="legal-card"><span class="law-label">Execução</span><h3>Regulamento n.º 756/2026</h3><p>Regulamenta o registo e a qualificação, as comunicações, o QNRCS, a Matriz de Risco, os níveis de conformidade e as medidas mínimas.</p><a href="https://diariodarepublica.pt/dr/detalhe/regulamento/756-2026-1134399056" target="_blank" rel="noopener">Consultar no Diário da República ↗</a></article>
+ </div>
+
+ <div class="section-head" style="margin-top:2rem"><p class="section-kicker">Âmbito subjetivo</p><h2>Três categorias de entidades</h2><p>A classificação não deve ser inferida apenas pelo nome ou pela dimensão da organização. A atividade, o setor, a criticidade, o âmbito territorial e a qualificação formal são determinantes.</p></div>
+ <div class="legal-grid">
+ <article class="panel"><h3>Entidades essenciais</h3><p>Incluem, entre outras, entidades de setores críticos que ultrapassam os limiares das médias empresas, certos prestadores abrangidos independentemente da dimensão, entidades críticas e entidades públicas com funções tecnológicas ou elevado grau de integração digital que sejam qualificadas nessa categoria.</p></article>
+ <article class="panel"><h3>Entidades importantes</h3><p>Abrangem entidades dos setores previstos nos anexos I e II que não sejam qualificadas como essenciais, incluindo situações determinadas pela exposição ao risco, dimensão, probabilidade e gravidade de incidentes e impacto socioeconómico.</p></article>
+ <article class="panel"><h3>Entidades públicas relevantes</h3><p>São entidades públicas abrangidas que não sejam qualificadas como essenciais ou importantes. O Regulamento prevê medidas próprias para os Grupos A e B, definidos em função da natureza e dimensão da entidade.</p></article>
+ </div>
+
+ <div class="two-col" style="margin-top:1rem">
+ <article class="panel"><h3>A minha entidade está abrangida?</h3><p>Use este componente apenas para identificar indícios que devem ser validados. Não produz uma decisão jurídica nem substitui a autoidentificação, o simulador oficial, o registo ou o ato de qualificação.</p>
+ <form class="scope-form" id="scopeForm">
+ <div class="field-grid">
+ <div class="field"><label for="entityNature">Natureza da entidade</label><select id="entityNature" name="entityNature"><option value="">Selecione…</option><option value="public">Administração Pública ou outra entidade pública</option><option value="private">Entidade privada ou do setor social</option><option value="unknown">Não sei determinar</option></select></div>
+ <div class="field"><label for="entitySector">Atividade principal</label><select id="entitySector" name="entitySector"><option value="">Selecione…</option><option value="annex">Setor ou tipo previsto nos anexos I ou II</option><option value="digital">Comunicações, DNS, confiança, nuvem, centro de dados ou serviço digital abrangido</option><option value="other">Outro setor</option><option value="unknown">Não sei determinar</option></select></div>
+ <div class="field"><label for="entitySize">Dimensão aproximada</label><select id="entitySize" name="entitySize"><option value="">Selecione…</option><option value="large">250 ou mais pessoas</option><option value="medium">50 a 249 pessoas</option><option value="public75">Entidade pública com 75 a 249 trabalhadores</option><option value="small">Abaixo destes limiares</option><option value="unknown">Não sei determinar</option></select></div>
+ </div>
+ <label class="check-row"><input id="criticalRole" type="checkbox"><span>A entidade é crítica, presta um serviço único ou uma perturbação pode afetar significativamente a segurança, a saúde pública ou serviços essenciais.</span></label>
+ <div class="actions"><button class="btn primary" type="submit">Identificar indícios</button><button class="btn" id="resetScope" type="button">Limpar</button></div>
+ <div class="scope-result" id="scopeResult" role="status" aria-live="polite"><strong>Avaliação ainda não iniciada</strong><p>Preencha os campos e consulte sempre a validação oficial.</p></div>
+ </form></article>
+ <aside class="panel"><h3>Validação obrigatória</h3><ol><li>Confirme a natureza da entidade e o âmbito territorial.</li><li>Compare a atividade com os anexos I e II do Regime.</li><li>Verifique critérios de dimensão e situações aplicáveis independentemente da dimensão.</li><li>Use o simulador oficial do CNCS como apoio não vinculativo.</li><li>Quando exista obrigação, efetue a autoidentificação e o registo na MyCiber.</li><li>Aguarde o ato de qualificação da autoridade competente.</li></ol><div class="mini-links"><a class="primary" href="https://www.cncs.gov.pt/pt/myciber/" target="_blank" rel="noopener">MyCiber e simulador ↗</a><a href="https://www.cncs.gov.pt/pt/perguntas-frequentes/" target="_blank" rel="noopener">Perguntas frequentes ↗</a></div><div class="callout warn" style="margin-top:1rem"><strong>Sem exclusão automática</strong><p>Uma entidade pequena ou de outro setor pode continuar abrangida por critérios especiais, criticidade, interdependência ou qualificação da autoridade.</p></div></aside>
+ </div>
+
+ <div class="section-head" style="margin-top:2rem"><p class="section-kicker">Governança e risco</p><h2>Obrigações que exigem preparação</h2><p>A conformidade não se resume a tecnologia: exige decisões da gestão, responsabilidades claras, processos documentados, evidências e melhoria contínua.</p></div>
+ <div class="obligation-grid">
+ <article class="obligation"><strong>Gestão do risco</strong><p>Adotar medidas técnicas, operacionais e organizacionais adequadas e proporcionadas, identificar ativos, ameaças, vulnerabilidades, impacto e risco residual.</p></article>
+ <article class="obligation"><strong>Órgãos de gestão</strong><p>Aprovar e acompanhar as medidas, assegurar formação adequada e integrar a cibersegurança na governação e na continuidade do serviço.</p></article>
+ <article class="obligation"><strong>Cadeia de abastecimento</strong><p>Avaliar riscos de fornecedores e prestadores diretos, requisitos contratuais, dependências, acessos, atualizações, vulnerabilidades e capacidade de resposta.</p></article>
+ <article class="obligation"><strong>Prevenção, resposta e recuperação</strong><p>Preparar gestão de incidentes, continuidade, cópias de segurança, recuperação, gestão de crises, controlo de acessos, criptografia, MFA e divulgação de vulnerabilidades.</p></article>
+ <article class="obligation"><strong>Responsável de cibersegurança</strong><p>As entidades essenciais e importantes comunicam a pessoa designada à autoridade competente através da MyCiber, nos termos e prazos aplicáveis.</p></article>
+ <article class="obligation"><strong>Ponto de contacto permanente</strong><p>Assegura disponibilidade contínua para comunicações operacionais com a autoridade. Pode corresponder a uma equipa interna ou entidade terceira, com contactos principais e alternativos.</p></article>
+ <article class="obligation"><strong>MyCiber</strong><p>Centraliza a autoidentificação, qualificação, comunicações obrigatórias, designações, relatórios e notificações de incidentes, mantendo os dados atualizados.</p></article>
+ <article class="obligation"><strong>Evidência e melhoria</strong><p>Registar decisões, testes, ações corretivas, formação, controlos, exceções e risco residual para demonstrar aplicação efetiva das medidas.</p></article>
+ </div>
+
+ <div class="two-col" style="margin-top:1rem">
+ <article class="panel"><h3>QNRCS</h3><p>O Quadro Nacional de Referência para a Cibersegurança organiza objetivos, categorias e controlos. É o referencial nacional para identificar normas, padrões e boas práticas e pode complementar mecanismos já implementados.</p><div class="mini-links"><a href="https://www.cncs.gov.pt/pt/regulamento-do-regime-juridico/quadro-nacional-de-referencia/" target="_blank" rel="noopener">Consultar o QNRCS ↗</a></div></article>
+ <article class="panel"><h3>Matriz de Risco e medidas mínimas</h3><p>Para entidades essenciais e importantes, a Matriz determina um nível <strong>Básico</strong>, <strong>Substancial</strong> ou <strong>Elevado</strong>. As entidades públicas relevantes aplicam as medidas do respetivo Grupo A ou B. A qualificação oficial informa a entidade sobre o nível ou grupo aplicável.</p><div class="mini-links"><a href="https://www.cncs.gov.pt/pt/regulamento-do-regime-juridico/matriz-de-risco/" target="_blank" rel="noopener">Matriz de Risco ↗</a><a href="https://www.cncs.gov.pt/pt/regulamento-do-regime-juridico/medidas-minimas-de-ciberseguranca/" target="_blank" rel="noopener">Medidas mínimas ↗</a></div></article>
+ </div>
+
+ <div class="section-head" style="margin-top:2rem"><p class="section-kicker">Incidentes significativos</p><h2>Sequência legal de notificação</h2><p>A comunicação interna deve ser imediata. A entidade abrangida avalia o impacto significativo e utiliza a MyCiber para as notificações legais, sem prejudicar a mitigação ou a resolução do incidente.</p></div>
+ <div class="law-steps">
+ <article class="law-step"><strong>Até 24 horas</strong><p>Notificação inicial após concluir que existe, ou pode vir a existir, um incidente significativo, sem demora injustificada.</p></article>
+ <article class="law-step"><strong>Até 72 horas</strong><p>Quando necessário, atualização da notificação inicial com avaliação inicial da gravidade, impacto e indicadores disponíveis.</p></article>
+ <article class="law-step"><strong>Fim do impacto</strong><p>Notificação sem demora injustificada e até 24 horas após terminar o impacto significativo.</p></article>
+ <article class="law-step"><strong>30 dias úteis</strong><p>Relatório final contado da notificação do fim do impacto. Se o incidente continuar, pode ser exigido relatório intercalar semanal.</p></article>
+ </div>
+ <div class="callout warn" style="margin-top:1rem"><strong>Notificações paralelas</strong><p>Um incidente pode também exigir comunicação a autoridades setoriais, ao Ministério Público ou à Comissão Nacional de Proteção de Dados. A equipa responsável deve avaliar cada regime aplicável e conservar evidência dos prazos e decisões.</p></div>
+
+ <div class="panel" style="margin-top:1rem"><h3>Capacitação: Roteiro NIS2</h3><p>O Roteiro NIS2 do CNCS, integrado na C-Academy, destina-se aos órgãos de gestão, direção e administração e aos responsáveis de cibersegurança das entidades abrangidas. Aborda obrigações, responsabilidades, cadeia de abastecimento e boas práticas de implementação.</p><div class="mini-links"><a class="primary" href="https://www.cncs.gov.pt/pt/roteiro-nis-2/" target="_blank" rel="noopener">Consultar o Roteiro NIS2 ↗</a></div></div>
+ <p class="disclaimer"><strong>Nota jurídica:</strong> esta área é informativa e pedagógica. Não determina a abrangência, categoria, nível de conformidade, grupo ou obrigações concretas de uma entidade. Consulte o texto consolidado dos diplomas, as orientações do CNCS e a autoridade de cibersegurança competente.</p>
+ </section>
+
  <section class="section" id="quiz" aria-labelledby="quiz-title">
  <div class="section-head"><p class="section-kicker">Verificação de conhecimentos</p><h2 id="quiz-title">Quiz de Cibersegurança</h2><p>Selecione uma resposta por pergunta. O resultado é calculado localmente e não é guardado nem enviado.</p></div>
  <form class="panel quiz" id="cyberQuiz">
@@ -184,6 +254,15 @@
  <section class="section" aria-labelledby="fontes-title">
  <div class="section-head"><p class="section-kicker">Fontes oficiais</p><h2 id="fontes-title">Aprofundar e confirmar</h2><p>As orientações internas e o plano de resposta da entidade prevalecem no contexto de trabalho.</p></div>
  <div class="source-grid">
+
+ <a class="source-card" href="https://eur-lex.europa.eu/eli/dir/2022/2555/oj?locale=pt" target="_blank" rel="noopener"><div><strong>Diretiva (UE) 2022/2555</strong><span>Texto oficial da Diretiva NIS2 no EUR-Lex.</span></div><b>Abrir no EUR-Lex ↗</b></a>
+ <a class="source-card" href="https://diariodarepublica.pt/dr/detalhe/decreto-lei/125-2025-962603401" target="_blank" rel="noopener"><div><strong>Decreto-Lei n.º 125/2025</strong><span>Novo Regime Jurídico da Cibersegurança.</span></div><b>Abrir no Diário da República ↗</b></a>
+ <a class="source-card" href="https://diariodarepublica.pt/dr/detalhe/regulamento/756-2026-1134399056" target="_blank" rel="noopener"><div><strong>Regulamento n.º 756/2026</strong><span>Regulamento de execução do Regime Jurídico.</span></div><b>Abrir no Diário da República ↗</b></a>
+ <a class="source-card" href="https://www.cncs.gov.pt/pt/regime-juridico/" target="_blank" rel="noopener"><div><strong>Regime Jurídico — CNCS</strong><span>Enquadramento, obrigações e recursos oficiais.</span></div><b>Abrir no CNCS ↗</b></a>
+ <a class="source-card" href="https://www.cncs.gov.pt/pt/myciber/" target="_blank" rel="noopener"><div><strong>MyCiber</strong><span>Registo, qualificação, simulador e comunicações.</span></div><b>Abrir no CNCS ↗</b></a>
+ <a class="source-card" href="https://www.cncs.gov.pt/pt/perguntas-frequentes/" target="_blank" rel="noopener"><div><strong>Perguntas frequentes do RJC</strong><span>Âmbito, categorias e aplicação do novo regime.</span></div><b>Abrir no CNCS ↗</b></a>
+ <a class="source-card" href="https://www.cncs.gov.pt/pt/regulamento-do-regime-juridico/" target="_blank" rel="noopener"><div><strong>QNRCS, Matriz e medidas</strong><span>Página oficial do regulamento e dos anexos técnicos.</span></div><b>Abrir no CNCS ↗</b></a>
+ <a class="source-card" href="https://www.cncs.gov.pt/pt/roteiro-nis-2/" target="_blank" rel="noopener"><div><strong>Roteiro NIS2</strong><span>Capacitação nacional promovida pelo CNCS.</span></div><b>Abrir no CNCS ↗</b></a>
  <a class="source-card" href="https://www.cncs.gov.pt/pt/boas-praticas-contra-o-phishing-o-smishing-e-o-vishing/" target="_blank" rel="noopener"><div><strong>Phishing, smishing e vishing</strong><span>Boas práticas do Centro Nacional de Cibersegurança.</span></div><b>Abrir no CNCS ↗</b></a>
  <a class="source-card" href="https://www.cncs.gov.pt/pt/boas-praticas-passwords/" target="_blank" rel="noopener"><div><strong>Palavras-passe</strong><span>Recomendações para criar e proteger credenciais.</span></div><b>Abrir no CNCS ↗</b></a>
  <a class="source-card" href="https://www.cncs.gov.pt/docs/guia-mfa.pdf" target="_blank" rel="noopener"><div><strong>Guia de autenticação multifator</strong><span>Referencial do CNCS para seleção e adoção de MFA.</span></div><b>Abrir o guia ↗</b></a>
@@ -207,12 +286,47 @@
  $('#printBtn').addEventListener('click',()=>print());
 
  const flags=$$('#phishingChecklist input'), risk=$('#riskSummary');
- function updateRisk(){const n=flags.filter(x=>x.checked).length,p=Math.round(n/flags.length*100);risk.className='risk-summary'+(n>=4?' high':n>=2?' medium':'');const title=n===0?'Nenhum sinal assinalado':n===1?'1 sinal de risco':`${n} sinais de risco`;const msg=n===0?'Continue a verificar o contexto antes de agir.':n===1?'Pare e confirme o pedido por outro canal antes de agir.':n<4?'Risco relevante: não interaja e valide o pedido por um canal independente.':'Risco elevado: não clique, não responda e comunique pelos canais institucionais.';risk.innerHTML=`<strong>${title}</strong><div class="risk-meter" aria-hidden="true"><span style="width:${p}%"></span></div><span>${msg}</span>`}
+ function updateRisk(){
+   const n=flags.filter(x=>x.checked).length;
+   const p=Math.round(n/flags.length*100);
+   risk.className='risk-summary'+(n>=4?' high':n>=2?' medium':'');
+   const title=n===0?'Nenhum sinal assinalado':n===1?'1 sinal de risco':`${n} sinais de risco`;
+   const msg=n===0?'Continue a verificar o contexto antes de agir.':n===1?'Pare e confirme o pedido por outro canal antes de agir.':n<4?'Risco relevante: não interaja e valide o pedido por um canal independente.':'Risco elevado: não clique, não responda e comunique pelos canais institucionais.';
+   risk.innerHTML=`<strong>${title}</strong><div class="risk-meter" aria-hidden="true"><span style="width:${p}%"></span></div><span>${msg}</span>`;
+ }
  flags.forEach(x=>x.addEventListener('change',updateRisk));
  $('#resetRisk').addEventListener('click',()=>{flags.forEach(x=>x.checked=false);updateRisk();toast('Seleção limpa.')});
 
+ const scopeForm=$('#scopeForm'), scopeResult=$('#scopeResult');
+ function resetScopeResult(){scopeResult.innerHTML='<strong>Avaliação ainda não iniciada</strong><p>Preencha os campos e consulte sempre a validação oficial.</p>'}
+ scopeForm.addEventListener('submit',e=>{
+   e.preventDefault();
+   const nature=$('#entityNature').value, sector=$('#entitySector').value, size=$('#entitySize').value, critical=$('#criticalRole').checked;
+   if(!nature||!sector||!size){scopeResult.innerHTML='<strong>Faltam dados</strong><p>Selecione a natureza, a atividade e a dimensão antes de identificar os indícios.</p>';return}
+   const findings=[];
+   if(nature==='public') findings.push('A Administração Pública e várias entidades públicas estão expressamente contempladas no âmbito do Regime.');
+   if(sector==='annex') findings.push('A atividade indicada pode corresponder a um setor ou tipo de entidade dos anexos I ou II.');
+   if(sector==='digital') findings.push('Determinados serviços digitais, de comunicações, confiança, DNS, nuvem e centros de dados têm critérios próprios, alguns independentes da dimensão.');
+   if(size==='large'||size==='medium') findings.push('A dimensão indicada é relevante para os limiares aplicáveis a entidades privadas dos setores abrangidos.');
+   if(size==='public75') findings.push('Nas entidades públicas, o número de trabalhadores pode ser relevante para a qualificação como entidade pública relevante dos Grupos A ou B.');
+   if(critical) findings.push('A criticidade, o caráter único do serviço e o possível impacto sistémico podem determinar abrangência independentemente da dimensão.');
+   if(nature==='unknown'||sector==='unknown'||size==='unknown') findings.push('Existem elementos por determinar que impedem uma apreciação informada do âmbito.');
+   if(!findings.length) findings.push('As respostas não revelam um indício evidente, mas não permitem excluir a aplicação do Regime ou uma qualificação pela autoridade competente.');
+   scopeResult.innerHTML=`<strong>Resultado indicativo: validação oficial necessária</strong><p>Foram identificados os seguintes pontos para confirmação:</p><ul>${findings.map(x=>`<li>${x}</li>`).join('')}</ul><p><a href="https://www.cncs.gov.pt/pt/myciber/" target="_blank" rel="noopener">Prosseguir para a informação oficial da MyCiber e para o simulador do CNCS ↗</a></p>`;
+ });
+ $('#resetScope').addEventListener('click',()=>{scopeForm.reset();resetScopeResult();toast('Avaliação limpa.')});
+
  const quiz=$('#cyberQuiz'), quizResult=$('#quizResult');
- quiz.addEventListener('submit',e=>{e.preventDefault();const data=new FormData(quiz);const answered=['q1','q2','q3','q4','q5'].filter(q=>data.has(q)).length;if(answered<5){quizResult.innerHTML=`<strong>Faltam ${5-answered} resposta${5-answered===1?'':'s'}</strong><span>Responda a todas as perguntas antes de ver o resultado.</span>`;return}const score=['q1','q2','q3','q4','q5'].reduce((s,q)=>s+Number(data.get(q)),0);const msg=score===5?'Domínio muito bom. Mantenha a verificação e a comunicação rápida.':score>=3?'Bom ponto de partida. Reveja as respostas e os procedimentos da entidade.':'Reveja os temas desta página antes de repetir o quiz.';quizResult.innerHTML=`<strong>${score} em 5 respostas corretas</strong><span>${msg}</span>`});
+ quiz.addEventListener('submit',e=>{
+   e.preventDefault();
+   const data=new FormData(quiz);
+   const questions=['q1','q2','q3','q4','q5'];
+   const answered=questions.filter(q=>data.has(q)).length;
+   if(answered<questions.length){const missing=questions.length-answered;quizResult.innerHTML=`<strong>Faltam ${missing} resposta${missing===1?'':'s'}</strong><span>Responda a todas as perguntas antes de ver o resultado.</span>`;return}
+   const score=questions.reduce((sum,q)=>sum+Number(data.get(q)),0);
+   const msg=score===5?'Domínio muito bom. Mantenha a verificação e a comunicação rápida.':score>=3?'Bom ponto de partida. Reveja as respostas e os procedimentos da entidade.':'Reveja os temas desta página antes de repetir o quiz.';
+   quizResult.innerHTML=`<strong>${score} em 5 respostas corretas</strong><span>${msg}</span>`;
+ });
  $('#resetQuiz').addEventListener('click',()=>{quiz.reset();quizResult.innerHTML='<strong>Ainda sem resultado</strong><span>Responda às cinco perguntas e selecione «Ver resultado».</span>';toast('Quiz reiniciado.')});
  updateRisk();
  })();
