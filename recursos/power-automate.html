@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Guia prático e pormenorizado de Power Automate: fluxos, conectores, variáveis, expressões, listas, aprovações e integração com agentes no Copilot Studio.">
+  <meta name="theme-color" content="#142a42">
+  <title>Power Automate | Recursos Didáticos</title>
+  <style>
+    :root{
+      --navy:#142a42;--primary:#1f3b5b;--blue:#2e78b7;--pa:#742774;--pa2:#a33aa3;
+      --cyan:#18aeb5;--gold:#e7ad39;--bg:#f3f7fb;--surface:#fff;--surface2:#edf2f8;
+      --surface3:#f8fafc;--text:#182433;--muted:#5d6b7a;--border:#d7e1eb;--ok:#18754d;
+      --warn:#8a5a00;--bad:#a43b3b;--info:#1b5f91;--shadow:0 16px 42px rgba(20,42,66,.11);
+      --radius:20px;--max:1180px
+    }
+    [data-theme="dark"]{
+      --bg:#0d1722;--surface:#142230;--surface2:#1b2d3d;--surface3:#101d29;--text:#edf5fb;
+      --muted:#adc0cf;--border:#30475a;--primary:#9bcaf0;--blue:#68b9ee;--pa:#e49be4;--pa2:#d26fd2;
+      --ok:#63d2a0;--warn:#f4c46f;--bad:#ff9a9a;--info:#8ec9ef;--shadow:0 16px 42px rgba(0,0,0,.3)
+    }
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;display:flex;flex-direction:column;color:var(--text);background:var(--bg);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.62}button,input,select{font:inherit}button{cursor:pointer}a{color:var(--blue)}[hidden]{display:none!important}:focus-visible{outline:3px solid var(--gold);outline-offset:3px}.skip-link{position:fixed;left:1rem;top:1rem;z-index:999;padding:.7rem 1rem;border-radius:10px;color:#fff;background:#000;transform:translateY(-180%)}.skip-link:focus{transform:none}.sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+    .topbar{position:sticky;top:0;z-index:100;color:#fff;background:rgba(20,42,66,.97);border-bottom:1px solid rgba(255,255,255,.13);backdrop-filter:blur(12px)}.topbar-inner{width:min(calc(100% - 2rem),var(--max));min-height:66px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:1rem}.brand{display:flex;align-items:center;gap:.75rem;color:#fff;text-decoration:none;font-weight:850}.brand-mark{width:42px;height:42px;display:grid;place-items:center;border-radius:13px;color:#fff;background:linear-gradient(135deg,var(--pa2),var(--pa));box-shadow:0 6px 18px rgba(0,0,0,.22);letter-spacing:-.05em}.top-actions{display:flex;align-items:center;gap:.55rem}.back-link,.top-btn{min-height:40px;display:inline-flex;align-items:center;justify-content:center;padding:.54rem .8rem;border:1px solid rgba(255,255,255,.27);border-radius:11px;color:#fff;background:rgba(255,255,255,.08);text-decoration:none;font-weight:750}.back-link{color:#142a42;border-color:#ffd77e;background:linear-gradient(135deg,#ffd77e,var(--gold))}.back-link:hover{transform:translateX(-2px)}.top-btn:hover{background:rgba(255,255,255,.16)}
+    .hero{position:relative;overflow:hidden;color:#fff;background:linear-gradient(132deg,#102438,#1f3b5b 48%,#5d245f)}.hero:before,.hero:after{content:"";position:absolute;border-radius:50%;pointer-events:none}.hero:before{width:500px;height:500px;right:-150px;top:-270px;background:radial-gradient(circle,rgba(218,101,218,.38),transparent 67%)}.hero:after{width:330px;height:330px;left:-190px;bottom:-210px;background:radial-gradient(circle,rgba(24,174,181,.3),transparent 67%)}.hero-inner{position:relative;z-index:1;width:min(calc(100% - 2rem),var(--max));margin:auto;padding:clamp(3rem,7vw,5.5rem) 0;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(290px,.65fr);gap:2.5rem;align-items:center}.eyebrow{margin:0 0 .75rem;color:#f2c8f2;font-size:.78rem;font-weight:850;letter-spacing:.15em;text-transform:uppercase}.hero h1{margin:0;font-size:clamp(2.7rem,7vw,5.25rem);line-height:.98;letter-spacing:-.045em}.hero h1 span{display:block;color:#efb0ef}.lead{max-width:760px;margin:1.25rem 0 0;color:#e5edf4;font-size:clamp(1rem,2vw,1.17rem)}.hero-card{padding:1.35rem;border:1px solid rgba(255,255,255,.23);border-radius:22px;background:rgba(255,255,255,.09);box-shadow:0 22px 55px rgba(0,0,0,.2);backdrop-filter:blur(10px)}.hero-card strong{display:block;font-size:1.12rem}.hero-card p{margin:.45rem 0 0;color:#e4edf4}.hero-badges{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:1rem}.hero-badges span{padding:.3rem .57rem;border-radius:999px;background:rgba(255,255,255,.11);font-size:.76rem;font-weight:750}.progress-wrap{margin-top:1rem}.progress-line{height:9px;overflow:hidden;border-radius:999px;background:rgba(255,255,255,.2)}.progress-line span{display:block;width:0;height:100%;background:linear-gradient(90deg,#ffd77e,var(--gold));transition:.25s}.progress-text{display:flex;justify-content:space-between;gap:1rem;margin-top:.42rem;color:#e5edf4;font-size:.76rem}
+    .container{width:min(calc(100% - 2rem),var(--max));margin:0 auto;padding:2.4rem 0 4.5rem;flex:1}.section{padding-top:1.2rem;scroll-margin-top:78px}.section+.section{margin-top:2.8rem}.section-head{margin-bottom:1.3rem}.section-kicker{margin:0 0 .35rem;color:var(--pa);font-size:.77rem;font-weight:850;letter-spacing:.13em;text-transform:uppercase}.section-head h2{margin:0;font-size:clamp(1.7rem,4vw,2.65rem);line-height:1.12}.section-head p{max-width:860px;margin:.65rem 0 0;color:var(--muted)}
+    .topic-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}.topic-card,.card,.panel,.exercise,.source-card{border:1px solid var(--border);border-radius:var(--radius);background:var(--surface);box-shadow:0 10px 28px rgba(20,42,66,.07)}.topic-card{min-height:210px;display:flex;flex-direction:column;justify-content:space-between;padding:1.15rem;color:var(--text);text-decoration:none;transition:.18s}.topic-card:hover{transform:translateY(-4px);border-color:var(--pa2);box-shadow:var(--shadow)}.topic-icon{width:48px;height:48px;display:grid;place-items:center;border-radius:14px;color:var(--pa);background:var(--surface2);font-size:.8rem;font-weight:900;letter-spacing:.04em}.topic-card h3{margin:.8rem 0 .35rem;font-size:1.05rem;line-height:1.25}.topic-card p{margin:0;color:var(--muted);font-size:.87rem}.topic-link{margin-top:1rem;color:var(--pa);font-size:.8rem;font-weight:850}
+    .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:1rem;align-items:start}.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}.panel,.card{padding:1.25rem}.panel h3,.card h3{margin:.1rem 0 .55rem;line-height:1.28}.panel p,.card p{color:var(--muted)}.card p:last-child,.panel p:last-child{margin-bottom:0}.card-icon{width:44px;height:44px;display:grid;place-items:center;border-radius:13px;color:#fff;background:linear-gradient(135deg,var(--pa2),var(--pa));font-size:.78rem;font-weight:900}.tag{display:inline-flex;align-items:center;padding:.24rem .52rem;border-radius:999px;color:var(--pa);background:var(--surface2);font-size:.72rem;font-weight:800}.callout{padding:1rem;border-left:4px solid var(--cyan);border-radius:12px;background:var(--surface2)}.callout strong{color:var(--text)}.callout p{margin:.3rem 0 0}.callout.warn{border-color:var(--gold)}.callout.bad{border-color:var(--bad)}.callout.ok{border-color:var(--ok)}.callout.info{border-color:var(--blue)}
+    .flow-map{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:.45rem;align-items:stretch}.flow-node{position:relative;min-height:104px;display:flex;flex-direction:column;justify-content:center;padding:.75rem;border:1px solid var(--border);border-radius:15px;background:var(--surface);text-align:center}.flow-node:not(:last-child):after{content:"→";position:absolute;right:-.58rem;top:50%;z-index:2;transform:translateY(-50%);width:1rem;color:var(--pa);font-weight:900}.flow-node b{color:var(--primary);font-size:.85rem}.flow-node span{margin-top:.2rem;color:var(--muted);font-size:.73rem}.flow-node.trigger{border-color:var(--pa2);box-shadow:inset 0 4px 0 var(--pa2)}.flow-node.decision{border-color:var(--gold);box-shadow:inset 0 4px 0 var(--gold)}.flow-node.result{border-color:var(--ok);box-shadow:inset 0 4px 0 var(--ok)}
+    .steps{counter-reset:step;display:grid;gap:.8rem}.step{position:relative;padding:1rem 1rem 1rem 4.25rem;border:1px solid var(--border);border-radius:16px;background:var(--surface)}.step:before{counter-increment:step;content:counter(step);position:absolute;left:1rem;top:1rem;width:2.25rem;height:2.25rem;display:grid;place-items:center;border-radius:50%;color:#fff;background:linear-gradient(135deg,var(--pa2),var(--pa));font-weight:900}.step h3{margin:0;font-size:1rem}.step p{margin:.25rem 0 0;color:var(--muted);font-size:.89rem}.step ul{margin:.55rem 0 0}.step.critical{border-left:5px solid var(--gold)}.step code,.inline-code{padding:.12rem .32rem;border:1px solid var(--border);border-radius:6px;color:var(--pa);background:var(--surface2);font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.88em}
+    .table-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:16px;background:var(--surface)}table{width:100%;border-collapse:collapse;min-width:680px}th,td{padding:.78rem .85rem;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}th{color:var(--primary);background:var(--surface2);font-size:.8rem;letter-spacing:.02em}td{font-size:.88rem}tr:last-child td{border-bottom:0}.yes{color:var(--ok);font-weight:800}.no{color:var(--bad);font-weight:800}
+    .code-card{position:relative;overflow:hidden;border:1px solid var(--border);border-radius:15px;background:#101923;color:#eaf3fb}.code-head{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.62rem .8rem;border-bottom:1px solid #334758;background:#182634}.code-head span{font-size:.78rem;font-weight:800}.copy-btn{padding:.32rem .55rem;border:1px solid #50677a;border-radius:8px;color:#fff;background:#263a4b;font-size:.72rem;font-weight:800}.copy-btn:hover{background:#385067}.code-card pre{overflow:auto;margin:0;padding:1rem;white-space:pre-wrap;word-break:break-word}.code-card code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.86rem}.code-note{padding:.65rem .8rem;color:#bed0df;background:#15212c;font-size:.75rem}
+    .exercise{overflow:hidden}.exercise-head{display:grid;grid-template-columns:auto 1fr auto;gap:.85rem;align-items:center;padding:1rem 1.1rem;color:#fff;background:linear-gradient(125deg,#552056,var(--pa))}.exercise-no{width:42px;height:42px;display:grid;place-items:center;border-radius:13px;color:#3d183d;background:#f0c7f0;font-weight:950}.exercise-head h3{margin:0;font-size:1.05rem}.exercise-head p{margin:.12rem 0 0;color:#f1ddf1;font-size:.8rem}.level{padding:.25rem .52rem;border:1px solid rgba(255,255,255,.3);border-radius:999px;font-size:.7rem;font-weight:800}.exercise-body{padding:1.15rem}.exercise-body h4{margin:1rem 0 .35rem}.exercise-body h4:first-child{margin-top:0}.deliverable{padding:.85rem;border:1px dashed var(--pa2);border-radius:12px;background:var(--surface3)}.checklist{display:grid;gap:.62rem}.check-row{display:grid;grid-template-columns:auto 1fr;gap:.68rem;align-items:start;padding:.72rem;border:1px solid var(--border);border-radius:12px;background:var(--surface3)}.check-row input{width:1.15rem;height:1.15rem;margin-top:.18rem;accent-color:var(--pa)}.check-row span{font-size:.88rem}.hint{margin-top:.8rem}.hint summary{cursor:pointer;color:var(--pa);font-weight:800}.hint div{margin-top:.55rem;padding:.8rem;border-radius:12px;background:var(--surface2);color:var(--muted);font-size:.87rem}
+    .formula-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:.8rem}.formula{padding:.85rem;border:1px solid var(--border);border-radius:13px;background:var(--surface3)}.formula b{display:block;margin-bottom:.45rem;color:var(--primary);font-size:.86rem}.formula code{display:block;overflow:auto;padding:.6rem;border-radius:9px;color:#f3d5f3;background:#25192a;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.79rem}.formula span{display:block;margin-top:.45rem;color:var(--muted);font-size:.78rem}
+    .tabs{border:1px solid var(--border);border-radius:var(--radius);background:var(--surface);box-shadow:var(--shadow)}.tab-list{display:flex;flex-wrap:wrap;gap:.4rem;padding:.75rem;border-bottom:1px solid var(--border)}.tab-btn{padding:.55rem .75rem;border:1px solid var(--border);border-radius:10px;color:var(--text);background:var(--surface2);font-weight:800;font-size:.82rem}.tab-btn[aria-selected="true"]{color:#fff;border-color:var(--pa);background:var(--pa)}.tab-panel{padding:1.15rem}.tab-panel h3{margin-top:0}
+    .quiz{display:grid;gap:1rem}.question{padding:1rem;border:1px solid var(--border);border-radius:16px;background:var(--surface3)}.question fieldset{padding:0;border:0}.question legend{margin-bottom:.65rem;font-weight:850}.answers{display:grid;gap:.44rem}.answer{display:grid;grid-template-columns:auto 1fr;gap:.55rem;align-items:start;padding:.55rem .65rem;border-radius:10px}.answer:hover{background:var(--surface2)}.answer input{margin-top:.26rem;accent-color:var(--pa)}.quiz-result{padding:1rem;border-left:4px solid var(--pa2);border-radius:12px;background:var(--surface2)}.quiz-result strong{display:block}.actions{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:1rem}.btn{min-height:42px;padding:.58rem .85rem;border:1px solid var(--border);border-radius:11px;color:var(--text);background:var(--surface2);font-weight:800}.btn:hover{transform:translateY(-1px)}.btn.primary{color:#fff;border-color:var(--pa);background:linear-gradient(135deg,var(--pa2),var(--pa))}
+    .source-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}.source-card{display:flex;flex-direction:column;justify-content:space-between;gap:.8rem;padding:1rem;text-decoration:none;color:var(--text)}.source-card:hover{border-color:var(--pa2);transform:translateY(-2px)}.source-card strong{color:var(--primary)}.source-card span{color:var(--muted);font-size:.82rem}.source-card b{color:var(--pa);font-size:.8rem}.glossary{display:grid;grid-template-columns:repeat(2,1fr);gap:.7rem}.term{padding:.8rem;border:1px solid var(--border);border-radius:12px;background:var(--surface3)}.term dt{color:var(--primary);font-weight:850}.term dd{margin:.25rem 0 0;color:var(--muted);font-size:.84rem}.disclaimer{margin-top:1.2rem;padding:1rem;border:1px solid var(--border);border-radius:14px;color:var(--muted);background:var(--surface3);font-size:.83rem}.toast{position:fixed;right:1rem;bottom:1rem;z-index:300;padding:.72rem 1rem;border-radius:12px;color:#fff;background:#142a42;box-shadow:var(--shadow);opacity:0;transform:translateY(12px);pointer-events:none;transition:.2s}.toast.show{opacity:1;transform:none}
+    footer{margin-top:auto;color:#dce7f1;background:var(--navy)}.footer-inner{width:min(calc(100% - 2rem),var(--max));min-height:90px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:1rem}.footer-inner p{margin:0}.footer-inner a{color:#fff}
+    @media(max-width:1040px){.topic-grid,.grid-4{grid-template-columns:repeat(2,1fr)}.grid-3,.source-grid{grid-template-columns:repeat(2,1fr)}.hero-inner{grid-template-columns:1fr}.hero-card{max-width:680px}.flow-map{grid-template-columns:repeat(4,1fr)}.flow-node:nth-child(4):after{display:none}}
+    @media(max-width:760px){.grid-2,.formula-grid,.glossary{grid-template-columns:1fr}.topbar-inner{align-items:flex-start;padding:.7rem 0;flex-direction:column}.top-actions{width:100%;flex-wrap:wrap}.back-link{margin-right:auto}.section{scroll-margin-top:122px}.flow-map{grid-template-columns:repeat(2,1fr)}.flow-node:nth-child(2n):after{display:none}.exercise-head{grid-template-columns:auto 1fr}.level{grid-column:1/-1;width:max-content}}
+    @media(max-width:560px){.brand span:last-child{display:none}.top-btn.print{display:none}.topic-grid,.grid-3,.grid-4,.source-grid,.flow-map{grid-template-columns:1fr}.flow-node:after{display:none!important}.hero-inner{padding:2.7rem 0}.container{padding-top:1.5rem}.footer-inner{min-height:0;padding:1.25rem 0;align-items:flex-start;flex-direction:column}.tab-list{display:grid;grid-template-columns:1fr 1fr}.top-actions{gap:.4rem}.back-link,.top-btn{font-size:.8rem}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
+    @media print{.skip-link,.topbar,.actions,.toast,.copy-btn,.progress-wrap{display:none!important}body{background:#fff}.hero{color:#000;background:#fff;border-bottom:2px solid #142a42}.hero h1,.hero h1 span,.eyebrow{color:#142a42}.lead,.hero-card p{color:#333}.hero-inner{display:block;padding:1.5rem 0}.hero-card{margin-top:1rem;border:1px solid #aaa;background:#fff;box-shadow:none}.container{width:100%;padding:1rem 0}.topic-card,.card,.panel,.exercise,.source-card,.step,.question{box-shadow:none;break-inside:avoid}.topic-grid,.grid-3,.grid-4,.source-grid{grid-template-columns:repeat(2,1fr)}.tab-panel[hidden]{display:block!important}.tab-list{display:none}.code-card{border-color:#666;background:#fff;color:#000}.code-head,.code-note{color:#000;background:#eee}footer{display:none}}
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Saltar para o conteúdo principal</a>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand"><span class="brand-mark" aria-hidden="true">PA</span><span>Guia Power Automate</span></div>
+      <div class="top-actions">
+        <a class="back-link" href="../index.html">← Voltar aos Recursos Didáticos</a>
+        <button class="top-btn print" id="printBtn" type="button">Imprimir</button>
+        <button class="top-btn" id="themeBtn" type="button" aria-pressed="false">Modo escuro</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero" aria-labelledby="page-title">
+    <div class="hero-inner">
+      <div>
+        <p class="eyebrow">Do primeiro automatismo ao agente que executa</p>
+        <h1 id="page-title">Power <span>Automate</span></h1>
+        <p class="lead">Guia prático para desenhar, construir, testar e manter fluxos: conectores, condições, variáveis, expressões, listas, aprovações, tratamento de erros e integração com agentes no Copilot Studio.</p>
+      </div>
+      <aside class="hero-card" aria-label="Objetivo do percurso">
+        <strong>Aprender fazendo</strong>
+        <p>Complete os exercícios por ordem. No final terá um processo funcional, auditável e preparado para ser usado como ferramenta de um agente.</p>
+        <div class="hero-badges"><span>8 módulos</span><span>5 exercícios</span><span>1 projeto final</span></div>
+        <div class="progress-wrap" aria-label="Progresso dos exercícios">
+          <div class="progress-line" aria-hidden="true"><span id="progressBar"></span></div>
+          <div class="progress-text"><span id="progressLabel">0 de 5 exercícios concluídos</span><button class="top-btn" id="resetProgress" type="button">Repor</button></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <main class="container" id="conteudo">
+    <section class="section" aria-labelledby="mapa-title">
+      <div class="section-head"><p class="section-kicker">Mapa de aprendizagem</p><h2 id="mapa-title">Escolha um ponto de partida</h2><p>Se é a primeira vez que trabalha com Power Automate, siga a sequência. Se já criou fluxos, avance diretamente para dados, robustez ou Copilot Studio.</p></div>
+      <nav class="topic-grid" aria-label="Conteúdos do guia">
+        <a class="topic-card" href="#fundamentos"><div><span class="topic-icon" aria-hidden="true">01</span><h3>Fundamentos</h3><p>Tipos de fluxo, gatilhos, ações, conectores e execuções.</p></div><span class="topic-link">Começar →</span></a>
+        <a class="topic-card" href="#desenhar"><div><span class="topic-icon" aria-hidden="true">02</span><h3>Desenhar antes de construir</h3><p>Mapear o processo, exceções, dados, responsáveis e resultado.</p></div><span class="topic-link">Planear →</span></a>
+        <a class="topic-card" href="#primeiro-fluxo"><div><span class="topic-icon" aria-hidden="true">03</span><h3>Primeiro fluxo</h3><p>Um pedido numa lista desencadeia validação, decisão e comunicação.</p></div><span class="topic-link">Construir →</span></a>
+        <a class="topic-card" href="#dados"><div><span class="topic-icon" aria-hidden="true">04</span><h3>Dados e expressões</h3><p>Conteúdo dinâmico, variáveis, matrizes, ciclos e funções.</p></div><span class="topic-link">Aprofundar →</span></a>
+        <a class="topic-card" href="#listas"><div><span class="topic-icon" aria-hidden="true">05</span><h3>Listas e aprovações</h3><p>Modelo de dados, estados, aprovações e histórico de decisão.</p></div><span class="topic-link">Praticar →</span></a>
+        <a class="topic-card" href="#robustez"><div><span class="topic-icon" aria-hidden="true">06</span><h3>Robustez e governação</h3><p>Erros, repetição segura, ligações, soluções e monitorização.</p></div><span class="topic-link">Melhorar →</span></a>
+        <a class="topic-card" href="#copilot"><div><span class="topic-icon" aria-hidden="true">07</span><h3>Copilot Studio</h3><p>Transformar um fluxo numa ferramenta com entradas e saídas.</p></div><span class="topic-link">Ligar ao agente →</span></a>
+        <a class="topic-card" href="#projeto"><div><span class="topic-icon" aria-hidden="true">08</span><h3>Projeto final e quiz</h3><p>Consolidar competências e verificar decisões técnicas.</p></div><span class="topic-link">Concluir →</span></a>
+      </nav>
+    </section>
+
+    <section class="section" id="fundamentos" aria-labelledby="fundamentos-title">
+      <div class="section-head"><p class="section-kicker">Módulo 1 · Fundamentos</p><h2 id="fundamentos-title">O que um fluxo faz — e o que não faz</h2><p>Um fluxo recebe um sinal, trabalha com dados e executa passos definidos. É adequado quando o processo é repetível, as regras são explícitas e o resultado pode ser verificado.</p></div>
+      <div class="flow-map" aria-label="Anatomia de um fluxo">
+        <div class="flow-node trigger"><b>Gatilho</b><span>O que inicia</span></div>
+        <div class="flow-node"><b>Dados</b><span>O que entra</span></div>
+        <div class="flow-node"><b>Ação</b><span>O que acontece</span></div>
+        <div class="flow-node decision"><b>Condição</b><span>Que caminho seguir</span></div>
+        <div class="flow-node"><b>Ciclo</b><span>O que se repete</span></div>
+        <div class="flow-node"><b>Ligação</b><span>Que identidade acede</span></div>
+        <div class="flow-node result"><b>Resultado</b><span>O que fica registado</span></div>
+      </div>
+      <div class="grid-4" style="margin-top:1rem">
+        <article class="card"><span class="card-icon">AUTO</span><h3>Automatizado</h3><p>Começa quando ocorre um evento: novo item, formulário submetido, mensagem recebida ou ficheiro criado.</p><span class="tag">Evento</span></article>
+        <article class="card"><span class="card-icon">INST</span><h3>Instantâneo</h3><p>Começa por ação de uma pessoa, botão, Power Apps ou outro fluxo. É útil quando é necessária intenção explícita.</p><span class="tag">A pedido</span></article>
+        <article class="card"><span class="card-icon">PLAN</span><h3>Agendado</h3><p>Executa numa recorrência, por exemplo diariamente para procurar pedidos em atraso e notificar responsáveis.</p><span class="tag">Recorrência</span></article>
+        <article class="card"><span class="card-icon">RPA</span><h3>Desktop</h3><p>Automatiza tarefas em aplicações locais e interfaces sem API. Exige desenho específico, máquina e governação adequados.</p><span class="tag">Interface</span></article>
+      </div>
+      <div class="grid-2" style="margin-top:1rem">
+        <article class="panel"><h3>Conceitos que deve distinguir</h3><ul><li><strong>Gatilho:</strong> evento que cria uma execução.</li><li><strong>Ação:</strong> operação efetuada pelo fluxo.</li><li><strong>Conector:</strong> ponte para um serviço, como SharePoint ou Outlook.</li><li><strong>Ligação:</strong> credencial e contexto usados pelo conector.</li><li><strong>Conteúdo dinâmico:</strong> valores produzidos por passos anteriores.</li><li><strong>Execução:</strong> uma passagem concreta pelo fluxo, com entradas, saídas e estado.</li></ul></article>
+        <article class="panel"><h3>Fluxo ou agente?</h3><div class="callout ok"><strong>Use um fluxo</strong><p>Quando consegue desenhar os passos, condições, dados e resultado esperado.</p></div><div class="callout" style="margin-top:.75rem"><strong>Use um agente</strong><p>Quando é necessário interpretar a intenção, selecionar ferramentas e adaptar a abordagem ao pedido.</p></div><div class="callout warn" style="margin-top:.75rem"><strong>Combine ambos</strong><p>O agente interpreta e decide; o fluxo executa o procedimento de forma previsível, registada e testável.</p></div></article>
+      </div>
+    </section>
+
+    <section class="section" id="desenhar" aria-labelledby="desenhar-title">
+      <div class="section-head"><p class="section-kicker">Módulo 2 · Desenho do processo</p><h2 id="desenhar-title">Antes do editor: descreva o processo</h2><p>Automatizar um processo pouco claro apenas torna os problemas mais rápidos. Defina o objetivo, a regra, os dados e a responsabilidade antes de escolher ações.</p></div>
+      <div class="grid-3">
+        <article class="card"><h3>1. Entrada</h3><p>Que evento inicia? Que campos são obrigatórios? Quem pode iniciar? Há dados pessoais ou informação sensível?</p></article>
+        <article class="card"><h3>2. Regras</h3><p>Que decisões são objetivas? Que exceções existem? O que exige validação humana? Há prazo ou escalamento?</p></article>
+        <article class="card"><h3>3. Saída</h3><p>Que resultado é produzido? Onde fica registado? Quem recebe informação? Como se prova o que aconteceu?</p></article>
+      </div>
+      <article class="exercise" style="margin-top:1rem" data-exercise="1">
+        <header class="exercise-head"><span class="exercise-no">1</span><div><h3>Mapear um pedido de serviço</h3><p>20–30 minutos · sem construir o fluxo</p></div><span class="level">Iniciação</span></header>
+        <div class="exercise-body">
+          <h4>Cenário</h4><p>Uma equipa recebe pedidos internos por diferentes canais. Pretende-se centralizar os pedidos numa lista, atribuir uma referência, identificar prioridade e informar a pessoa responsável.</p>
+          <h4>Trabalho a realizar</h4><div class="checklist"><label class="check-row"><input type="checkbox" data-progress><span>Escrever o evento de início numa frase: «Quando …».</span></label><label class="check-row"><input type="checkbox" data-progress><span>Listar os dados mínimos: assunto, categoria, prioridade, descrição e contacto.</span></label><label class="check-row"><input type="checkbox" data-progress><span>Definir a regra de prioridade alta sem usar palavras vagas.</span></label><label class="check-row"><input type="checkbox" data-progress><span>Definir resultado, responsável, prazo, exceção e evidência.</span></label></div>
+          <h4>Entregável</h4><p class="deliverable">Uma folha com sete linhas: gatilho, entradas, validações, decisão, ações, saída e exceções. Só avance quando outra pessoa conseguir explicar o processo a partir dessa folha.</p>
+          <details class="hint"><summary>Ver exemplo de regra objetiva</summary><div>«Se a prioridade escolhida for Alta e a categoria for Segurança, notificar imediatamente o grupo responsável e marcar o estado como Em triagem. Nos restantes casos, atribuir estado Novo.» Evite regras como «se parecer urgente» sem critérios verificáveis.</div></details>
+        </div>
+      </article>
+    </section>
+
+    <section class="section" id="primeiro-fluxo" aria-labelledby="primeiro-title">
+      <div class="section-head"><p class="section-kicker">Módulo 3 · Construção guiada</p><h2 id="primeiro-title">Primeiro fluxo: do pedido à notificação</h2><p>Este exercício usa Microsoft Lists/SharePoint porque permite ver claramente a entrada, o estado e o resultado. Use uma lista de treino e dados fictícios.</p></div>
+      <div class="callout warn"><strong>Preparação</strong><p>Confirme que tem permissões no ambiente e no site de treino. Os nomes e a posição das opções podem variar com o idioma, a licença, o ambiente e a evolução do produto.</p></div>
+      <div class="table-wrap" style="margin-top:1rem">
+        <table>
+          <thead><tr><th>Coluna</th><th>Tipo</th><th>Obrigatória</th><th>Exemplo</th><th>Finalidade</th></tr></thead>
+          <tbody>
+            <tr><td>Título</td><td>Uma linha de texto</td><td>Sim</td><td>Revisão de formulário</td><td>Resumo legível</td></tr>
+            <tr><td>Categoria</td><td>Escolha</td><td>Sim</td><td>Aplicação</td><td>Encaminhamento</td></tr>
+            <tr><td>Prioridade</td><td>Escolha</td><td>Sim</td><td>Normal / Alta</td><td>Decisão</td></tr>
+            <tr><td>Estado</td><td>Escolha</td><td>Sim</td><td>Novo</td><td>Ciclo de vida</td></tr>
+            <tr><td>Responsável</td><td>Pessoa</td><td>Não</td><td>Conta de treino</td><td>Atribuição</td></tr>
+            <tr><td>Referência</td><td>Uma linha de texto</td><td>Não</td><td>PA-104</td><td>Identificação</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="steps" style="margin-top:1rem">
+        <article class="step"><h3>Criar um fluxo de cloud automatizado</h3><p>Dê-lhe um nome que indique processo e versão, por exemplo <code>TRN_Pedidos_Notificar_v1</code>. Escolha o gatilho do SharePoint «Quando um item é criado» e selecione o site e a lista de treino.</p></article>
+        <article class="step"><h3>Compor a referência</h3><p>Adicione a ação «Compor» (Compose). Use a expressão <code>concat('PA-', string(triggerBody()?['ID']))</code>. Dê ao passo o nome <code>Compor_Referencia</code>.</p></article>
+        <article class="step"><h3>Adicionar uma condição</h3><p>Compare o valor de Prioridade com «Alta». No ramo Sim, prepare notificação urgente; no ramo Não, prepare notificação normal. Use conteúdo dinâmico sempre que possível.</p></article>
+        <article class="step"><h3>Atualizar o item</h3><p>Grave a referência e o estado. Ao usar «Atualizar item», volte a preencher campos obrigatórios. Verifique se a atualização pode voltar a ativar o próprio fluxo; neste exercício o gatilho reage apenas à criação.</p></article>
+        <article class="step"><h3>Enviar comunicação de treino</h3><p>Envie para a sua conta ou caixa de teste. Inclua referência, título, categoria e uma ligação para o item. Não use destinatários reais durante os testes.</p></article>
+        <article class="step critical"><h3>Guardar e testar com três casos</h3><p>Teste prioridade Normal, prioridade Alta e um caso com campo opcional vazio. Abra o histórico de execuções e confirme entradas e saídas de cada ação.</p></article>
+      </div>
+      <article class="exercise" style="margin-top:1rem" data-exercise="2">
+        <header class="exercise-head"><span class="exercise-no">2</span><div><h3>Construir e provar o primeiro fluxo</h3><p>45–60 minutos · fluxo automatizado</p></div><span class="level">Iniciação</span></header>
+        <div class="exercise-body"><div class="checklist"><label class="check-row"><input type="checkbox" data-progress><span>A lista tem os seis campos e apenas dados fictícios.</span></label><label class="check-row"><input type="checkbox" data-progress><span>Os passos têm nomes funcionais: Obter, Compor, Verificar, Atualizar e Notificar.</span></label><label class="check-row"><input type="checkbox" data-progress><span>Os três casos de teste terminaram com o resultado esperado.</span></label><label class="check-row"><input type="checkbox" data-progress><span>Foi guardada evidência do histórico: hora, resultado e referência gerada.</span></label></div><h4>Critério de conclusão</h4><p class="deliverable">O fluxo não está apenas «verde»: cada caso produziu o estado, a referência e a comunicação previstos, e consegue explicar de onde veio cada valor dinâmico.</p></div>
+      </article>
+    </section>
+
+    <section class="section" id="dados" aria-labelledby="dados-title">
+      <div class="section-head"><p class="section-kicker">Módulo 4 · Dados, variáveis e lógica</p><h2 id="dados-title">Controlar valores em vez de os adivinhar</h2><p>A maior parte dos erros surge de valores vazios, tipos incompatíveis, matrizes tratadas como texto ou campos cujo formato real não foi confirmado.</p></div>
+      <div class="tabs" data-tabs>
+        <div class="tab-list" role="tablist" aria-label="Dados no Power Automate">
+          <button class="tab-btn" type="button" role="tab" aria-selected="true" aria-controls="tab-dinamico" id="btn-dinamico">Conteúdo dinâmico</button>
+          <button class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="tab-compose" id="btn-compose" tabindex="-1">Compor ou variável</button>
+          <button class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="tab-ciclos" id="btn-ciclos" tabindex="-1">Matrizes e ciclos</button>
+          <button class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="tab-nulos" id="btn-nulos" tabindex="-1">Nulos e tipos</button>
+        </div>
+        <div class="tab-panel" role="tabpanel" id="tab-dinamico" aria-labelledby="btn-dinamico"><h3>Conteúdo dinâmico</h3><p>É a saída exposta por um gatilho ou ação anterior. Antes de selecionar um campo, pergunte: de que passo vem, que tipo tem e pode estar vazio?</p><ul><li>Renomeie ações antes de criar expressões; a leitura e manutenção tornam-se mais simples.</li><li>Use «Compor» para tornar visível um valor intermédio e inspecioná-lo no histórico.</li><li>Consulte as entradas e saídas brutas quando um campo de Pessoa, Escolha ou Pesquisa não tiver o formato esperado.</li></ul></div>
+        <div class="tab-panel" role="tabpanel" id="tab-compose" aria-labelledby="btn-compose" hidden><h3>Compor ou variável?</h3><div class="table-wrap"><table><thead><tr><th>Necessidade</th><th>Compor</th><th>Variável</th></tr></thead><tbody><tr><td>Calcular uma vez e reutilizar</td><td class="yes">Preferir</td><td>Possível</td></tr><tr><td>Alterar o valor durante o fluxo</td><td class="no">Não altera</td><td class="yes">Preferir</td></tr><tr><td>Acumular texto, número ou matriz</td><td class="no">Não</td><td class="yes">Sim</td></tr><tr><td>Depurar um valor intermédio</td><td class="yes">Muito útil</td><td>Útil</td></tr><tr><td>Executar em paralelo</td><td>Sem estado mutável</td><td>Exige cuidado</td></tr></tbody></table></div><p>Inicialize variáveis no nível principal do fluxo. Evite alterar uma variável partilhada dentro de ciclos concorrentes, porque a ordem pode deixar de ser previsível.</p></div>
+        <div class="tab-panel" role="tabpanel" id="tab-ciclos" aria-labelledby="btn-ciclos" hidden><h3>Matrizes e «Aplicar a cada»</h3><p>A ação «Obter itens» devolve uma coleção em <span class="inline-code">value</span>. Use «Filtrar matriz» para reduzir em memória, «Selecionar» para remodelar campos e «Aplicar a cada» quando precisa de executar ações por elemento.</p><ul><li>Filtre no conector sempre que possível; transportar menos linhas é mais eficiente.</li><li>Defina paginação apenas quando a dimensão o exige e conhece o impacto.</li><li>Ative concorrência só quando as ações são independentes e a ordem não interessa.</li><li>Para atualizações em massa, teste limites, bloqueios e repetição segura.</li></ul></div>
+        <div class="tab-panel" role="tabpanel" id="tab-nulos" aria-labelledby="btn-nulos" hidden><h3>Valores vazios e tipos</h3><p>Uma cadeia vazia, um valor nulo, zero e uma matriz vazia não são equivalentes. Use <span class="inline-code">empty()</span>, <span class="inline-code">coalesce()</span>, <span class="inline-code">string()</span>, <span class="inline-code">int()</span> e <span class="inline-code">bool()</span> conscientemente.</p><div class="callout warn"><strong>Regra prática</strong><p>Não converta um valor apenas para «fazer passar» o fluxo. Confirme primeiro o contrato de dados e decida o comportamento quando o valor não existe.</p></div></div>
+      </div>
+      <h3 style="margin-top:1.6rem">Expressões úteis</h3>
+      <div class="formula-grid">
+        <div class="formula"><b>Referência legível</b><code>concat('PA-', string(triggerBody()?['ID']))</code><span>Junta texto e o identificador do item.</span></div>
+        <div class="formula"><b>Valor alternativo</b><code>coalesce(triggerBody()?['Title'], 'Sem título')</code><span>Usa o primeiro valor que não seja nulo.</span></div>
+        <div class="formula"><b>Data formatada</b><code>formatDateTime(utcNow(), 'dd-MM-yyyy')</code><span>Formata a data UTC atual para apresentação.</span></div>
+        <div class="formula"><b>Prazo a cinco dias</b><code>addDays(utcNow(), 5)</code><span>Acrescenta dias; valide a regra para dias úteis.</span></div>
+        <div class="formula"><b>Campo vazio</b><code>empty(triggerBody()?['Responsavel'])</code><span>Devolve verdadeiro quando não existe valor.</span></div>
+        <div class="formula"><b>Número de itens</b><code>length(body('Obter_itens')?['value'])</code><span>Conta elementos devolvidos pela ação indicada.</span></div>
+      </div>
+      <div class="callout info" style="margin-top:1rem"><strong>Atenção aos nomes internos</strong><p>Expressões e consultas podem exigir o nome interno de uma coluna, que pode diferir do nome visível. Confirme-o na configuração da lista ou nas saídas do gatilho.</p></div>
+      <article class="exercise" style="margin-top:1rem" data-exercise="3">
+        <header class="exercise-head"><span class="exercise-no">3</span><div><h3>Resumo diário de pedidos abertos</h3><p>45 minutos · recorrência, filtro e ciclo</p></div><span class="level">Intermédio</span></header>
+        <div class="exercise-body"><h4>Objetivo</h4><p>Criar um fluxo agendado que obtenha itens com Estado igual a Novo, construa uma tabela HTML com Referência, Título e Data, e envie o resumo apenas se existirem resultados.</p><div class="checklist"><label class="check-row"><input type="checkbox" data-progress><span>O filtro é aplicado na ação «Obter itens», por exemplo <span class="inline-code">Estado eq 'Novo'</span>, adaptado ao nome interno.</span></label><label class="check-row"><input type="checkbox" data-progress><span>Uma condição usa <span class="inline-code">length(...)</span> para não enviar resumos vazios.</span></label><label class="check-row"><input type="checkbox" data-progress><span>O fluxo trata a ausência de Responsável sem falhar.</span></label><label class="check-row"><input type="checkbox" data-progress><span>O histórico confirma quantos itens foram lidos e quantos foram incluídos.</span></label></div><details class="hint"><summary>Extensão opcional</summary><div>Agrupe por categoria ou responsável. Compare duas abordagens: construir a tabela diretamente com «Criar tabela HTML» e remodelar primeiro os dados com «Selecionar». Registe qual produz um resultado mais controlado.</div></details></div>
+      </article>
+    </section>
+
+    <section class="section" id="listas" aria-labelledby="listas-title">
+      <div class="section-head"><p class="section-kicker">Módulo 5 · Listas e aprovações</p><h2 id="listas-title">Usar a lista como estado do processo</h2><p>Uma lista bem desenhada não é apenas uma origem de gatilhos. É o registo do pedido, da decisão, do estado atual e dos dados necessários para retomar o processo.</p></div>
+      <div class="grid-3">
+        <article class="card"><h3>Dados do pedido</h3><p>Título, descrição, categoria, requerente, anexos e data. Recolha apenas o necessário para a finalidade.</p></article>
+        <article class="card"><h3>Dados de controlo</h3><p>Estado, referência, responsável, data-limite, identificador de aprovação e última ação.</p></article>
+        <article class="card"><h3>Dados de decisão</h3><p>Resultado, decisor, comentário, data de decisão e fundamento quando aplicável.</p></article>
+      </div>
+      <div class="grid-2" style="margin-top:1rem">
+        <article class="panel"><h3>Fluxo de aprovação recomendado</h3><ol><li>Gatilho num novo pedido ou numa mudança controlada de estado.</li><li>Validar campos obrigatórios e duplicados.</li><li>Atualizar estado para «Em aprovação».</li><li>Iniciar e aguardar aprovação.</li><li>Verificar o resultado.</li><li>Atualizar item com decisão e comentário.</li><li>Comunicar à pessoa requerente e responsável.</li><li>Registar falha ou expiração para tratamento.</li></ol></article>
+        <article class="panel"><h3>Decisões de desenho</h3><ul><li><strong>Primeira resposta:</strong> útil quando qualquer pessoa autorizada pode decidir.</li><li><strong>Todas as respostas:</strong> exige decisão de todas as pessoas indicadas.</li><li><strong>Sequencial:</strong> use quando a ordem tem significado e cada nível depende do anterior.</li><li><strong>Pedido longo:</strong> confirme políticas de retenção, duração e modelo de aprovação da entidade.</li></ul><div class="callout warn"><strong>Não confundir notificação com aprovação</strong><p>Enviar uma mensagem não cria, por si só, uma decisão auditável. Grave explicitamente resultado, autor e data.</p></div></article>
+      </div>
+      <article class="exercise" style="margin-top:1rem" data-exercise="4">
+        <header class="exercise-head"><span class="exercise-no">4</span><div><h3>Aprovar um pedido de publicação</h3><p>60–75 minutos · aprovação e estados</p></div><span class="level">Intermédio</span></header>
+        <div class="exercise-body"><h4>Cenário</h4><p>Um conteúdo para publicação interna deve ser aprovado por uma pessoa responsável. O fluxo guarda a decisão e informa quem submeteu.</p><div class="checklist"><label class="check-row"><input type="checkbox" data-progress><span>O fluxo impede nova aprovação se o item já estiver Em aprovação, Aprovado ou Rejeitado.</span></label><label class="check-row"><input type="checkbox" data-progress><span>A aprovação apresenta título, finalidade, ligação e informação suficiente para decidir.</span></label><label class="check-row"><input type="checkbox" data-progress><span>Os ramos Aprovado e Rejeitado atualizam Estado, Decisor, Data e Comentário.</span></label><label class="check-row"><input type="checkbox" data-progress><span>Foi testada a rejeição e não apenas a aprovação.</span></label></div><h4>Teste de qualidade</h4><p class="deliverable">Crie dois pedidos fictícios. Aprove um e rejeite outro com comentário. A lista deve permitir reconstruir o que foi pedido, quem decidiu, quando e qual foi o resultado.</p></div>
+      </article>
+    </section>
+
+    <section class="section" id="robustez" aria-labelledby="robustez-title">
+      <div class="section-head"><p class="section-kicker">Módulo 6 · Produção responsável</p><h2 id="robustez-title">Um fluxo útil tem de falhar de forma controlada</h2><p>O histórico verde não é a única medida. Um fluxo de produção deve evitar duplicados, limitar acessos, comunicar falhas e poder ser transferido e mantido.</p></div>
+      <div class="grid-2">
+        <article class="panel"><h3>Padrão Tentar · Capturar · Finalizar</h3><div class="steps"><article class="step"><h3>Âmbito Tentar</h3><p>Contém as ações principais do processo.</p></article><article class="step"><h3>Âmbito Capturar</h3><p>Configurado para executar após falha, tempo excedido ou ação ignorada. Regista contexto e comunica.</p></article><article class="step"><h3>Âmbito Finalizar</h3><p>Atualiza estado final, liberta marcações ou termina explicitamente com sucesso/falha.</p></article></div></article>
+        <article class="panel"><h3>Lista de verificação antes de publicar</h3><div class="checklist"><label class="check-row"><input type="checkbox"><span>O gatilho tem condições que evitam execuções desnecessárias.</span></label><label class="check-row"><input type="checkbox"><span>Repetir a mesma execução não cria duplicados nem envia duas decisões.</span></label><label class="check-row"><input type="checkbox"><span>As ligações usam o modelo de identidade aprovado pela entidade.</span></label><label class="check-row"><input type="checkbox"><span>Existe proprietário alternativo e documentação mínima.</span></label><label class="check-row"><input type="checkbox"><span>Os conectores respeitam as políticas de dados do ambiente.</span></label><label class="check-row"><input type="checkbox"><span>Falhas relevantes geram registo e alerta acionável.</span></label></div></article>
+      </div>
+      <div class="grid-3" style="margin-top:1rem">
+        <article class="card"><h3>Evitar duplicados</h3><p>Crie uma chave de operação, procure-a antes de criar e grave-a com o resultado. O desenho deve ser idempotente.</p></article>
+        <article class="card"><h3>Executar com menos dados</h3><p>Filtre na origem, selecione apenas colunas necessárias e evite ciclos sobre conjuntos grandes.</p></article>
+        <article class="card"><h3>Proteger segredos</h3><p>Não escreva credenciais em ações, variáveis ou comentários. Use ligações, referências de ligação e mecanismos aprovados.</p></article>
+        <article class="card"><h3>Soluções</h3><p>Para trabalho partilhado e passagem entre ambientes, crie fluxos em soluções e use referências de ligação e variáveis de ambiente.</p></article>
+        <article class="card"><h3>Nomes consistentes</h3><p>Use verbo e objeto: <span class="inline-code">Obter_Pedidos_Novos</span>, <span class="inline-code">Verificar_Prioridade</span>, <span class="inline-code">Atualizar_Estado</span>.</p></article>
+        <article class="card"><h3>Monitorizar</h3><p>Reveja falhas, duração, volume, ligações e tendência. Uma falha silenciosa é também uma falha de serviço.</p></article>
+      </div>
+      <div class="callout bad" style="margin-top:1rem"><strong>Governação e proteção de dados</strong><p>Uma ligação executa com a identidade configurada e pode dar ao fluxo acesso que a pessoa que iniciou não tem diretamente. Aplique menor privilégio, políticas de dados, ambientes adequados, retenção, registo e validação institucional antes de tratar informação real.</p></div>
+    </section>
+
+    <section class="section" id="copilot" aria-labelledby="copilot-title">
+      <div class="section-head"><p class="section-kicker">Módulo 7 · Copilot Studio</p><h2 id="copilot-title">Do diálogo à ação: o agente chama o fluxo</h2><p>O agente interpreta o pedido e escolhe a ferramenta. O fluxo recebe entradas estruturadas, executa ações previsíveis e devolve uma resposta estruturada.</p></div>
+      <div class="flow-map" aria-label="Integração entre agente e fluxo">
+        <div class="flow-node trigger"><b>Munícipe ou trabalhador</b><span>Expressa uma necessidade</span></div>
+        <div class="flow-node"><b>Agente</b><span>Interpreta intenção</span></div>
+        <div class="flow-node decision"><b>Ferramenta</b><span>Seleciona agent flow</span></div>
+        <div class="flow-node"><b>Entradas</b><span>Valida dados</span></div>
+        <div class="flow-node"><b>Fluxo</b><span>Consulta ou executa</span></div>
+        <div class="flow-node result"><b>Saídas</b><span>Devolve resultado</span></div>
+        <div class="flow-node"><b>Agente</b><span>Explica e continua</span></div>
+      </div>
+      <div class="grid-2" style="margin-top:1rem">
+        <article class="panel"><h3>Contrato da ferramenta</h3><div class="table-wrap"><table><thead><tr><th>Entrada</th><th>Tipo</th><th>Regra</th></tr></thead><tbody><tr><td>titulo</td><td>Texto</td><td>Obrigatório, 5–120 caracteres</td></tr><tr><td>categoria</td><td>Texto</td><td>Valor de uma lista fechada</td></tr><tr><td>prioridade</td><td>Texto</td><td>Normal ou Alta</td></tr><tr><td>confirmado</td><td>Booleano</td><td>Tem de ser verdadeiro antes de criar</td></tr></tbody></table></div></article>
+        <article class="panel"><h3>Resposta estruturada</h3><div class="code-card"><div class="code-head"><span>Saídas para o agente</span><button class="copy-btn" type="button" data-copy="resultado: criado&#10;referencia: PA-104&#10;mensagem: Pedido registado com sucesso.&#10;proximoPasso: A equipa fará a triagem.">Copiar</button></div><pre><code>resultado: criado
+referencia: PA-104
+mensagem: Pedido registado com sucesso.
+proximoPasso: A equipa fará a triagem.</code></pre><div class="code-note">Devolva campos curtos e estáveis. O agente transforma-os numa resposta adequada ao diálogo.</div></div></article>
+      </div>
+      <div class="steps" style="margin-top:1rem">
+        <article class="step"><h3>Criar o agent flow</h3><p>No Copilot Studio, adicione uma nova ferramenta do tipo Agent flow. O modelo inclui o gatilho «When an agent calls the flow» e a ação «Respond to the agent».</p></article>
+        <article class="step"><h3>Definir entradas</h3><p>Use nomes claros, tipos corretos e descrições que ajudem a orquestração. Não peça ao fluxo para interpretar texto livre se o agente já pode entregar campos estruturados.</p></article>
+        <article class="step"><h3>Validar antes de agir</h3><p>Confirme campos obrigatórios, valores permitidos e consentimento/confirmação quando a ação produz efeitos. Se faltar informação, devolva um estado que permita ao agente perguntar.</p></article>
+        <article class="step"><h3>Executar e responder</h3><p>Adicione ações entre o gatilho e a resposta. Para utilização como ferramenta, a resposta é em tempo real e deve chegar ao agente dentro do limite de 100 segundos. Trabalho posterior pode continuar depois da resposta quando o desenho e a política o permitem.</p></article>
+        <article class="step"><h3>Publicar e adicionar ao agente</h3><p>Publique o fluxo, adicione-o como ferramenta e escreva uma descrição inequívoca: o que faz, quando deve ser usado, entradas necessárias e efeitos produzidos.</p></article>
+        <article class="step critical"><h3>Testar conversa e execução</h3><p>Teste pedido completo, falta de campo, pedido fora do âmbito, duplicado, falha do conector e recusa de confirmação. Verifique o rasto do agente e o histórico do fluxo.</p></article>
+      </div>
+      <article class="exercise" style="margin-top:1rem" data-exercise="5">
+        <header class="exercise-head"><span class="exercise-no">5</span><div><h3>Ferramenta «Consultar pedido»</h3><p>60–90 minutos · agente, entradas e saídas</p></div><span class="level">Intermédio</span></header>
+        <div class="exercise-body"><h4>Objetivo</h4><p>O agente recebe uma referência, chama um fluxo que consulta a lista e devolve estado, data da última atualização e próxima etapa. O fluxo não devolve dados pessoais desnecessários.</p><div class="checklist"><label class="check-row"><input type="checkbox" data-progress><span>A entrada «referencia» tem descrição, formato esperado e validação.</span></label><label class="check-row"><input type="checkbox" data-progress><span>O fluxo trata três resultados: encontrado, não encontrado e erro técnico.</span></label><label class="check-row"><input type="checkbox" data-progress><span>A resposta ao agente contém campos estruturados e não uma frase ambígua.</span></label><label class="check-row"><input type="checkbox" data-progress><span>O teste confirma que o agente não inventa estado nem prazo quando a consulta falha.</span></label></div><details class="hint"><summary>Extensão: registar um pedido</summary><div>Crie uma segunda ferramenta que só grava depois de o agente resumir os dados e obter confirmação. Inclua uma chave de operação para evitar duplicados quando houver repetição automática.</div></details></div>
+      </article>
+    </section>
+
+    <section class="section" id="projeto" aria-labelledby="projeto-title">
+      <div class="section-head"><p class="section-kicker">Módulo 8 · Consolidação</p><h2 id="projeto-title">Projeto final: processo completo e sustentável</h2><p>Escolha um processo pequeno, frequente e de baixo risco. Construa primeiro com dados fictícios e só avance para utilização real após validação técnica, funcional e institucional.</p></div>
+      <div class="grid-2">
+        <article class="panel"><h3>Entregáveis mínimos</h3><ol><li>Mapa do processo, âmbito e casos de teste.</li><li>Lista ou origem de dados com modelo documentado.</li><li>Fluxo numa solução, com nomes consistentes.</li><li>Condições de gatilho e tratamento de erros.</li><li>Registo de execução e alerta de falha.</li><li>Descrição de proprietários, ligações e permissões.</li><li>Manual curto: iniciar, testar, recuperar e alterar.</li><li>Se aplicável, ferramenta de agente com contrato de entradas e saídas.</li></ol></article>
+        <article class="panel"><h3>Rubrica de autoavaliação</h3><div class="table-wrap"><table><thead><tr><th>Critério</th><th>0</th><th>1</th><th>2</th></tr></thead><tbody><tr><td>Processo</td><td>Implícito</td><td>Parcial</td><td>Claro e validado</td></tr><tr><td>Dados</td><td>Sem regras</td><td>Algumas regras</td><td>Tipos, nulos e minimização</td></tr><tr><td>Erros</td><td>Ignorados</td><td>Alerta genérico</td><td>Registo, contexto e recuperação</td></tr><tr><td>Segurança</td><td>Não revista</td><td>Permissões básicas</td><td>Menor privilégio e políticas</td></tr><tr><td>Manutenção</td><td>Uma pessoa</td><td>Documentação parcial</td><td>Solução, proprietários e teste</td></tr></tbody></table></div><p><strong>Meta:</strong> pelo menos 8 pontos em 10 e nenhum zero em segurança ou erros.</p></article>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="quiz-title">
+      <div class="section-head"><p class="section-kicker">Verificação de conhecimentos</p><h2 id="quiz-title">Quiz Power Automate</h2><p>O resultado é calculado localmente e não é enviado nem guardado.</p></div>
+      <form class="panel quiz" id="paQuiz">
+        <div class="question"><fieldset><legend>1. Qual é a diferença entre conector e ligação?</legend><div class="answers"><label class="answer"><input type="radio" name="q1" value="0"><span>São dois nomes para a mesma credencial.</span></label><label class="answer"><input type="radio" name="q1" value="1"><span>O conector define operações do serviço; a ligação fornece identidade e acesso.</span></label><label class="answer"><input type="radio" name="q1" value="0"><span>A ligação define o gatilho e o conector guarda o histórico.</span></label></div></fieldset></div>
+        <div class="question"><fieldset><legend>2. Quando deve preferir «Compor» a uma variável?</legend><div class="answers"><label class="answer"><input type="radio" name="q2" value="1"><span>Quando calcula um valor que não precisa de ser alterado.</span></label><label class="answer"><input type="radio" name="q2" value="0"><span>Sempre que precisa de acumular valores num ciclo.</span></label><label class="answer"><input type="radio" name="q2" value="0"><span>Apenas em fluxos instantâneos.</span></label></div></fieldset></div>
+        <div class="question"><fieldset><legend>3. Um fluxo deve enviar uma aprovação apenas uma vez. Qual é a melhor proteção?</legend><div class="answers"><label class="answer"><input type="radio" name="q3" value="0"><span>Confiar que o gatilho nunca repete.</span></label><label class="answer"><input type="radio" name="q3" value="1"><span>Verificar estado/chave de operação antes de criar e gravar a operação.</span></label><label class="answer"><input type="radio" name="q3" value="0"><span>Adicionar um atraso de um minuto.</span></label></div></fieldset></div>
+        <div class="question"><fieldset><legend>4. O que deve acontecer quando um campo opcional está vazio?</legend><div class="answers"><label class="answer"><input type="radio" name="q4" value="0"><span>Converter sempre para texto.</span></label><label class="answer"><input type="radio" name="q4" value="1"><span>Aplicar uma regra explícita para nulo/vazio conforme o contrato de dados.</span></label><label class="answer"><input type="radio" name="q4" value="0"><span>Eliminar o passo que usa o campo.</span></label></div></fieldset></div>
+        <div class="question"><fieldset><legend>5. Qual é o papel recomendado do fluxo chamado por um agente?</legend><div class="answers"><label class="answer"><input type="radio" name="q5" value="1"><span>Executar ações previsíveis com entradas e saídas estruturadas.</span></label><label class="answer"><input type="radio" name="q5" value="0"><span>Substituir todas as instruções e o conhecimento do agente.</span></label><label class="answer"><input type="radio" name="q5" value="0"><span>Responder com texto livre sem indicar resultado.</span></label></div></fieldset></div>
+        <div class="question"><fieldset><legend>6. Para ser usado como ferramenta de um agente, o agent flow deve:</legend><div class="answers"><label class="answer"><input type="radio" name="q6" value="0"><span>Usar apenas um gatilho de recorrência.</span></label><label class="answer"><input type="radio" name="q6" value="1"><span>Usar o gatilho de chamada pelo agente e responder ao agente em tempo real.</span></label><label class="answer"><input type="radio" name="q6" value="0"><span>Não ter saídas.</span></label></div></fieldset></div>
+        <div class="question"><fieldset><legend>7. Porque é útil criar fluxos em soluções?</legend><div class="answers"><label class="answer"><input type="radio" name="q7" value="1"><span>Facilita ciclo de vida, passagem entre ambientes e gestão de referências.</span></label><label class="answer"><input type="radio" name="q7" value="0"><span>Elimina a necessidade de testar.</span></label><label class="answer"><input type="radio" name="q7" value="0"><span>Dá acesso automático a todos os conectores.</span></label></div></fieldset></div>
+        <div class="question"><fieldset><legend>8. Uma execução falhou numa ação. Qual é o primeiro ponto de análise?</legend><div class="answers"><label class="answer"><input type="radio" name="q8" value="0"><span>Apagar e recriar o fluxo.</span></label><label class="answer"><input type="radio" name="q8" value="1"><span>Abrir a execução e comparar entradas, saídas, código de erro e ligação.</span></label><label class="answer"><input type="radio" name="q8" value="0"><span>Executar repetidamente até ficar verde.</span></label></div></fieldset></div>
+        <div class="actions"><button class="btn primary" type="submit">Ver resultado</button><button class="btn" id="resetQuiz" type="button">Recomeçar</button></div>
+        <div class="quiz-result" id="quizResult" role="status" aria-live="polite"><strong>Ainda sem resultado</strong><span>Responda às oito perguntas e selecione «Ver resultado».</span></div>
+      </form>
+    </section>
+
+    <section class="section" aria-labelledby="erros-title">
+      <div class="section-head"><p class="section-kicker">Diagnóstico rápido</p><h2 id="erros-title">Sintoma, causa provável e primeira verificação</h2></div>
+      <div class="table-wrap"><table><thead><tr><th>Sintoma</th><th>Causa provável</th><th>Primeira verificação</th></tr></thead><tbody>
+        <tr><td>O fluxo não inicia</td><td>Gatilho desligado, ligação inválida ou condição falsa</td><td>Estado do fluxo, histórico do gatilho, ligações e condições</td></tr>
+        <tr><td>«Aplicar a cada» apareceu sem intenção</td><td>Foi selecionada uma matriz em vez de um valor</td><td>Tipo da saída e caminho do conteúdo dinâmico</td></tr>
+        <tr><td>Atualização cria várias execuções</td><td>O fluxo reage às próprias alterações</td><td>Condição do gatilho, coluna de controlo e idempotência</td></tr>
+        <tr><td>Campo de Pessoa falha</td><td>Foi usado objeto completo onde era esperado correio/nome</td><td>Saída bruta e propriedade correta, como Email</td></tr>
+        <tr><td>Consulta não devolve itens</td><td>Nome interno, sintaxe OData ou tipo incorreto</td><td>Nome interno, aspas, valor e teste sem filtro</td></tr>
+        <tr><td>Agente não usa o fluxo</td><td>Descrição vaga, entradas em falta ou fluxo não publicado</td><td>Ferramenta publicada, descrição, ligação e teste do agente</td></tr>
+        <tr><td>Agente recebe tempo excedido</td><td>O agent flow demora demasiado a responder</td><td>Duração das ações, quantidade de dados e resposta antes de trabalho posterior</td></tr>
+      </tbody></table></div>
+    </section>
+
+    <section class="section" aria-labelledby="glossario-title">
+      <div class="section-head"><p class="section-kicker">Consulta</p><h2 id="glossario-title">Glossário essencial</h2></div>
+      <dl class="glossary">
+        <div class="term"><dt>Conteúdo dinâmico</dt><dd>Saída de um passo anterior disponível para utilização noutro passo.</dd></div>
+        <div class="term"><dt>Expressão</dt><dd>Fórmula que transforma, compara ou compõe valores.</dd></div>
+        <div class="term"><dt>Variável de ambiente</dt><dd>Valor configurável por ambiente, como URL, identificador ou destinatário.</dd></div>
+        <div class="term"><dt>Referência de ligação</dt><dd>Componente de solução que separa o fluxo de uma ligação concreta.</dd></div>
+        <div class="term"><dt>Idempotência</dt><dd>Capacidade de repetir uma operação sem criar efeitos duplicados.</dd></div>
+        <div class="term"><dt>Condição do gatilho</dt><dd>Expressão que decide se uma alteração deve criar uma execução.</dd></div>
+        <div class="term"><dt>Âmbito</dt><dd>Contentor de ações usado para organizar e tratar resultados em conjunto.</dd></div>
+        <div class="term"><dt>Agent flow</dt><dd>Automatismo low-code que um agente pode chamar como ferramenta.</dd></div>
+      </dl>
+    </section>
+
+    <section class="section" aria-labelledby="fontes-title">
+      <div class="section-head"><p class="section-kicker">Fontes oficiais</p><h2 id="fontes-title">Aprofundar e confirmar</h2><p>Confirme sempre requisitos, licenciamento, limites e disponibilidade no ambiente da entidade. A documentação pode acompanhar alterações do produto.</p></div>
+      <div class="source-grid">
+        <a class="source-card" href="https://learn.microsoft.com/power-automate/get-started-with-cloud-flows" target="_blank" rel="noopener"><div><strong>Introdução aos fluxos de cloud</strong><span>Tutorial oficial para criar, testar e executar um fluxo.</span></div><b>Abrir no Microsoft Learn ↗</b></a>
+        <a class="source-card" href="https://learn.microsoft.com/power-automate/create-variable-store-values" target="_blank" rel="noopener"><div><strong>Variáveis no Power Automate</strong><span>Tipos, inicialização, alteração e utilização de variáveis.</span></div><b>Abrir no Microsoft Learn ↗</b></a>
+        <a class="source-card" href="https://learn.microsoft.com/power-automate/expression-cookbook" target="_blank" rel="noopener"><div><strong>Livro de expressões</strong><span>Exemplos para texto, datas, matrizes, JSON e valores nulos.</span></div><b>Abrir no Microsoft Learn ↗</b></a>
+        <a class="source-card" href="https://learn.microsoft.com/power-automate/modern-approvals" target="_blank" rel="noopener"><div><strong>Fluxo de aprovação</strong><span>Criação e teste de aprovações modernas.</span></div><b>Abrir no Microsoft Learn ↗</b></a>
+        <a class="source-card" href="https://learn.microsoft.com/power-automate/trigger-sharepoint-list" target="_blank" rel="noopener"><div><strong>Aprovações a partir de Lists</strong><span>Exemplo de integração entre Microsoft Lists, SharePoint e aprovações.</span></div><b>Abrir no Microsoft Learn ↗</b></a>
+        <a class="source-card" href="https://learn.microsoft.com/power-automate/fix-flow-failures" target="_blank" rel="noopener"><div><strong>Diagnosticar falhas</strong><span>Histórico, erros, autenticação, configuração e dados.</span></div><b>Abrir no Microsoft Learn ↗</b></a>
+        <a class="source-card" href="https://learn.microsoft.com/power-automate/environment-variables" target="_blank" rel="noopener"><div><strong>Variáveis de ambiente</strong><span>Valores configuráveis em fluxos de cloud e soluções.</span></div><b>Abrir no Microsoft Learn ↗</b></a>
+        <a class="source-card" href="https://learn.microsoft.com/power-automate/create-child-flows" target="_blank" rel="noopener"><div><strong>Fluxos subordinados</strong><span>Reutilização de lógica em soluções.</span></div><b>Abrir no Microsoft Learn ↗</b></a>
+        <a class="source-card" href="https://learn.microsoft.com/microsoft-copilot-studio/advanced-flow-create" target="_blank" rel="noopener"><div><strong>Agent flow como ferramenta</strong><span>Gatilho, resposta em tempo real, entradas, saídas e publicação.</span></div><b>Abrir no Microsoft Learn ↗</b></a>
+        <a class="source-card" href="https://learn.microsoft.com/microsoft-copilot-studio/flows-overview" target="_blank" rel="noopener"><div><strong>Agent flows e workflows</strong><span>Visão geral da automatização no Copilot Studio.</span></div><b>Abrir no Microsoft Learn ↗</b></a>
+        <a class="source-card" href="https://learn.microsoft.com/power-platform/admin/prevent-data-loss" target="_blank" rel="noopener"><div><strong>Políticas de dados</strong><span>Administração de conectores e grupos de dados na Power Platform.</span></div><b>Abrir no Microsoft Learn ↗</b></a>
+        <a class="source-card" href="https://learn.microsoft.com/training/modules/get-started-flows/" target="_blank" rel="noopener"><div><strong>Módulo de aprendizagem</strong><span>Percurso oficial de iniciação ao Power Automate.</span></div><b>Abrir no Microsoft Learn ↗</b></a>
+      </div>
+      <p class="disclaimer"><strong>Nota:</strong> este recurso tem finalidade pedagógica. Em contexto profissional, prevalecem as políticas, ambientes, modelos de identidade, segurança, proteção de dados, gestão documental e procedimentos aprovados pela entidade. Use dados fictícios na formação e valide o processo antes de produzir efeitos reais.</p>
+    </section>
+  </main>
+
+  <footer><div class="footer-inner"><p>Power Automate · Recursos Didáticos</p><a href="#conteudo">Voltar ao topo ↑</a></div></footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (()=>{'use strict';
+      const $=(s,c=document)=>c.querySelector(s), $$=(s,c=document)=>[...c.querySelectorAll(s)];
+      const store={get:(k,d='')=>{try{return localStorage.getItem(k)??d}catch{return d}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch{}},remove:k=>{try{localStorage.removeItem(k)}catch{}}};
+      const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(window.__toast);window.__toast=setTimeout(()=>t.classList.remove('show'),2200)};
+
+      const themeBtn=$('#themeBtn');
+      const setTheme=v=>{document.documentElement.dataset.theme=v;store.set('portal-theme',v);themeBtn.textContent=v==='dark'?'Modo claro':'Modo escuro';themeBtn.setAttribute('aria-pressed',String(v==='dark'))};
+      setTheme(store.get('portal-theme',matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));
+      themeBtn.addEventListener('click',()=>setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark'));
+      $('#printBtn').addEventListener('click',()=>print());
+
+      const progressKey='power-automate-exercicios-v1';
+      const progressBoxes=$$('[data-progress]');
+      const loadProgress=()=>{let saved=[];try{saved=JSON.parse(store.get(progressKey,'[]'))}catch{};progressBoxes.forEach((box,i)=>box.checked=Array.isArray(saved)&&saved.includes(i));updateProgress()};
+      const saveProgress=()=>{store.set(progressKey,JSON.stringify(progressBoxes.map((b,i)=>b.checked?i:null).filter(i=>i!==null)));updateProgress()};
+      function updateProgress(){const exercises=$$('[data-exercise]');let done=0;exercises.forEach(ex=>{const boxes=$$('[data-progress]',ex);const complete=boxes.length&&boxes.every(b=>b.checked);ex.classList.toggle('complete',complete);if(complete)done++});const pct=Math.round(done/exercises.length*100);$('#progressBar').style.width=pct+'%';$('#progressLabel').textContent=`${done} de ${exercises.length} exercícios concluídos`}
+      progressBoxes.forEach(b=>b.addEventListener('change',saveProgress));
+      $('#resetProgress').addEventListener('click',()=>{progressBoxes.forEach(b=>b.checked=false);store.remove(progressKey);updateProgress();toast('Progresso reposto.')});
+      loadProgress();
+
+      $$('[data-tabs]').forEach(tabs=>{const buttons=$$('[role="tab"]',tabs),panels=$$('[role="tabpanel"]',tabs);buttons.forEach((btn,i)=>btn.addEventListener('click',()=>{buttons.forEach(b=>{b.setAttribute('aria-selected','false');b.tabIndex=-1});panels.forEach(p=>p.hidden=true);btn.setAttribute('aria-selected','true');btn.tabIndex=0;$('#'+btn.getAttribute('aria-controls')).hidden=false}));tabs.addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight'].includes(e.key))return;const current=buttons.indexOf(document.activeElement);if(current<0)return;e.preventDefault();const next=(current+(e.key==='ArrowRight'?1:-1)+buttons.length)%buttons.length;buttons[next].focus();buttons[next].click()})});
+
+      $$('[data-copy]').forEach(btn=>btn.addEventListener('click',async()=>{const text=btn.dataset.copy;try{await navigator.clipboard.writeText(text);toast('Exemplo copiado.')}catch{const ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();toast('Exemplo copiado.')}}));
+
+      const quiz=$('#paQuiz'),result=$('#quizResult'),questions=['q1','q2','q3','q4','q5','q6','q7','q8'];
+      quiz.addEventListener('submit',e=>{e.preventDefault();const data=new FormData(quiz),answered=questions.filter(q=>data.has(q)).length;if(answered<questions.length){result.innerHTML=`<strong>Faltam ${questions.length-answered} resposta${questions.length-answered===1?'':'s'}</strong><span>Responda a todas as perguntas antes de ver o resultado.</span>`;return}const score=questions.reduce((s,q)=>s+Number(data.get(q)),0);const msg=score===8?'Domínio muito bom. Está preparado para o projeto final.':score>=6?'Boa base. Reveja as perguntas falhadas antes do projeto final.':score>=4?'Consolidou parte dos conceitos. Repita os exercícios e tente novamente.':'Reveja fundamentos, dados e robustez antes de continuar.';result.innerHTML=`<strong>${score} em 8 respostas corretas</strong><span>${msg}</span>`});
+      $('#resetQuiz').addEventListener('click',()=>{quiz.reset();result.innerHTML='<strong>Ainda sem resultado</strong><span>Responda às oito perguntas e selecione «Ver resultado».</span>';toast('Quiz reiniciado.')});
+    })();
+  </script>
+</body>
+</html>
